@@ -100,6 +100,7 @@ main{padding-block:18px 36px}
 .tag{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .tag.g{color:var(--g)} .tag.y{color:var(--y)} .tag.r{color:var(--r)}
 .log{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;color:var(--muted)}
+.hint{font-size:12px;opacity:.75;margin-left:auto}
 .log input{width:70px;font:600 15px/1 var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
 
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
@@ -413,6 +414,7 @@ sources:`
 
 /* ---------- Rendering ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const hist={get(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}},add(k,v){const h=this.get(k);if(h.length&&h[h.length-1].v===v)return;h.push({v,d:new Date().toISOString().slice(0,10)});try{localStorage.setItem(k,JSON.stringify(h.slice(-20)))}catch(e){}}};
 const daysEl=document.getElementById("days"), main=document.getElementById("main");
 const todayKey=["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()];
 DAYS.forEach(d=>{
@@ -450,7 +452,8 @@ function show(key,user){
     const gym=d.kind==="gym";
     h+=`<ol class="list">`+d.items.map((it,i)=>{
       const lk=`gym3.load.${d.key}.${i}`;
-      const logged=(gym&&!it.fin)?`<label class="log">Top set kg <input id="${lk}" inputmode="decimal" value="${(store.get(lk)||"").replace(/"/g,"")}"></label>`:"";
+      const lastLog=hist.get(lk+".h").slice(-1)[0];
+      const logged=(gym&&!it.fin)?`<label class="log">Top set kg <input id="${lk}" inputmode="decimal" value="${(store.get(lk)||"").replace(/"/g,"")}"></label><span class="hint">${lastLog?`Last logged: ${lastLog.v} kg · ${lastLog.d}`:"No weight logged yet"}</span>`:"";
       const why=it.why?`<p class="why">${it.why}</p>`:"";
       return `<li class="ex${it.fin?" fin":""}">${videoBlock(it)}<div class="body"><div class="ex-title"><h3>${it.name}</h3></div>${why}${setsBlock(it,gym)}<p class="cue">${it.cue}</p><div class="foot">${logged}</div></div></li>`;
     }).join("")+`</ol>`;
@@ -460,7 +463,11 @@ function show(key,user){
     const box=btn.parentElement,id=box.dataset.id;
     box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Demo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   }));
-  main.querySelectorAll(".log input").forEach(inp=>inp.addEventListener("change",()=>store.set(inp.id,inp.value.trim())));
+  main.querySelectorAll(".log input").forEach(inp=>{
+    const hint=inp.closest(".foot").querySelector(".hint");
+    inp.addEventListener("input",()=>store.set(inp.id,inp.value.trim()));
+    inp.addEventListener("change",()=>{const v=inp.value.trim();store.set(inp.id,v);if(v){hist.add(inp.id+".h",v);hint.textContent=`Last logged: ${v} kg · ${new Date().toISOString().slice(0,10)}`}});
+  });
   if(user){try{history.replaceState(null,"","#"+d.key)}catch(e){} const nav=document.querySelector("nav.week"); if(window.scrollY>nav.offsetTop) window.scrollTo({top:nav.offsetTop-2})}
 }
 const fromHash=(location.hash||"").slice(1);
