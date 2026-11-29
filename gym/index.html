@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Gym Plan</title>
-<meta name="description" content="Revised 12-week training plan for natural-physique recomposition: three gym days, complementary home activity, nutrition tracking and elbow-aware exercise notes.">
+<meta name="description" content="Revised 12-week training plan for natural-physique recomposition: three gym days, complementary home activity, nutrition tracking and exercise notes.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ECEFF1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1114" media="(prefers-color-scheme: dark)">
@@ -166,7 +166,6 @@ footer p{margin:8px 0;max-width:80ch}
   <main id="main"></main>
   <footer>
     <p><strong>Sets.</strong> 6 · 8 · 10 means three sets: the first is the heaviest for 6 reps, then reduce the weight about 10% each set. <strong>RIR</strong> = reps left in the tank when you stop. When you hit every rep on every set at the week's RIR, add weight next session.</p>
-    <p><strong>Elbow tags.</strong> <span style="color:var(--g)">Green</span>: little elbow load. <span style="color:var(--y)">Yellow</span>: light, pain-free range, after physio approval. <span style="color:var(--r)">Red</span>: use the swap until your physio clears it. Physio advice overrides this plan.</p>
     <p>Demo videos are YouTube Shorts (form demos and tips) chosen to match each exercise. They belong to their creators. The kg log is saved only in this browser.</p>
   </footer>
 </div>
@@ -180,7 +179,7 @@ const BLOCK=[
  {w:"2–5",name:"Build",rir:"1–2",text:"Full sets. Add weight whenever you hit every rep at RIR 1–2."},
  {w:"6",name:"Deload if needed",rir:"4",text:"Reduce sets and/or load if fatigue is accumulating. A deload can be moved earlier when performance, recovery or joint tolerance deteriorates."},
  {w:"7–11",name:"Progress",rir:"1–3",text:"Progress reps or load when technique and target RIR are met. Keep most sets 1–3 reps from failure; failure is optional on safe isolation exercises."},
- {w:"12",name:"Deload + review",rir:"4",text:"Reduce sets and effort. Review weight trend, waist, photos, performance and elbow response; do not test maximal lifts."}
+ {w:"12",name:"Deload + review",rir:"4",text:"Reduce sets and effort. Review weight trend, waist, photos and performance; do not test maximal lifts."}
 ];
 const phaseOf=w=>w<=1?0:w<=5?1:w===6?2:w<=11?3:4;
 const PH = WEEK>=1&&WEEK<=12 ? BLOCK[phaseOf(WEEK)] : null;
@@ -203,17 +202,17 @@ const WARM="<strong>Warm-up, 10 min:</strong> 5 min easy bike, then ramp-up sets
 const fin=(ex,name,dose,detail,cue)=>({ex,name,sets:[dose],meta:detail,tag:"g",fin:true,cue});
 const DAYS=[
  {key:"mon",short:"Mon",day:"Monday",kind:"gym",label:"Gym",title:"Gym A",sub:"Chest · biceps · side delts",notes:[WARM],items:[
-  {ex:"bench",name:"Barbell bench press",sets:[6,8,10,12],rest:"2–3 min",tag:"y",swap:"Press in a comfortable range; don't force lockout. Machine chest press if the bar feels awkward.",cue:"Shoulder blades back and down, feet planted. Bar to mid-chest, press up and slightly back."},
-  {ex:"incline_bench",name:"Incline barbell press",sets:[6,8,10,12],rest:"2–3 min",tag:"y",swap:"Comfortable range; don't force lockout.",cue:"Bench at 30°. Bar touches the upper chest, elbows about 45° from the body."},
+  {ex:"bench",name:"Barbell bench press",sets:[6,8,10,12],rest:"2–3 min",tag:"y",cue:"Shoulder blades back and down, feet planted. Bar to mid-chest, press up and slightly back."},
+  {ex:"incline_bench",name:"Incline barbell press",sets:[6,8,10,12],rest:"2–3 min",tag:"y",cue:"Bench at 30°. Bar touches the upper chest, elbows about 45° from the body."},
   {ex:"incline_db",name:"Incline dumbbell press",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Bench at 30°, controlled lowering, no clanking at the top."},
   {ex:"pec_deck",name:"Pec deck",sets:[10,12,15],rest:"75 s",tag:"y",cue:"Fixed soft elbow, full stretch, squeeze 1 s with the handles together."},
   {ex:"crossover",name:"Cable crossover",sets:[10,12,15],rest:"75 s",tag:"y",cue:"Step forward, slight lean, bring the handles together in front of the lower chest."},
-  {ex:"db_curl",name:"Dumbbell curl",sets:[8,10],rest:"60–90 s",tag:"y",swap:"Use a comfortable range and controlled load; stop if symptoms increase.",cue:"Elbows pinned to your sides, no swinging, palms turn up as you curl."},
-  {ex:"hammer",name:"Hammer curl",sets:[10,12],rest:"60–90 s",tag:"y",why:"Neutral grip may feel comfortable for some lifters; use your own symptom response.",cue:"Thumbs up, elbows still, curl to shoulder height, lower over 2 s."},
+  {ex:"db_curl",name:"Dumbbell curl",sets:[8,10],rest:"60–90 s",tag:"y",cue:"Elbows pinned to your sides, no swinging, palms turn up as you curl."},
+  {ex:"hammer",name:"Hammer curl",sets:[10,12],rest:"60–90 s",tag:"y",cue:"Thumbs up, elbows still, curl to shoulder height, lower over 2 s."},
   {ex:"lat_raise",name:"Lateral raise",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Light dumbbells, lead with the elbows up to shoulder height, 2 s down."},
   fin("bike","Easy bike","5 min","Zone 2","Cool-down. Cycling interferes less with muscle growth than running.")
  ]},
- {key:"tue",short:"Tue",day:"Tuesday",kind:"rest",label:"Rest",title:"Rest",sub:"Dutch class",notes:["Rest from training. Reach 8,000–10,000 steps and do your physio exercises (see <strong>Elbow</strong>). Take creatine as usual."],items:[]},
+ {key:"tue",short:"Tue",day:"Tuesday",kind:"rest",label:"Rest",title:"Rest",sub:"Dutch class",notes:["Rest from training. Reach 8,000–10,000 steps. Take creatine as usual."],items:[]},
  {key:"wed",short:"Wed",day:"Wednesday",kind:"home",label:"Home",title:"Home A",sub:"Legs · calves · abs",notes:["Bodyweight session. Use a controlled 2–3 s lowering phase and a challenging variation; stop with 1–3 good reps in reserve. If sets become easy at the top of the rep range, progress the variation or add a backpack load if safe."],items:[
   {ex:"split_squat",name:"Bulgarian split squat",sets:[12,15,15],rest:"60 s",unit:"/ leg",tag:"g",cue:"Rear foot on a chair or sofa. Drop the back knee straight down. Slow 3 s lowering makes bodyweight hard enough."},
   {ex:"bw_squat",name:"Bodyweight squat",sets:[20,20,25],rest:"60 s",tag:"g",cue:"3 s down, 1 s pause at the bottom, stand up fast."},
@@ -222,37 +221,37 @@ const DAYS=[
   {ex:"crunch",name:"Crunch",sets:[15,15,20],rest:"45 s",tag:"g",cue:"Hands across the chest, curl ribs toward hips, exhale at the top."}
  ]},
  {key:"thu",short:"Thu",day:"Thursday",kind:"gym",label:"Gym",title:"Gym B",sub:"Back · triceps · rear delts · abs",notes:[WARM],items:[
-  {ex:"pullup",name:"Pull-up (assisted if needed)",sets:[6,8,10],rest:"2–3 min",tag:"y",swap:"Neutral-grip lat pulldown if hanging or the bottom position is uncomfortable.",cue:"Pull the chest toward the bar, elbows down and back. Use the assisted machine to hit the reps."},
-  {ex:"pulldown",name:"Lat pulldown, neutral grip",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Slight lean back, pull to the upper chest, and use only a comfortable shoulder and elbow range."},
+  {ex:"pullup",name:"Pull-up (assisted if needed)",sets:[6,8,10],rest:"2–3 min",tag:"y",cue:"Pull the chest toward the bar, elbows down and back. Use the assisted machine to hit the reps."},
+  {ex:"pulldown",name:"Lat pulldown, neutral grip",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Slight lean back, pull to the upper chest, and stay within a comfortable range."},
   {ex:"cable_row",name:"Seated cable row",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Chest tall, pull to the navel, pause 1 s with shoulder blades squeezed."},
   {ex:"db_row",name:"Single-arm dumbbell row",sets:[10,12,12],rest:"75 s",unit:"/ arm",tag:"y",why:"One arm at a time: longer stretch and fixes left–right differences.",cue:"Knee and hand on a bench, flat back, pull the dumbbell to the hip, full stretch at the bottom."},
   {ex:"straight_arm",name:"Straight-arm cable pulldown",sets:[10,12,15],rest:"60 s",tag:"y",cue:"Arms almost straight, sweep the bar from eye level to the thighs using the lats."},
   {ex:"face_pull",name:"Face pull",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Rope at face height, pull toward the forehead, elbows high."},
-  {ex:"pushdown",name:"Cable triceps pushdown",sets:[8,10,12],rest:"75–90 s",tag:"y",swap:"Use a comfortable range; do not force lockout.",cue:"Elbows pinned at your sides, push down, squeeze 1 s."},
-  {ex:"oh_ext",name:"Overhead cable triceps extension",sets:[8,10,12],rest:"75 s",tag:"y",why:"Overhead work grew ~40% more triceps than arms-down in a 12-week study.",swap:"Stop the stretch where it's comfortable; your extension is still limited.",cue:"Face away from the cable, elbows by your ears, lower behind the head, extend."},
+  {ex:"pushdown",name:"Cable triceps pushdown",sets:[8,10,12],rest:"75–90 s",tag:"y",cue:"Elbows pinned at your sides, push down, squeeze 1 s."},
+  {ex:"oh_ext",name:"Overhead cable triceps extension",sets:[8,10,12],rest:"75 s",tag:"y",why:"Overhead work grew ~40% more triceps than arms-down in a 12-week study.",cue:"Face away from the cable, elbows by your ears, lower behind the head, extend."},
   {ex:"cable_crunch",name:"Kneeling cable crunch",sets:[12,15,15],rest:"60 s",tag:"g",why:"Weighted ab work: home abs are bodyweight only.",cue:"Rope beside your head, hips still, curl the ribs down toward the hips, exhale hard."},
   fin("bike","Easy bike","5 min","Zone 2","Cool-down.")
  ]},
  {key:"fri",short:"Fri",day:"Friday",kind:"home",label:"Home",title:"Home B",sub:"Abs · calves · grip · cardio",notes:["Easy session: Saturday is leg day. Keep core work controlled, grip work optional, and cardio conversational so it does not impair Saturday performance."],items:[
   {ex:"rev_crunch",name:"Reverse crunch",sets:[12,15,15],rest:"45 s",tag:"g",cue:"Curl the hips toward the chest, lower over 3 seconds."},
   {ex:"calf",name:"Calf raise on a step (both legs)",sets:[20,20,25],rest:"45 s",tag:"g",cue:"Full stretch, full rise, 1 s pause at the top."},
-  {ex:null,name:"Towel wring and grip squeeze",sets:[15,15,15],rest:"30 s",tag:"y",cue:"Forearm work without weights: wring a rolled towel both directions, then squeeze a soft ball. This is optional general grip work, not a substitute for prescribed elbow rehabilitation. Keep it only if your physiotherapist agrees and it causes no symptom increase."},
+  {ex:null,name:"Towel wring and grip squeeze",sets:[15,15,15],rest:"30 s",tag:"y",cue:"Forearm work without weights: wring a rolled towel both directions, then squeeze a soft ball."},
   fin("walk_tm","Steady cardio: brisk walk or bike","20 min","Zone 2 · talk pace","Easy enough to hold a conversation.")
  ]},
  {key:"sat",short:"Sat",day:"Saturday",kind:"gym",label:"Gym",title:"Gym C",sub:"Legs · glutes · shoulders · traps",notes:[WARM.replace("5 min easy bike","5 min easy bike, leg swings")],items:[
-  {ex:"squat",name:"Barbell squat",sets:[6,8,10,10],rest:"2–3 min",tag:"y",swap:"If holding the bar on your back hurts the elbow: hack squat or Smith machine squat.",cue:"Brace, sit down between the heels to at least parallel, drive up."},
+  {ex:"squat",name:"Barbell squat",sets:[6,8,10,10],rest:"2–3 min",tag:"y",cue:"Brace, sit down between the heels to at least parallel, drive up."},
   {ex:"leg_press",name:"Leg press",sets:[8,10,12,15],rest:"2 min",tag:"g",cue:"Lower until knees reach about 90° without the lower back lifting."},
-  {ex:"rdl",name:"Romanian deadlift",sets:[8,10,12],rest:"2 min",tag:"y",swap:"If the grip pulls on the elbow: lifting straps, or 45° back extensions.",cue:"Soft knees, hips back, bar close to the legs, lower until a strong hamstring stretch."},
+  {ex:"rdl",name:"Romanian deadlift",sets:[8,10,12],rest:"2 min",tag:"y",cue:"Soft knees, hips back, bar close to the legs, lower until a strong hamstring stretch."},
   {ex:"hip_thrust",name:"Barbell hip thrust",sets:[8,10,10],rest:"2 min",tag:"g",why:"Heavy direct glute work, the one big gap in the gym days.",cue:"Upper back on the bench edge, bar pad on the hips. Drive up until thighs are flat, 2 s squeeze, chin tucked."},
   {ex:"seated_curl",name:"Seated leg curl",sets:[6,8,10,12],rest:"90 s",tag:"g",why:"Seated curls grew more hamstring than lying curls (about 14% vs 9%).",cue:"Knee lined up with the pivot, curl fully, lower over 3 seconds."},
   {ex:"leg_ext",name:"Leg extension",sets:[10,12,15],rest:"75 s",tag:"g",cue:"Squeeze 1 s at full extension, lower over 3 s."},
   {ex:"calf_machine",name:"Standing calf raise machine",sets:[8,10,12],rest:"60–90 s",tag:"g",why:"Heavy calf work here, since home calves are bodyweight only.",cue:"2 s pause in the stretch, full rise on the toes."},
-  {ex:"shoulder_press",name:"Machine shoulder press",sets:[6,8,10],rest:"2 min",tag:"y",swap:"Light, stop before lockout.",cue:"Handles at shoulder height, press up without arching your back."},
+  {ex:"shoulder_press",name:"Machine shoulder press",sets:[6,8,10],rest:"2 min",tag:"y",cue:"Handles at shoulder height, press up without arching your back."},
   {ex:"lat_raise",name:"Lateral raise",sets:[8,10,12],rest:"60 s",tag:"y",cue:"Lead with the elbows, 2 s down."},
   {ex:"rear_fly",name:"Reverse pec deck (rear delts)",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Chest on the pad, sweep the arms back to the shoulder line, soft elbows."},
-  {ex:"shrug",name:"Dumbbell shrug",sets:[10,12,12],rest:"60 s",tag:"y",swap:"If holding dumbbells pulls on the elbow: shrug machine or Smith machine.",cue:"Shoulders straight up, 1 s squeeze, no rolling."},
+  {ex:"shrug",name:"Dumbbell shrug",sets:[10,12,12],rest:"60 s",tag:"y",cue:"Shoulders straight up, 1 s squeeze, no rolling."},
  ]},
- {key:"sun",short:"Sun",day:"Sunday",kind:"home",label:"Home",title:"Home C",sub:"Long walk · abs and obliques · mobility",notes:["<strong>Weekly check-in:</strong> average morning weight, waist at the navel, key lifts, sleep/recovery, and any elbow symptoms or change in range. Compare trends over 2–3 weeks rather than reacting to one weigh-in."],items:[
+ {key:"sun",short:"Sun",day:"Sunday",kind:"home",label:"Home",title:"Home C",sub:"Long walk · abs and obliques · mobility",notes:["<strong>Weekly check-in:</strong> average morning weight, waist at the navel, key lifts, sleep/recovery. Compare trends over 2–3 weeks rather than reacting to one weigh-in."],items:[
   fin(null,"Long walk or bike ride","30–35 min","Easy, outdoors","Conversational pace."),
   {ex:"russian_twist",name:"Russian twist",sets:[15,20,20],rest:"45 s",unit:"/ side",tag:"g",why:"Obliques: the one ab area the plan didn't train.",cue:"Lean back slightly, feet on the floor, rotate the ribs side to side under control; hold a plate when it gets easy."},
   {ex:"hip_flexor",name:"Hip flexor stretch",sets:["2 × 30 s"],meta:"each side",tag:"g",cue:"Half-kneeling, tuck the pelvis, shift forward gently."},
@@ -262,7 +261,6 @@ const DAYS=[
  {key:"program",short:"Plan",day:"The program",kind:"info",label:"Why",title:"",sub:"Structure · volume · progression",time:"",notes:[],items:[]},
  {key:"food",short:"Food",day:"Nutrition",kind:"info",label:"Diet",title:"",sub:"Calories · protein · sample day",time:"",notes:[],items:[]},
  {key:"supps",short:"Supps",day:"Supplements",kind:"info",label:"Daily",title:"",sub:"What to take and when",time:"",notes:[],items:[]},
- {key:"elbow",short:"Elbow",day:"Elbow",kind:"info",label:"Rehab",title:"",sub:"Physio-approved exercises only",time:"",notes:[],items:[]},
  {key:"sources",short:"Refs",day:"Sources",kind:"info",label:"Science",title:"",sub:"Research behind the plan",time:"",notes:[],items:[]}
 ];
 
@@ -301,7 +299,7 @@ program:`
   <div class="panel"><h3>Rest and effort</h3><ul class="plain">
     <li>Compound lifts: 2–3 minutes. Isolation: 60–90 seconds. Longer rests on big lifts support more growth.</li>
     <li>Most compound sets: finish with 1–3 good reps in reserve (RIR). Isolation sets usually finish with 1–2 RIR; failure is optional, not mandatory.</li>
-    <li>Do not grind reps or force end-range positions, particularly for movements that load your recovering elbow.</li></ul></div>
+    <li>Do not grind reps or force end-range positions.</li></ul></div>
 </div>
 <div class="grid2">
   <div class="panel"><h3>Cardio and steps</h3><ul class="plain">
@@ -386,32 +384,6 @@ ${[
     <li>BCAAs (pointless with enough protein)</li><li>Fat burners</li><li>Testosterone boosters</li><li>Mass gainers</li></ul></div>
 </div>
 <div class="panel"><p>Recovering from a fracture: tell your doctor which supplements you take. Ask before adding calcium tablets; dairy in your diet usually covers it.</p></div>`,
-elbow:`
-<div class="panel">
-  <h3>Where you are</h3>
-  <p>You report that your physiotherapist has cleared normal gym training and that loading currently causes no pain, but elbow extension remains limited. Keep training within the guidance you received; do not force full extension or a deep loaded stretch just to match an exercise cue. The tags on this page are general prompts, not medical clearance, and they do not override your physiotherapist's advice.</p>
-  <p><strong>Check with your physiotherapist:</strong> whether the remaining extension limit changes the range or loading for any specific lift, and which mobility work should remain part of your routine. If swelling, pain, stiffness, or loss of motion increases after training, modify the provoking exercise and seek their advice.</p>
-</div>
-<div class="panel">
-  <h3>Mobility routine · 10 min, 1–3× a day</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Exercise</th><th>How</th><th>Dose</th></tr></thead>
-    <tbody>
-      <tr><td>Active bend and straighten</td><td>Elbow by your side. Bend as far as you can, hold 5 s; straighten as far as you can, hold 5 s.</td><td class="n">2 × 10</td></tr>
-      <tr><td>Assisted bend</td><td>Other hand gently pushes the wrist toward the shoulder until you feel a stretch, not pain.</td><td class="n">3 × 30 s</td></tr>
-      <tr><td>Table slide</td><td>Forearm on a table, palm up; slide the hand forward and let gravity straighten the arm.</td><td class="n">3 × 30 s</td></tr>
-      <tr><td>Forearm rotation</td><td>Elbow bent 90° at your side; turn the palm up, then down.</td><td class="n">2 × 15</td></tr>
-      <tr><td>Grip squeeze</td><td>Squeeze a soft ball or rolled towel.</td><td class="n">2 × 15</td></tr>
-    </tbody>
-  </table></div>
-  <p class="cite" style="margin-top:10px">Do only the exercises your physio approves.</p>
-</div>
-<div class="grid2">
-  <div class="panel"><h3>Response rule</h3><p>Do not use a generic pain threshold as clearance. Follow your physiotherapist’s specific advice. If pain, swelling, stiffness, or loss of motion increases after training, stop or modify the provoking exercise and contact your physiotherapist if it persists or is concerning.</p></div>
-  <div class="panel"><h3>Contact your physio or doctor if</h3><ul class="plain">
-    <li>Swelling, heat or redness is increasing</li><li>Tingling or numbness in the ring and little fingers</li>
-    <li>You lose range of motion after training</li><li>A painful click or catch</li></ul></div>
-</div>`,
 sources:`
 <div class="panel">
   <h3>Research behind the plan</h3>
@@ -471,7 +443,6 @@ function show(key,user){
   document.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-selected",String(b.id==="tab-"+d.key)));
   let notes=[...d.notes];
   if(d.kind==="gym"&&PH) notes.unshift(`<strong>Week ${WEEK} · ${PH.name}:</strong> ${PH.text}`);
-  if(d.kind==="gym"&&d.items.some(i=>i.tag==="r")) notes.push(`<strong>Elbow:</strong> red exercises load the elbow at lockout or full stretch. Use the swap on each card until your physio clears them.`);
   let h=`<div class="session-head"><h2>${d.day}${d.title?`<em> · ${d.title}</em>`:""}</h2><div class="session-meta">${[d.sub,d.items.length?`~${estimate(d)} min · ${d.items.filter(i=>!i.fin).reduce((n,i)=>n+(typeof i.sets[0]==="number"?i.sets.length:0),0)} sets`:""].filter(Boolean).join(" · ")}</div></div>`;
   if(notes.length) h+=`<ul class="notes">${notes.map(n=>`<li class="${n.startsWith("<strong>Week")?"phase":n.startsWith("<strong>Elbow")?"warn":""}">${n}</li>`).join("")}</ul>`;
   if(PAGES[d.key]) h+=PAGES[d.key];
@@ -480,9 +451,8 @@ function show(key,user){
     h+=`<ol class="list">`+d.items.map((it,i)=>{
       const lk=`gym3.load.${d.key}.${i}`;
       const logged=(gym&&!it.fin)?`<label class="log">Top set kg <input id="${lk}" inputmode="decimal" value="${(store.get(lk)||"").replace(/"/g,"")}"></label>`:"";
-      const swap=it.swap?`<p class="swap ${it.tag==="r"?"r":""}"><strong>${it.tag==="r"?"Until your physio clears it:":"Elbow:"}</strong> ${it.swap}</p>`:"";
       const why=it.why?`<p class="why">${it.why}</p>`:"";
-      return `<li class="ex${it.fin?" fin":""}">${videoBlock(it)}<div class="body"><div class="ex-title"><h3>${it.name}</h3></div>${why}${setsBlock(it,gym)}<p class="cue">${it.cue}</p>${swap}<div class="foot"><span class="tag ${it.tag}">${TAG[it.tag]} · elbow</span>${logged}</div></div></li>`;
+      return `<li class="ex${it.fin?" fin":""}">${videoBlock(it)}<div class="body"><div class="ex-title"><h3>${it.name}</h3></div>${why}${setsBlock(it,gym)}<p class="cue">${it.cue}</p><div class="foot">${logged}</div></div></li>`;
     }).join("")+`</ol>`;
   }
   main.innerHTML=h;
