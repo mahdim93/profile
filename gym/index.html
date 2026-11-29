@@ -474,7 +474,7 @@ show(DAYS.some(d=>d.key===fromHash)?fromHash:todayKey,false);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 const db = getDatabase(initializeApp({
   apiKey: "AIzaSyD0KUoKdrTJybZ1_ETkpDV_QfP9si4PF2c",
   authDomain: "mygymplan-d65b3.firebaseapp.com",
@@ -501,6 +501,18 @@ onValue(ref(db, "gym"), snap => {
     const hint = inp.closest(".foot") && inp.closest(".foot").querySelector(".hint");
     if (hint) hint.textContent = `Last logged: ${v} kg · ${d}`;
   });
+});
+// Every committed entry is also appended to a history log for statistics.
+const logRef = ref(db, "log");
+document.addEventListener("change", e => {
+  const inp = e.target;
+  if (!inp.matches || !inp.matches(".log input")) return;
+  const raw = inp.value.trim();
+  const kg = parseFloat(raw.replace(",", "."));
+  if (!raw || isNaN(kg)) return;
+  const parts = inp.id.split(".");
+  const name = (inp.closest("li.ex") && inp.closest("li.ex").querySelector("h3").textContent) || "";
+  push(logRef, { lk: inp.id, day: parts[2], idx: Number(parts[3]), name, kg, d: today(), t: Date.now() }).catch(() => {});
 });
 // Writes are debounced so typing does not send a request per keystroke.
 let timer;
