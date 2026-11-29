@@ -191,7 +191,7 @@ document.getElementById("now").innerHTML = WEEK<1
 
 /* ---------- Videos ---------- */
 const YT={
- bench:"KkB7udB7qmg", incline_db:"8fXfwG4ftaQ", crossover:"Pj_A2iy171k", cable_row:"E1FrP2Knb2c", db_curl:"iui51E31sX8", preacher:"jilTTmyEoYY", lat_raise:"mRfJZsn5DYY",
+ bench:"KkB7udB7qmg", incline_db:"8fXfwG4ftaQ", crossover:"Pj_A2iy171k", cable_row:"8QuMq1GMMng", db_curl:"iui51E31sX8", preacher:"jilTTmyEoYY", lat_raise:"mRfJZsn5DYY",
  pullup:"9rckBLbVe8c", row:"Iv7E8xAsUv0", pulldown:"bNmvKpJSWKM", face_pull:"pB9qVPwWp1I", oh_ext:"NTk0Igxqcsk", pushdown:"1FjkhpZsaxc", chest_press:"4YpxZXFADmc",
  squat:"qTuoO_E81PQ", rdl:"g5u75sgpn04", leg_press:"EotSw18oR9w", seated_curl:"ty9IWTDi5vI", shoulder_press:"6v4nrRVySj0", shrug:"dwTcBceq-wI",
  split_squat:"-RffMuhmYc4", calf:"av6Wvemsv4w", crunch:"Zg7ZR9nLzjw", flutter:"rqyyVGT3vHI", rev_crunch:"htNbXv1b1Tk", wrist_curl:"VGkF2NTtao0",
@@ -214,17 +214,15 @@ const DAYS=[
   fin("bike","Easy bike","5 min","Zone 2","Cool-down. Cycling interferes less with muscle growth than running.")
  ]},
  {key:"tue",short:"Tue",day:"Tuesday",kind:"rest",label:"Rest",title:"Rest",sub:"Dutch class",notes:["Rest from training. Reach 8,000–10,000 steps and do your physio exercises (see <strong>Elbow</strong>). Take creatine as usual."],items:[]},
- {key:"wed",short:"Wed",day:"Wednesday",kind:"home",label:"Home",title:"Home A",sub:"Legs · calves · abs · intervals",notes:["Bodyweight session. Use a controlled 2–3 s lowering phase and a challenging variation; stop with 1–3 good reps in reserve. If sets become easy at the top of the rep range, progress the variation or add a backpack load if safe."],items:[
+ {key:"wed",short:"Wed",day:"Wednesday",kind:"home",label:"Home",title:"Home A",sub:"Legs · calves · abs",notes:["Bodyweight session. Use a controlled 2–3 s lowering phase and a challenging variation; stop with 1–3 good reps in reserve. If sets become easy at the top of the rep range, progress the variation or add a backpack load if safe."],items:[
   {ex:"split_squat",name:"Bulgarian split squat",sets:[12,15,15],rest:"60 s",unit:"/ leg",tag:"g",cue:"Rear foot on a chair or sofa. Drop the back knee straight down. Slow 3 s lowering makes bodyweight hard enough."},
   {ex:"bw_squat",name:"Bodyweight squat",sets:[20,20,25],rest:"60 s",tag:"g",cue:"3 s down, 1 s pause at the bottom, stand up fast."},
   {ex:"sl_bridge",name:"Single-leg glute bridge",sets:[12,15,15],rest:"45 s",unit:"/ leg",tag:"g",cue:"One foot planted, other leg straight. Hips rise level, 2 s squeeze at the top."},
   {ex:"calf",name:"Single-leg calf raise on a step",sets:[12,15,15,15],rest:"45 s",unit:"/ leg",tag:"g",cue:"2 s pause with the heel low in the stretch, then rise as high as possible."},
-  {ex:"crunch",name:"Crunch",sets:[15,15,20],rest:"45 s",tag:"g",cue:"Hands across the chest, curl ribs toward hips, exhale at the top."},
-    fin("stairs","Intervals: stairs or uphill","6 × 30 s","60 s easy between","Hard but controlled. Max two hard interval sessions a week.")
+  {ex:"crunch",name:"Crunch",sets:[15,15,20],rest:"45 s",tag:"g",cue:"Hands across the chest, curl ribs toward hips, exhale at the top."}
  ]},
  {key:"thu",short:"Thu",day:"Thursday",kind:"gym",label:"Gym",title:"Gym B",sub:"Back · triceps · rear delts · abs",notes:[WARM],items:[
   {ex:"pullup",name:"Pull-up (assisted if needed)",sets:[6,8,10],rest:"2–3 min",tag:"y",swap:"Neutral-grip lat pulldown if hanging or the bottom position is uncomfortable.",cue:"Pull the chest toward the bar, elbows down and back. Use the assisted machine to hit the reps."},
-  {ex:"row",name:"Bent-over barbell row",sets:[6,8,10],rest:"2–3 min",tag:"y",swap:"If gripping the bar hurts: chest-supported machine row.",cue:"Hinge to 45°, flat back. Pull to the belly button, lower with control."},
   {ex:"pulldown",name:"Lat pulldown, neutral grip",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Slight lean back, pull to the upper chest, and use only a comfortable shoulder and elbow range."},
   {ex:"cable_row",name:"Seated cable row",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Chest tall, pull to the navel, pause 1 s with shoulder blades squeezed."},
   {ex:"db_row",name:"Single-arm dumbbell row",sets:[10,12,12],rest:"75 s",unit:"/ arm",tag:"y",why:"One arm at a time: longer stretch and fixes left–right differences.",cue:"Knee and hand on a bench, flat back, pull the dumbbell to the hip, full stretch at the bottom."},
@@ -241,7 +239,7 @@ const DAYS=[
   {ex:null,name:"Towel wring and grip squeeze",sets:[15,15,15],rest:"30 s",tag:"y",cue:"Forearm work without weights: wring a rolled towel both directions, then squeeze a soft ball. This is optional general grip work, not a substitute for prescribed elbow rehabilitation. Keep it only if your physiotherapist agrees and it causes no symptom increase."},
   fin("walk_tm","Steady cardio: brisk walk or bike","20 min","Zone 2 · talk pace","Easy enough to hold a conversation.")
  ]},
- {key:"sat",short:"Sat",day:"Saturday",kind:"gym",label:"Gym",title:"Gym C",sub:"Legs · glutes · shoulders · traps · obliques",notes:[WARM.replace("5 min easy bike","5 min easy bike, leg swings")],items:[
+ {key:"sat",short:"Sat",day:"Saturday",kind:"gym",label:"Gym",title:"Gym C",sub:"Legs · glutes · shoulders · traps",notes:[WARM.replace("5 min easy bike","5 min easy bike, leg swings")],items:[
   {ex:"squat",name:"Barbell squat",sets:[6,8,10,10],rest:"2–3 min",tag:"y",swap:"If holding the bar on your back hurts the elbow: hack squat or Smith machine squat.",cue:"Brace, sit down between the heels to at least parallel, drive up."},
   {ex:"leg_press",name:"Leg press",sets:[8,10,12,15],rest:"2 min",tag:"g",cue:"Lower until knees reach about 90° without the lower back lifting."},
   {ex:"rdl",name:"Romanian deadlift",sets:[8,10,12],rest:"2 min",tag:"y",swap:"If the grip pulls on the elbow: lifting straps, or 45° back extensions.",cue:"Soft knees, hips back, bar close to the legs, lower until a strong hamstring stretch."},
@@ -253,10 +251,10 @@ const DAYS=[
   {ex:"lat_raise",name:"Lateral raise",sets:[8,10,12],rest:"60 s",tag:"y",cue:"Lead with the elbows, 2 s down."},
   {ex:"rear_fly",name:"Reverse pec deck (rear delts)",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Chest on the pad, sweep the arms back to the shoulder line, soft elbows."},
   {ex:"shrug",name:"Dumbbell shrug",sets:[10,12,12],rest:"60 s",tag:"y",swap:"If holding dumbbells pulls on the elbow: shrug machine or Smith machine.",cue:"Shoulders straight up, 1 s squeeze, no rolling."},
-  {ex:"russian_twist",name:"Russian twist",sets:[15,20,20],rest:"45 s",unit:"/ side",tag:"g",why:"Obliques: the one ab area the plan didn't train.",cue:"Lean back slightly, feet on the floor, rotate the ribs side to side under control; hold a plate when it gets easy."},
  ]},
- {key:"sun",short:"Sun",day:"Sunday",kind:"home",label:"Home",title:"Home C",sub:"Long walk · abs · mobility",notes:["<strong>Weekly check-in:</strong> average morning weight, waist at the navel, key lifts, sleep/recovery, and any elbow symptoms or change in range. Compare trends over 2–3 weeks rather than reacting to one weigh-in."],items:[
+ {key:"sun",short:"Sun",day:"Sunday",kind:"home",label:"Home",title:"Home C",sub:"Long walk · abs and obliques · mobility",notes:["<strong>Weekly check-in:</strong> average morning weight, waist at the navel, key lifts, sleep/recovery, and any elbow symptoms or change in range. Compare trends over 2–3 weeks rather than reacting to one weigh-in."],items:[
   fin(null,"Long walk or bike ride","30–35 min","Easy, outdoors","Conversational pace."),
+  {ex:"russian_twist",name:"Russian twist",sets:[15,20,20],rest:"45 s",unit:"/ side",tag:"g",why:"Obliques: the one ab area the plan didn't train.",cue:"Lean back slightly, feet on the floor, rotate the ribs side to side under control; hold a plate when it gets easy."},
   {ex:"hip_flexor",name:"Hip flexor stretch",sets:["2 × 30 s"],meta:"each side",tag:"g",cue:"Half-kneeling, tuck the pelvis, shift forward gently."},
   {ex:"ham_stretch",name:"Hamstring stretch",sets:["2 × 30 s"],meta:"each side",tag:"g",cue:"Lying down, towel around the foot so the arms stay relaxed."}
  ]},
@@ -270,10 +268,10 @@ const DAYS=[
 
 /* ---------- Info pages ---------- */
 const VOL=[
- ["Chest","Mon 17",17,"10–20"],["Back (lats, mid-back)","Thu 18 (+ face pulls)",18,"10–20"],["Quads","Sat 11 · Wed 6",17,"10–16"],
+ ["Chest","Mon 17",17,"10–20"],["Back (lats, mid-back)","Thu 15 (+ face pulls)",15,"10–20"],["Quads","Sat 11 · Wed 6",17,"10–16"],
  ["Hamstrings","Sat 7 (+ bridges)",8,"8–12"],["Glutes","Sat 10 · Wed 9 (+ indirect)",19,"10–20"],["Side delts","Mon 3 · Sat 3 (+ presses)",8,"6–12"],
  ["Rear delts","Thu 3 · Sat 3 (+ rows)",10,"6–12"],["Biceps","Mon 4 (+ pulls)",13,"8–16"],["Triceps","Thu 6 (+ presses)",14,"8–16"],
- ["Calves","Sat 3 · Wed 4 · Fri 3",10,"6–12"],["Abs (incl. obliques)","Thu 3 · Sat 3 · Wed 3 · Fri 3",12,"8–16"]
+ ["Calves","Sat 3 · Wed 4 · Fri 3",10,"6–12"],["Abs (incl. obliques)","Thu 3 · Sun 3 · Wed 3 · Fri 3",12,"8–16"]
 ];
 const volRows=VOL.map(([m,where,n,rng])=>{const [lo,hi]=rng.split("–").map(Number);return `<tr><td><b>${m}</b><div class="bar" aria-hidden="true"><span class="zone" style="left:${lo/24*100}%;right:${100-hi/24*100}%"></span><i style="width:${Math.min(n,24)/24*100}%"></i></div></td><td>${where}</td><td class="n">${n}</td><td class="n">${rng}</td></tr>`}).join("");
 const blockRows=BLOCK.map((b,i)=>`<li class="${PH&&phaseOf(WEEK)===i?"cur":""}"><div class="wk">Week ${b.w}</div><div><b>${b.name}</b> <span class="pill lo">RIR ${b.rir}</span><p>${b.text}</p></div></li>`).join("");
@@ -308,7 +306,7 @@ program:`
 <div class="grid2">
   <div class="panel"><h3>Cardio and steps</h3><ul class="plain">
     <li>Aim for 8,000–10,000 steps a day if practical; keep activity sustainable.</li>
-    <li>Keep intervals to at most 1–2 sessions weekly, and reduce them if they affect leg training or recovery.</li>
+    <li>Keep cardio conversational on home days (brisk walk or easy bike). Skip hard intervals on leg days so they do not affect recovery.</li>
     <li>Do cardio after lifting or on home days, not before lifting.</li></ul></div>
   <div class="panel"><h3>Desk days</h3><ul class="plain">
     <li>Long hours sitting: every hour, stand up for about a minute and stretch the chest (hands behind you, open the shoulders) and the lower back.</li>
