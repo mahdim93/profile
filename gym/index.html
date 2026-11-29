@@ -167,7 +167,7 @@ footer p{margin:8px 0;max-width:80ch}
   <main id="main"></main>
   <footer>
     <p><strong>Sets.</strong> 6 · 8 · 10 means three sets: the first is the heaviest for 6 reps, then reduce the weight about 10% each set. <strong>RIR</strong> = reps left in the tank when you stop. When you hit every rep on every set at the week's RIR, add weight next session.</p>
-    <p>Demo videos are YouTube Shorts (form demos and tips) chosen to match each exercise. They belong to their creators. The kg log is saved only in this browser.</p>
+    <p>Demo videos are YouTube Shorts (form demos and tips) chosen to match each exercise. They belong to their creators. The kg log is shared across your devices through Firebase.</p>
   </footer>
 </div>
 
@@ -414,7 +414,6 @@ sources:`
 
 /* ---------- Rendering ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const hist={get(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}},add(k,v){const h=this.get(k);if(h.length&&h[h.length-1].v===v)return;h.push({v,d:new Date().toISOString().slice(0,10)});try{localStorage.setItem(k,JSON.stringify(h.slice(-20)))}catch(e){}}};
 const daysEl=document.getElementById("days"), main=document.getElementById("main");
 const todayKey=["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()];
 DAYS.forEach(d=>{
@@ -452,8 +451,8 @@ function show(key,user){
     const gym=d.kind==="gym";
     h+=`<ol class="list">`+d.items.map((it,i)=>{
       const lk=`gym3.load.${d.key}.${i}`;
-      const lastLog=hist.get(lk+".h").slice(-1)[0];
-      const logged=(gym&&!it.fin)?`<label class="log">Top set kg <input id="${lk}" inputmode="decimal" value="${(store.get(lk)||"").replace(/"/g,"")}"></label><span class="hint">${lastLog?`Last logged: ${lastLog.v} kg · ${lastLog.d}`:"No weight logged yet"}</span>`:"";
+      const lastLog=JSON.parse(store.get(lk+".last")||"null");
+      const logged=(gym&&!it.fin)?`<label class="log">Top set kg <input id="${lk}" inputmode="decimal" value="${(store.get(lk)||"").replace(/"/g,"")}"></label><span class="hint">${lastLog&&lastLog.v?`Last logged: ${lastLog.v} kg · ${lastLog.d}`:"No weight logged yet"}</span>`:"";
       const why=it.why?`<p class="why">${it.why}</p>`:"";
       return `<li class="ex${it.fin?" fin":""}">${videoBlock(it)}<div class="body"><div class="ex-title"><h3>${it.name}</h3></div>${why}${setsBlock(it,gym)}<p class="cue">${it.cue}</p><div class="foot">${logged}</div></div></li>`;
     }).join("")+`</ol>`;
@@ -466,12 +465,55 @@ function show(key,user){
   main.querySelectorAll(".log input").forEach(inp=>{
     const hint=inp.closest(".foot").querySelector(".hint");
     inp.addEventListener("input",()=>store.set(inp.id,inp.value.trim()));
-    inp.addEventListener("change",()=>{const v=inp.value.trim();store.set(inp.id,v);if(v){hist.add(inp.id+".h",v);hint.textContent=`Last logged: ${v} kg · ${new Date().toISOString().slice(0,10)}`}});
+    inp.addEventListener("change",()=>{const v=inp.value.trim();store.set(inp.id,v);if(v){const d=new Date().toISOString().slice(0,10);store.set(inp.id+".last",JSON.stringify({v,d}));hint.textContent=`Last logged: ${v} kg · ${d}`}});
   });
   if(user){try{history.replaceState(null,"","#"+d.key)}catch(e){} const nav=document.querySelector("nav.week"); if(window.scrollY>nav.offsetTop) window.scrollTo({top:nav.offsetTop-2})}
 }
 const fromHash=(location.hash||"").slice(1);
 show(DAYS.some(d=>d.key===fromHash)?fromHash:todayKey,false);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const db = getDatabase(initializeApp({
+  apiKey: "AIzaSyD0KUoKdrTJybZ1_ETkpDV_QfP9si4PF2c",
+  authDomain: "mygymplan-d65b3.firebaseapp.com",
+  databaseURL: "https://mygymplan-d65b3-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "mygymplan-d65b3",
+  storageBucket: "mygymplan-d65b3.firebasestorage.app",
+  messagingSenderId: "30343130724",
+  appId: "1:30343130724:web:69d3aa60c1d6cfad0f3971"
+}));
+const today = () => new Date().toISOString().slice(0, 10);
+const safe = id => id.replace(/[.#$\[\]\/]/g, "_");
+const setLocal = (lk, v, d) => {
+  try { localStorage.setItem(lk, v); localStorage.setItem(lk + ".last", JSON.stringify({ v, d })); } catch (e) {}
+};
+// Every device receives every change and updates its own fields and hints.
+onValue(ref(db, "gym"), snap => {
+  const all = snap.val() || {};
+  Object.values(all).forEach(({ lk, v, d }) => {
+    if (!lk || !v) return;
+    setLocal(lk, v, d);
+    const inp = document.getElementById(lk);
+    if (!inp) return;
+    if (document.activeElement !== inp) inp.value = v;
+    const hint = inp.closest(".foot") && inp.closest(".foot").querySelector(".hint");
+    if (hint) hint.textContent = `Last logged: ${v} kg · ${d}`;
+  });
+});
+// Writes are debounced so typing does not send a request per keystroke.
+let timer;
+document.addEventListener("input", e => {
+  const inp = e.target;
+  if (!inp.matches || !inp.matches(".log input")) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const v = inp.value.trim();
+    if (!v) return;
+    set(ref(db, "gym/" + safe(inp.id)), { lk: inp.id, v, d: today() }).catch(() => {});
+  }, 600);
+});
 </script>
 </body>
 </html>
