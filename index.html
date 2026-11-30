@@ -38,6 +38,16 @@
         .ref-card{border:1px solid #eef0f5;height:100%;}
         .two-timelines .main-timeline{margin-top:0;}
         .section-sub{max-width:720px;}
+        /* Date badges flow with the text instead of overlapping longer titles */
+        .main-timeline .timeline-content .education-badge{
+            position:static;width:auto !important;height:auto;
+            display:inline-flex;margin:6px 0 2px 0 !important;
+            padding:4px 12px;border-radius:20px;
+            font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
+        }
+        .main-timeline .timeline-content .company{display:block;}
+        .main-timeline .timeline-content .title{padding-right:0;}
+        
     </style>
 </head>
 
@@ -52,6 +62,9 @@
         </div>
     </div>
     <!-- Loader -->
+
+    <script data-goatcounter="https://mahdimokhtarzadeh.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 
     <!-- Navbar Start -->
     <nav id="navbar" class="navbar navbar-expand-lg fixed-top navbar-custom sticky">
@@ -77,7 +90,7 @@
                 </ul>
 
                 <ul class="top-right text-end list-unstyled list-inline mb-0 mt-2 mt-sm-0 nav-social">
-                    <li class="list-inline-item me-2"><a href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&hl=en" title="Google Scholar"><i class="mdi mdi-school"></i></a></li>
+                    <li class="list-inline-item me-2"><a href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&amp;hl=en" title="Google Scholar"><i class="mdi mdi-school"></i></a></li>
                     <li class="list-inline-item me-2"><a href="https://www.linkedin.com/in/mahdimokhtarzadeh/" title="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
                     <li class="list-inline-item"><a href="mailto:mahdi.mokhtarzadeh@ugent.be" title="Email"><i class="mdi mdi-email-outline"></i></a></li>
                 </ul>
@@ -97,10 +110,11 @@
                             <span class="content">Industrial Engineering, Ghent University</span>
                         </div>
                         <h1 class="heading text-black">Hi, I'm Mahdi Mokhtarzadeh</h1>
-                        <p class="pera-title text-light-muted">A researcher in Operations Research and Management, working on probabilistic reasoning for quality management, production scheduling, and Industry 4.0/5.0. Currently a Research Assistant at Ghent University, Belgium.</p>
+                        <p class="pera-title text-light-muted">A researcher in Operations Research and Management. Currently working, as a Research Assistant at Ghent University, Belgium, on probabilistic reasoning for quality management and Industry 4.0/5.0.</p>
                         <div class="hero-btn mt-4 pt-2">
                             <a href="#contact" class="btn btn-primary rounded me-2 mb-2">Get in Touch</a>
-                            <a href="files/CV -Mahdi Mokhtarzadeh.pdf" class="btn btn-outline-primary rounded text-white mb-2">Download CV <i data-feather="download" class="fea icon-sm"></i></a>
+                            <a href="files/CV-Mahdi-Mokhtarzadeh.pdf" class="btn btn-outline-primary rounded me-2 mb-2" download>Academic CV <i data-feather="download" class="fea icon-sm"></i></a>
+                            <a href="files/Resume-Mahdi-Mokhtarzadeh.pdf" class="btn btn-outline-primary rounded mb-2" download>Industry Résumé <i data-feather="download" class="fea icon-sm"></i></a>
                         </div>
                     </div>
                 </div>
@@ -157,7 +171,7 @@
                     <div class="container-title text-center mb-4 pb-2">
                         <div class="titles">
                             <h2 class="title text-capitalize mb-4">Research Interests</h2>
-                            <p class="pera-title para-desc-600 text-light-muted mb-0 mx-auto section-sub">Six threads that connect optimization, data, and manufacturing systems.</p>
+                            <p class="pera-title para-desc-600 text-light-muted mb-0 mx-auto section-sub">Six threads that connect optimization, probabilistic reasoning, and manufacturing systems.</p>
                             <span></span>
                         </div>
                     </div>
@@ -166,56 +180,56 @@
 
             <div class="row">
                 <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
-                    <div class="feature-widget text-left rounded wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                    <div class="feature-widget text-left rounded h-100 wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
                         <div class="services-icon text-primary mb-3"><i data-feather="bar-chart-2" class="fea icon-md"></i></div>
                         <div class="services-texts">
                             <h3 class="title mb-3">Operations Research &amp; Management</h3>
-                            <p class="text-light-muted mb-0">Mathematical programming and decision-making models for complex operational systems.</p>
+                            <p class="text-light-muted mb-0">Mathematical programming and decision models for complex operational systems.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
-                    <div class="feature-widget text-left rounded wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
-                        <div class="services-icon text-primary mb-3"><i data-feather="cpu" class="fea icon-md"></i></div>
-                        <div class="services-texts">
-                            <h3 class="title mb-3">Quantum Computing for Optimization &amp; ML</h3>
-                            <p class="text-light-muted mb-0">Exploring quantum annealing and quantum algorithms for hard combinatorial problems.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
-                    <div class="feature-widget text-left rounded wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
-                        <div class="services-icon text-primary mb-3"><i data-feather="git-branch" class="fea icon-md"></i></div>
-                        <div class="services-texts">
-                            <h3 class="title mb-3">Probabilistic Reasoning &amp; Causal Inference</h3>
-                            <p class="text-light-muted mb-0">Bayesian methods and causal machine learning for robust, explainable decisions.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
-                    <div class="feature-widget text-left rounded wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
+                    <div class="feature-widget text-left rounded h-100 wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
                         <div class="services-icon text-primary mb-3"><i data-feather="layers" class="fea icon-md"></i></div>
                         <div class="services-texts">
                             <h3 class="title mb-3">Production Scheduling &amp; Line Balancing</h3>
-                            <p class="text-light-muted mb-0">Seru production systems and assembly line balancing for flexible manufacturing.</p>
+                            <p class="text-light-muted mb-0">Job-shop scheduling, assembly line balancing and sequencing for flexible manufacturing.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
-                    <div class="feature-widget text-left rounded wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                    <div class="feature-widget text-left rounded h-100 wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                        <div class="services-icon text-primary mb-3"><i data-feather="cpu" class="fea icon-md"></i></div>
+                        <div class="services-texts">
+                            <h3 class="title mb-3">Quantum Optimization &amp; Machine Learning</h3>
+                            <p class="text-light-muted mb-0">Quantum annealing, QAOA and Grover-based methods for hard combinatorial problems.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                    <div class="feature-widget text-left rounded h-100 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
                         <div class="services-icon text-primary mb-3"><i data-feather="award" class="fea icon-md"></i></div>
                         <div class="services-texts">
-                            <h3 class="title mb-3">Quality &amp; Reliability Engineering</h3>
-                            <p class="text-light-muted mb-0">Intelligent quality management, failure analysis (FMEA), and reliability engineering.</p>
+                            <h3 class="title mb-3">Quality Management &amp; Reliability Engineering</h3>
+                            <p class="text-light-muted mb-0">Intelligent quality management, failure analysis (pFMEA) and reliability engineering.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
-                    <div class="feature-widget text-left rounded wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
-                        <div class="services-icon text-primary mb-3"><i data-feather="users" class="fea icon-md"></i></div>
+                    <div class="feature-widget text-left rounded h-100 wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                        <div class="services-icon text-primary mb-3"><i data-feather="git-branch" class="fea icon-md"></i></div>
                         <div class="services-texts">
-                            <h3 class="title mb-3">Industry 4.0/5.0 &amp; Human-Robot Collaboration</h3>
-                            <p class="text-light-muted mb-0">Smart manufacturing systems designed around human factors and collaboration.</p>
+                            <h3 class="title mb-3">Probabilistic Reasoning &amp; Causal Inference</h3>
+                            <p class="text-light-muted mb-0">Bayesian methods, graphical models and causal ML for explainable decisions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 mt-4 pt-2">
+                    <div class="feature-widget text-left rounded h-100 wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
+                        <div class="services-icon text-primary mb-3"><i data-feather="truck" class="fea icon-md"></i></div>
+                        <div class="services-texts">
+                            <h3 class="title mb-3">Supply Chain Analysis &amp; Management</h3>
+                            <p class="text-light-muted mb-0">Network design, distribution planning and supply-chain reconfiguration under disruption.</p>
                         </div>
                     </div>
                 </div>
@@ -240,7 +254,7 @@
                             <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
                                 <a href="javascript:void(0)" class="timeline-content">
                                     <div class="timeline-icon text-primary"><i data-feather="award" class="fea icon-md"></i></div>
-                                    <h3 class="title mb-0">Ph.D., Industrial Engineering</h3>
+                                    <h3 class="title mb-0">Ph.D., Industrial Engineering &amp; Operations Research</h3>
                                     <small class="company">Ghent University, Ghent, Belgium</small>
                                     <span class="badge skill-badge education-badge badge-light">Apr. 2022 – Dec. 2026</span>
                                     <p class="description text-light-muted mt-2">Thesis: <em>Probabilistic Reasoning for Quality Management in Industry 4.0</em>. Supervisor: Prof. Sidharta Gautama.</p>
@@ -250,7 +264,7 @@
                                 <a href="javascript:void(0)" class="timeline-content">
                                     <div class="timeline-icon text-primary"><i data-feather="book-open" class="fea icon-md"></i></div>
                                     <h3 class="title mb-0">M.Sc., Industrial Engineering</h3>
-                                    <small class="company">University of Tehran, Tehran, Iran · GPA 19.21/20</small>
+                                    <small class="company">University of Tehran, Tehran, Iran · GPA 19.21/20, ranked first in class</small>
                                     <span class="badge skill-badge education-badge margin-50 badge-light">Sep. 2017 – Jul. 2020</span>
                                     <p class="description text-light-muted mt-2">Thesis: <em>Production Planning of Mixed Model Assembly Lines Considering Human Factors and Customer Satisfaction</em>. Supervisor: Prof. Masoud Rabbani.</p>
                                 </a>
@@ -261,6 +275,7 @@
                                     <h3 class="title mb-0">B.Sc., Industrial Engineering</h3>
                                     <small class="company">University of Hormozgan, Bandar Abbas, Iran · GPA 16.24/20</small>
                                     <span class="badge skill-badge education-badge badge-light">Sep. 2011 – Jan. 2015</span>
+                                    <p class="description text-light-muted mt-2">Thesis: <em>Statistical Analysis of Refractory Brick Life in a Cement Furnace to Determine Optimal Brick Layout</em>. Supervisor: Dr. Yousef Rabbani.</p>
                                 </a>
                             </div>
                         </div>
@@ -277,38 +292,119 @@
                 <div class="col-lg-4">
                     <div class="work-content mt-4">
                         <h2 class="text-capitalize">Experience</h2>
-                        <p class="mb-0 text-light-muted">Research and teaching roles across Belgium, France, and Iran.</p>
+                        <p class="mb-0 text-light-muted">Research, teaching and engineering roles across Belgium, the United States, and Iran.</p>
                     </div>
                 </div>
 
                 <div class="col-lg-8">
                     <div class="row">
                         <div class="main-timeline">
-                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
+                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
                                 <a href="javascript:void(0)" class="timeline-content">
                                     <div class="timeline-icon text-primary"><i data-feather="briefcase" class="fea icon-md"></i></div>
-                                    <h3 class="title mb-0">Research Assistant</h3>
-                                    <small class="company">Dept. of Industrial Systems Engineering &amp; Product Design, Ghent University</small>
+                                    <h3 class="title mb-0">Doctoral Researcher / Research Assistant</h3>
+                                    <small class="company">Dept. of Industrial Systems Engineering &amp; Product Design, Ghent University, Belgium</small>
                                     <span class="badge skill-badge education-badge badge-light">Apr. 2022 – Present</span>
-                                    <p class="description text-light-muted mt-2">Project: <em>Assembly Quality Management Using System Intelligence</em>. Supervisor: Prof. Sidharta Gautama.</p>
+                                    <p class="description text-light-muted mt-2">
+                                        <span class="text-dark">Project:</span> <em>Assembly Quality Management Using System Intelligence</em><br>
+                                        <span class="text-dark">Supervisor:</span> Prof. Sidharta Gautama<br>
+                                        <span class="text-dark">Industrial partner:</span> Flanders Make
+                                    </p>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li class="mb-1">Developed a decision-support system integrating pFMEA, quality-control and production data, and process information to support failure analysis problem solving.</li>
+                                        <li class="mb-1">Designed a human-in-the-loop mechanism integrating expert feedback into probabilistic failure analysis, allowing domain knowledge to refine model-based assessments.</li>
+                                        <li>Demonstrated that combining operational evidence with expert knowledge improves failure-analysis prioritization and consistency, shortening CAPA investigations.</li>
+                                    </ul>
+                                </a>
+                            </div>
+                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
+                                <a href="javascript:void(0)" class="timeline-content">
+                                    <div class="timeline-icon text-primary"><i data-feather="globe" class="fea icon-md"></i></div>
+                                    <h3 class="title mb-0">Research Assistant, Operations Management</h3>
+                                    <small class="company">Naveen Jindal School of Management, University of Texas at Dallas, TX (remote)</small>
+                                    <span class="badge skill-badge education-badge badge-light">Jan. 2020 – Present</span>
+                                    <p class="description text-light-muted mt-2">
+                                        <span class="text-dark">Supervisors:</span> Prof. Kathryn Stecke and Prof. Thomas Schmitt
+                                    </p>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li class="mb-1">Modelled supply-chain reconfiguration for replenishing critical shortages under disruption.</li>
+                                        <li>Continuing collaboration on job-shop scheduling for profit-oriented objectives, benchmarking digital solvers against quantum solvers.</li>
+                                    </ul>
+                                </a>
+                            </div>
+                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                                <a href="javascript:void(0)" class="timeline-content">
+                                    <div class="timeline-icon text-primary"><i data-feather="map-pin" class="fea icon-md"></i></div>
+                                    <h3 class="title mb-0">Research Visit</h3>
+                                    <small class="company">GEMTEX Textile Research Laboratory, ENSAIT, Lille University, France</small>
+                                    <span class="badge skill-badge education-badge badge-light">Sep. 2026 – Dec. 2026</span>
+                                    <p class="description text-light-muted mt-2">
+                                        <span class="text-dark">Project:</span> <em>Towards Human-Centered Decision Support Engineering for Intelligent Textile Manufacturing</em><br>
+                                        <span class="text-dark">Supervisor:</span> Prof. Kim-Phuc Tran
+                                    </p>
+                                </a>
+                            </div>
+                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
+                                <a href="javascript:void(0)" class="timeline-content">
+                                    <div class="timeline-icon text-primary"><i data-feather="code" class="fea icon-md"></i></div>
+                                    <h3 class="title mb-0">Freelance Operations Research / Optimization Developer</h3>
+                                    <small class="company">Independent, Tehran, Iran</small>
+                                    <span class="badge skill-badge education-badge badge-light">Jul. 2018 – Feb. 2022</span>
+                                    <p class="description text-light-muted mt-2">
+                                        <span class="text-dark">Implemented in:</span> C++, MATLAB and Python
+                                    </p>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li>Developed mathematical models and (meta)heuristics for supply-chain and production problems, including location–allocation, vehicle routing and scheduling.</li>
+                                    </ul>
                                 </a>
                             </div>
                             <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
                                 <a href="javascript:void(0)" class="timeline-content">
-                                    <div class="timeline-icon text-primary"><i data-feather="globe" class="fea icon-md"></i></div>
-                                    <h3 class="title mb-0">Research Visit</h3>
-                                    <small class="company">GEMTEX Textile Research Laboratory, ENSAIT, Lille University, France</small>
-                                    <span class="badge skill-badge education-badge margin-50 badge-light">Sep. 2026 – Dec. 2026</span>
-                                    <p class="description text-light-muted mt-2">Project: <em>Towards Human-Centered Decision Support Engineering for Intelligent Textile Manufacturing</em>. Supervisor: Prof. Kim-Phuc Tran.</p>
+                                    <div class="timeline-icon text-primary"><i data-feather="book-open" class="fea icon-md"></i></div>
+                                    <h3 class="title mb-0">Research Assistant</h3>
+                                    <small class="company">University of Tehran, Tehran, Iran</small>
+                                    <span class="badge skill-badge education-badge badge-light">Feb. 2019 – Dec. 2020</span>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li>Developed a multi-criteria decision-making framework for process safety performance management in petrochemical industries.</li>
+                                    </ul>
                                 </a>
                             </div>
                             <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
                                 <a href="javascript:void(0)" class="timeline-content">
                                     <div class="timeline-icon text-primary"><i data-feather="edit-3" class="fea icon-md"></i></div>
                                     <h3 class="title mb-0">Teaching Assistant</h3>
-                                    <small class="company">University of Tehran, Iran · Main Lecturer: Prof. Masoud Rabbani</small>
+                                    <small class="company">University of Tehran, Tehran, Iran</small>
                                     <span class="badge skill-badge education-badge badge-light">Oct. 2018 – Jul. 2021</span>
-                                    <p class="description text-light-muted mt-2">Advanced Production Planning (Oct. 2018 – Jul. 2019) &amp; Advanced Engineering Economics (Feb. 2021 – Jul. 2021).</p>
+                                    <p class="description text-light-muted mt-2">
+                                        <span class="text-dark">Main lecturer:</span> Prof. Masoud Rabbani
+                                    </p>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li class="mb-1">Advanced Production Planning (Oct. 2018 – Jul. 2019).</li>
+                                        <li>Advanced Engineering Economics (Feb. 2021 – Jul. 2021).</li>
+                                    </ul>
+                                </a>
+                            </div>
+                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
+                                <a href="javascript:void(0)" class="timeline-content">
+                                    <div class="timeline-icon text-primary"><i data-feather="clipboard" class="fea icon-md"></i></div>
+                                    <h3 class="title mb-0">Project Control / Planning Engineer</h3>
+                                    <small class="company">Railway Construction, Shiraz, Iran</small>
+                                    <span class="badge skill-badge education-badge badge-light">Jun. 2015 – Feb. 2017</span>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li class="mb-1">Produced project schedules and progress reports for a railway infrastructure project.</li>
+                                        <li>Prepared engineering deliverables.</li>
+                                    </ul>
+                                </a>
+                            </div>
+                            <div class="timeline mt-4 wow animate__animated animate__fadeInUp" data-wow-delay=".8s">
+                                <a href="javascript:void(0)" class="timeline-content">
+                                    <div class="timeline-icon text-primary"><i data-feather="tool" class="fea icon-md"></i></div>
+                                    <h3 class="title mb-0">Engineering Intern</h3>
+                                    <small class="company">Cement Factory, Darab, Iran</small>
+                                    <span class="badge skill-badge education-badge badge-light">Jul. 2014 – Sep. 2014</span>
+                                    <ul class="description text-light-muted mt-2 ps-3">
+                                        <li>Implemented 5S methodology in the machinery workshop.</li>
+                                    </ul>
                                 </a>
                             </div>
                         </div>
@@ -382,44 +478,110 @@
                     <div class="container-title text-center mb-4 pb-2">
                         <div class="titles">
                             <h2 class="title text-capitalize mb-4">Skills &amp; Tools</h2>
-                            <p class="pera-title para-desc-600 text-light-muted mb-0 mx-auto section-sub">Professional skills, programming languages, and optimization software.</p>
+                            <p class="pera-title para-desc-600 text-light-muted mb-0 mx-auto section-sub">Methods, programming languages, and the solvers and analytics tools I build with.</p>
                             <span></span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="row g-4">
-                <div class="col-lg-4">
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
                     <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
-                        <h5 class="mb-3"><i data-feather="trending-up" class="fea icon-sm text-primary me-1"></i> Professional Skills</h5>
-                        <span class="skill-pill">Statistics &amp; Data Analysis</span>
-                        <span class="skill-pill">Bayesian Statistics &amp; Causality</span>
-                        <span class="skill-pill">Supervised &amp; Unsupervised ML</span>
-                        <span class="skill-pill">Causal Machine Learning</span>
+                        <h5 class="mb-3"><i data-feather="truck" class="fea icon-sm text-primary me-1"></i> Supply Chain &amp; Operations</h5>
+                        <div>
+                        <span class="skill-pill">Supply Chain Optimization</span>
+                        <span class="skill-pill">Production Planning</span>
+                        <span class="skill-pill">Scheduling</span>
+                        <span class="skill-pill">Logistics Optimization</span>
+                        <span class="skill-pill">Network Design</span>
+                        <span class="skill-pill">Resource Allocation</span>
+                        <span class="skill-pill">Operations Research</span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-4 col-md-6">
                     <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
-                        <h5 class="mb-3"><i data-feather="sliders" class="fea icon-sm text-primary me-1"></i> Optimization</h5>
-                        <span class="skill-pill">Mathematical Programming</span>
+                        <h5 class="mb-3"><i data-feather="sliders" class="fea icon-sm text-primary me-1"></i> Optimization &amp; OR</h5>
+                        <div>
+                        <span class="skill-pill">Mixed-Integer Programming</span>
                         <span class="skill-pill">Constraint Programming</span>
-                        <span class="skill-pill">Benders &amp; Dantzig–Wolfe Decomposition</span>
+                        <span class="skill-pill">Benders Decomposition</span>
+                        <span class="skill-pill">Dantzig–Wolfe Decomposition</span>
                         <span class="skill-pill">Nonlinear Optimization</span>
-                        <span class="skill-pill">Metaheuristic Algorithms</span>
+                        <span class="skill-pill">Metaheuristics</span>
+                        <span class="skill-pill">Queueing Theory</span>
+                        <span class="skill-pill">Game Theory</span>
+                        <span class="skill-pill">Pricing</span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-4 col-md-6">
                     <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
-                        <h5 class="mb-3"><i data-feather="terminal" class="fea icon-sm text-primary me-1"></i> Computer Skills</h5>
-                        <span class="skill-pill">MATLAB</span>
-                        <span class="skill-pill">Python</span>
-                        <span class="skill-pill">C</span>
-                        <span class="skill-pill">C++</span>
+                        <h5 class="mb-3"><i data-feather="check-circle" class="fea icon-sm text-primary me-1"></i> Quality &amp; Operations</h5>
+                        <div>
+                        <span class="skill-pill">FMEA (AIAG-VDA)</span>
+                        <span class="skill-pill">Root Cause Analysis, 8D</span>
+                        <span class="skill-pill">SPC</span>
+                        <span class="skill-pill">Six Sigma, DMAIC</span>
+                        <span class="skill-pill">Lean Manufacturing</span>
+                        <span class="skill-pill">5S</span>
+                        <span class="skill-pill">PMBOK Project Management</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
+                        <h5 class="mb-3"><i data-feather="database" class="fea icon-sm text-primary me-1"></i> Solvers &amp; Analytics</h5>
+                        <div>
                         <span class="skill-pill">IBM ILOG CPLEX</span>
                         <span class="skill-pill">Gurobi</span>
-                        <span class="skill-pill">D-Wave Quantum Annealing</span>
+                        <span class="skill-pill">GAMS</span>
+                        <span class="skill-pill">D-Wave</span>
                         <span class="skill-pill">IBM Qiskit</span>
+                        <span class="skill-pill">SQL</span>
+                        <span class="skill-pill">Power BI</span>
+                        <span class="skill-pill">Pandas</span>
+                        <span class="skill-pill">NumPy</span>
+                        <span class="skill-pill">SciPy</span>
+                        <span class="skill-pill">Minitab</span>
+                        <span class="skill-pill">MS Project</span>
+                        <span class="skill-pill">Excel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                        <h5 class="mb-3"><i data-feather="git-branch" class="fea icon-sm text-primary me-1"></i> Statistics &amp; Machine Learning</h5>
+                        <div>
+                        <span class="skill-pill">Bayesian Statistics</span>
+                        <span class="skill-pill">Probabilistic Graphical Models</span>
+                        <span class="skill-pill">Causal Inference</span>
+                        <span class="skill-pill">Causal Machine Learning</span>
+                        <span class="skill-pill">Supervised &amp; Unsupervised Learning</span>
+                        <span class="skill-pill">Data Analysis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
+                        <h5 class="mb-3"><i data-feather="cpu" class="fea icon-sm text-primary me-1"></i> Quantum Optimization</h5>
+                        <div>
+                        <span class="skill-pill">Quantum Annealing</span>
+                        <span class="skill-pill">QAOA</span>
+                        <span class="skill-pill">Grover-Based Algorithms</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card border-0 shadow-sm h-100 p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
+                        <h5 class="mb-3"><i data-feather="terminal" class="fea icon-sm text-primary me-1"></i> Programming</h5>
+                        <div>
+                        <span class="skill-pill">Python</span>
+                        <span class="skill-pill">C++</span>
+                        <span class="skill-pill">C</span>
+                        <span class="skill-pill">MATLAB</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -444,41 +606,48 @@
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
-                        <span class="pub-tag text-primary mb-2">Reliability Engineering &amp; System Safety · 2025</span>
-                        <h6 class="mb-2">A Framework for Integrated Data-Supported Failure and Root Cause Analysis</h6>
+                        <span class="pub-tag text-primary mb-2">FUSION 2026 · Conference</span>
+                        <h6 class="mb-2">pFMEA-Based Decision-Support Systems for Quality Management: A Case Study</h6>
                         <p class="text-light-muted mb-0 font-14">Mokhtarzadeh M., Rodríguez-Echeverría J., Gautama S.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
+                        <span class="pub-tag text-primary mb-2">Reliability Engineering &amp; System Safety · 2026</span>
+                        <h6 class="mb-2">A Framework for Integrated Data-Supported Failure and Root Cause Analysis</h6>
+                        <p class="text-light-muted mb-0 font-14">Mokhtarzadeh M., Rodríguez-Echeverría J., Gautama S.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
                         <span class="pub-tag text-primary mb-2">Journal of Intelligent Manufacturing · 2025</span>
                         <h6 class="mb-2">Hybrid Intelligence Failure Analysis for Industry 4.0: A Literature Review and Future Prospective</h6>
                         <p class="text-light-muted mb-0 font-14">Mokhtarzadeh M., Rodríguez-Echeverría J., Semanjski I., Gautama S.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
                         <span class="pub-tag text-primary mb-2">Int'l Journal of Production Research · 2022</span>
                         <h6 class="mb-2">Balancing Collaborative Human-Robot Assembly Lines to Optimize Cycle Time and Ergonomic Risk</h6>
                         <p class="text-light-muted mb-0 font-14">Stecke K., Mokhtarzadeh M.</p>
                     </div>
                 </div>
                 <!-- <div class="col-lg-4 col-md-6">
-                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
+                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
                         <span class="pub-tag text-primary mb-2">IFAC-PapersOnLine · 2024</span>
                         <h6 class="mb-2">Pure Data-Driven Machine Learning Challenges for pFMEA: A Case Study</h6>
                         <p class="text-light-muted mb-0 font-14">Mokhtarzadeh M., Rodríguez-Echeverría J., Zeren Z., Van Noten J., Gautama S.</p>
                     </div>
                 </div> -->
                 <div class="col-lg-4 col-md-6">
-                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
                         <span class="pub-tag text-primary mb-2">Applied Mathematical Modelling · 2021</span>
                         <h6 class="mb-2">A Novel Two-Stage Framework for Reducing Ergonomic Risks of a Mixed-Model Parallel U-Shaped Assembly Line</h6>
                         <p class="text-light-muted mb-0 font-14">Mokhtarzadeh M., Rabbani M., Manavizadeh N.</p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
+                    <div class="card pub-card rounded p-4 wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
                         <span class="pub-tag text-primary mb-2">Engineering Applications of AI · 2021</span>
                         <h6 class="mb-2">A Hybrid of Clustering and Meta-Heuristic Algorithms to Solve a p-Mobile Hub Location–Allocation Problem</h6>
                         <p class="text-light-muted mb-0 font-14">Mokhtarzadeh M., Tavakkoli-Moghaddam R., Triki C., Rahimi Y.</p>
@@ -489,7 +658,7 @@
             <div class="row">
                 <div class="col-12 mt-4 pt-2">
                     <div class="text-center">
-                        <a href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&hl=en" class="btn btn btn-primary rounded">View Full Publication List <i class="mdi mdi-chevron-right"></i></a>
+                        <a href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&amp;hl=en" class="btn btn btn-primary rounded">View Full Publication List <i class="mdi mdi-chevron-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -560,9 +729,9 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="card ref-card rounded p-4">
-                        <h6 class="mb-1">Prof. Thomas Schmitt</h6>
-                        <p class="text-light-muted mb-2 font-14">Foster School of Business, University of Washington, Seattle, WA</p>
-                        <a href="mailto:glennsch@u.washington.edu" class="text-primary font-14">glennsch@u.washington.edu</a>
+                        <h6 class="mb-1">Prof. Kathryn Stecke</h6>
+                        <p class="text-light-muted mb-2 font-14">Naveen Jindal School of Management, University of Texas at Dallas, Dallas, TX</p>
+                        <a href="mailto:KStecke@utdallas.edu" class="text-primary font-14">KStecke@utdallas.edu</a>
                     </div>
                 </div>
             </div>
@@ -747,6 +916,8 @@
                                     <li><a class="menu-link" href="#resume">Resume</a></li>
                                     <li><a class="menu-link" href="#publications">Publications</a></li>
                                     <li><a class="menu-link" href="#contact">Contact</a></li>
+                                    <li><a class="menu-link" href="files/CV-Mahdi-Mokhtarzadeh.pdf" download>Academic CV (PDF)</a></li>
+                                    <li><a class="menu-link" href="files/Resume-Mahdi-Mokhtarzadeh.pdf" download>Industry Résumé (PDF)</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -757,7 +928,7 @@
                             <div class="footer-main"><h6 class="footer-title mb-0">Elsewhere</h6></div>
                             <div class="footer-pages">
                                 <ul class="d-flex flex-column gap-2 list-unstyled mb-0">
-                                    <li class="mt-0"><a class="menu-link" href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&hl=en">Google Scholar</a></li>
+                                    <li class="mt-0"><a class="menu-link" href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&amp;hl=en">Google Scholar</a></li>
                                     <li><a class="menu-link" href="https://www.linkedin.com/in/mahdimokhtarzadeh/">LinkedIn</a></li>
                                     <li><a class="menu-link" href="https://orcid.org/0000-0002-0348-6718">ORCID</a></li>
                                     <li><a class="menu-link" href="https://www.researchgate.net/profile/Mahdi-Mokhtarzadeh?ev=hdr_xprf">ResearchGate</a></li>
@@ -773,7 +944,7 @@
                             <div class="footer-social mt-auto">
                                 <ul class="list-unstyled mb-0 mt-0 social-icon">
                                     <li class="list-inline-item me-1"><a href="https://www.linkedin.com/in/mahdimokhtarzadeh/" class="rounded-circle"><i class="mdi mdi-linkedin"></i></a></li>
-                                    <li class="list-inline-item me-1"><a href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&hl=en" class="rounded-circle"><i class="mdi mdi-google-plus"></i></a></li>
+                                    <li class="list-inline-item me-1"><a href="https://scholar.google.com/citations?user=5T_xrlsAAAAJ&amp;hl=en" class="rounded-circle"><i class="mdi mdi-google-plus"></i></a></li>
                                     <li class="list-inline-item me-1"><a href="mailto:mahdi.mokhtarzadeh@ugent.be" class="rounded-circle"><i class="mdi mdi-email-outline"></i></a></li>
                                 </ul>
                             </div>
@@ -828,6 +999,7 @@
                     'Quality Management.',
                     'Probabilistic Reasoning.',
                     'Production Scheduling.',
+                    'Quantum Optimization.',
                     'Industry 4.0 &amp; 5.0.'
                 ],
                 typeSpeed: 60,

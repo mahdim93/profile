@@ -3,529 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Gym Plan</title>
-<meta name="description" content="Revised 12-week training plan for natural-physique recomposition: three gym days, complementary home activity, nutrition tracking and exercise notes.">
+<title>Gym Plans</title>
+<meta name="description" content="Index of training plans.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ECEFF1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1114" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
 <style>
-/* Layout: a coach's program sheet — header facts + this week's phase, sticky strip (7 days | Program · Food · Supps · Elbow · Sources), one view at a time. */
 :root{
   --bg:#ECEFF1; --surface:#FFFFFF; --ink:#14181C; --muted:#56616B; --line:#D3D9DE;
-  --accent:#2347D6; --accent-soft:#E3E9FF; --chip:#E2E7EB; --video:#0E1114;
-  --g:#1D8048; --y:#A86E12; --r:#BF3428; --r-soft:#FBEAE8; --y-soft:#FBF1E0;
+  --m-accent:#2347D6; --m-soft:#E3E9FF;
+  --y-accent:#8A2E6F; --y-soft:#F7E4F1;
   --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
   --body:"Barlow","Segoe UI",system-ui,-apple-system,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0E1114; --surface:#171B20; --ink:#E8ECF0; --muted:#9BA6B1; --line:#2A3138;
-  --accent:#7D9BFF; --accent-soft:#1E2747; --chip:#20262C; --video:#000;
-  --g:#4CC07D; --y:#E2AA45; --r:#F0695C; --r-soft:#2E1B1A; --y-soft:#2B2416; color-scheme:dark }}
+  --m-accent:#7D9BFF; --m-soft:#1E2747;
+  --y-accent:#E58CC9; --y-soft:#2E1B29;
+  color-scheme:dark }}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);margin:0;padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--accent)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);margin:0;
+     padding:0 max(16px,env(safe-area-inset-left,0px)) 56px max(16px,env(safe-area-inset-right,0px));
+     padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:720px;margin:0 auto}
 
-header.top{padding-block:22px 4px;display:grid;gap:12px}
+header.top{padding-block:40px 26px}
 .eyebrow{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{font:700 42px/1 var(--display);letter-spacing:.01em;margin:6px 0 0;text-transform:uppercase}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
-@media (min-width:700px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.facts div{background:var(--surface);padding:10px 12px;min-width:0}
-.facts dt{font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:5px 0 0;font:700 19px/1.15 var(--display)}
-.now{display:flex;flex-direction:column;gap:4px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:15px}
-.now b{font:700 18px/1 var(--display);text-transform:uppercase;color:var(--accent);white-space:nowrap}
+h1{font:700 44px/1 var(--display);letter-spacing:.01em;margin:10px 0 0;text-transform:uppercase}
+.lede{color:var(--muted);margin:10px 0 0;max-width:46ch}
 
-nav.week{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-top:14px}
-.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-.days::-webkit-scrollbar{display:none}
-.day{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 6px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;flex:1 0 44px;min-width:44px}
-.day b{font:700 17px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.day span{font:600 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.day.gym span{color:var(--accent)}
-.day.info{flex-basis:auto}
-.sep{flex:0 0 1px;background:var(--line);margin:4px 2px}
-.day[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.day[aria-selected="true"] span{color:var(--bg);opacity:.8}
-.day i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.day:not(.is-today) i{visibility:hidden}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards{display:grid;gap:14px;margin-top:4px}
+@media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
 
-main{padding-block:18px 36px}
-.session-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.session-head h2{font:700 34px/1 var(--display);margin:0;text-transform:uppercase}
-.session-head h2 em{font-style:normal;color:var(--accent)}
-.session-meta{font:600 13px/1.2 var(--body);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.notes{display:grid;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
-.notes li{background:var(--chip);border-radius:8px;padding:10px 12px;font-size:15px;max-width:80ch}
-.notes li strong{font-weight:600}
-.notes li.warn{background:var(--r-soft)}
-.notes li.phase{background:var(--accent-soft)}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;
+      background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);
+      border-radius:12px;padding:20px 20px 22px;transition:transform .18s ease, box-shadow .18s ease}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.09)}
+.card .who{font:700 26px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.card .what{color:var(--muted);font-size:15px}
+.card .go{margin-top:10px;font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
 
-.list{display:grid;grid-template-columns:1fr;gap:14px;margin:0;padding:0;list-style:none;counter-reset:ex}
-@media (min-width:760px){.list{grid-template-columns:1fr 1fr}}
-.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.ex.fin{border-style:dashed}
-.video{position:relative;aspect-ratio:16/9;background:var(--video);width:100%;max-width:100%}
-.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
-.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
-.video .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(14,17,20,.72);display:grid;place-items:center}
-.video .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.video .lbl{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(14,17,20,.72);padding:5px 7px;border-radius:4px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;flex:1}
-.ex-title{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.ex-title::before{counter-increment:ex;content:counter(ex,decimal-leading-zero);font:700 15px/1 var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
-.ex h3{margin:0;font:600 18px/1.2 var(--body)}
-.ex .why{font-size:13px;color:var(--accent);margin:-4px 0 0}
-.sets{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
-.set{border:1px solid var(--line);border-radius:8px;padding:5px 9px 6px;min-width:52px;text-align:center}
-.set small{display:block;font:600 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.set b{display:block;font:700 22px/1.05 var(--display);font-variant-numeric:tabular-nums;margin-top:3px}
-.set.meta{border-style:dashed}
-.set.meta b{font-size:17px;margin-top:5px}
-.cue{margin:0;font-size:14.5px;color:var(--muted);line-height:1.45}
-.swap{margin:0;font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;background:var(--y-soft)}
-.swap.r{background:var(--r-soft)}
-.swap strong{font-weight:600}
-.foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:auto}
-.tag{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.tag.g{color:var(--g)} .tag.y{color:var(--y)} .tag.r{color:var(--r)}
-.log{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:13px;color:var(--muted)}
-.hint{font-size:12px;opacity:.75;margin-left:auto}
-.log input{width:70px;font:600 15px/1 var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.card.mahdi{border-left-color:var(--m-accent)}
+.card.mahdi .go{color:var(--m-accent)}
+.card.mahdi:hover{background:var(--m-soft)}
+.card.maryam{border-left-color:var(--y-accent)}
+.card.maryam .go{color:var(--y-accent)}
+.card.maryam:hover{background:var(--y-soft)}
 
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
-.panel h3{font:700 22px/1.1 var(--display);text-transform:uppercase;margin:0 0 8px}
-.panel p{margin:0 0 10px;max-width:72ch}
-.panel p:last-child{margin-bottom:0}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{font:600 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-td b{font-weight:600}
-tr.cur td{background:var(--accent-soft)}
-.bar{height:8px;border-radius:4px;background:var(--chip);position:relative;min-width:90px;margin-top:6px}
-.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--accent)}
-.bar .zone{position:absolute;top:-3px;bottom:-3px;border-left:1px dashed var(--muted);border-right:1px dashed var(--muted)}
-.pill{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.pill.hi{color:var(--g)} .pill.md{color:var(--y)} .pill.lo{color:var(--muted)}
-ul.plain,ol.plain{margin:0;padding-left:18px;display:grid;gap:6px}
-.grid2{display:grid;gap:12px;margin-top:12px}
-@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid2 .panel{margin-top:0}}
-.supp h3{margin:0}
-.supp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.kv{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;margin:0 0 10px}
-.kv div{display:contents}
-.kv dt{font:600 11px/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.kv dd{margin:0;font-weight:500}
-ol.block{list-style:none;margin:0;padding:0;display:grid;gap:0}
-ol.block li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line)}
-ol.block li:last-child{border-bottom:0}
-ol.block li.cur{background:var(--accent-soft);border-radius:8px}
-ol.block .wk{font:700 17px/1.3 var(--display);text-transform:uppercase;font-variant-numeric:tabular-nums}
-ol.block b{font:700 17px/1.3 var(--display);text-transform:uppercase}
-ol.block p{margin:4px 0 0;font-size:15px;color:var(--muted)}
-.cite{font-size:13px;color:var(--muted)}
-ol.src{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px}
-ol.src span{color:var(--muted)}
-footer{color:var(--muted);font-size:13px;padding-block:8px 32px;border-top:1px solid var(--line)}
-footer p{margin:8px 0;max-width:80ch}
-@media (max-width:420px){h1{font-size:36px}}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--ink)}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <header class="top">
-    <div>
-      <div class="eyebrow">Block 1 · 26 Oct 2026 – 17 Jan 2027</div>
-      <h1>My Gym Plan</h1>
-    </div>
-    <dl class="facts">
-      <div><dt>Goal</dt><dd>Natural physique · recomposition</dd></div>
-      <div><dt>Gym</dt><dd>Mon · Thu · Sat</dd></div>
-      <div><dt>Home</dt><dd>Wed · Fri · Sun</dd></div>
-      <div><dt>Daily</dt><dd>140–160 g protein · 8–10k steps</dd></div>
-    </dl>
-    <div class="now" id="now"></div>
+    <div class="eyebrow">Training</div>
+    <h1>Gym Plans</h1>
+    <p class="lede">Two separate programs, each with its own schedule, exercise notes, nutrition and sources.</p>
   </header>
-</div>
-<nav class="week" aria-label="Plan sections">
-  <div class="wrap"><div class="days" role="tablist" id="days"></div></div>
-</nav>
-<div class="wrap">
-  <main id="main"></main>
+
+  <main class="cards">
+    <a class="card mahdi" href="mahdi/">
+      <span class="who">Mahdi</span>
+      <span class="what">Three gym days with complementary home activity — recomposition block.</span>
+      <span class="go">Open plan →</span>
+    </a>
+
+    <a class="card maryam" href="maryam/">
+      <span class="who">Maryam</span>
+      <span class="what">Full program with rest days, food, supplements and progress tracking.</span>
+      <span class="go">Open plan →</span>
+    </a>
+  </main>
+
   <footer>
-    <p><strong>Sets.</strong> 6 · 8 · 10 means three sets: the first is the heaviest for 6 reps, then reduce the weight about 10% each set. <strong>RIR</strong> = reps left in the tank when you stop. When you hit every rep on every set at the week's RIR, add weight next session.</p>
-    <p>Demo videos are YouTube Shorts (form demos and tips) chosen to match each exercise. They belong to their creators. The kg log is shared across your devices through Firebase.</p>
+    <a href="../">← Back to Mahdi Mokhtarzadeh's site</a>
   </footer>
-</div>
 
-<script>
-/* ---------- Block calendar ---------- */
-const START=new Date(2026,9,26);
-const WEEK=Math.floor((Date.now()-START)/(7*864e5))+1;
-const BLOCK=[
- {w:"1",name:"Intro",rir:"3",text:"Find your working weights. Stop every set with 3 reps left. Learn the technique from the videos."},
- {w:"2–5",name:"Build",rir:"1–2",text:"Full sets. Add weight whenever you hit every rep at RIR 1–2."},
- {w:"6",name:"Deload if needed",rir:"4",text:"Reduce sets and/or load if fatigue is accumulating. A deload can be moved earlier when performance, recovery or joint tolerance deteriorates."},
- {w:"7–11",name:"Progress",rir:"1–3",text:"Progress reps or load when technique and target RIR are met. Keep most sets 1–3 reps from failure; failure is optional on safe isolation exercises."},
- {w:"12",name:"Deload + review",rir:"4",text:"Reduce sets and effort. Review weight trend, waist, photos and performance; do not test maximal lifts."}
-];
-const phaseOf=w=>w<=1?0:w<=5?1:w===6?2:w<=11?3:4;
-const PH = WEEK>=1&&WEEK<=12 ? BLOCK[phaseOf(WEEK)] : null;
-document.getElementById("now").innerHTML = WEEK<1
-  ? `<b>Starts Mon</b><span>Week 1 begins 26 October. First week: ${BLOCK[0].text}</span>`
-  : WEEK>12 ? `<b>Block done</b><span>Time to reassess and plan block 2.</span>`
-  : `<b>Week ${WEEK} · ${PH.name}</b><span>RIR ${PH.rir}. ${PH.text}</span>`;
-
-/* ---------- Videos ---------- */
-const YT={
- bench:"KkB7udB7qmg", incline_db:"8fXfwG4ftaQ", crossover:"Pj_A2iy171k", cable_row:"8QuMq1GMMng", db_curl:"iui51E31sX8", preacher:"jilTTmyEoYY", lat_raise:"mRfJZsn5DYY",
- pullup:"9rckBLbVe8c", row:"Iv7E8xAsUv0", pulldown:"bNmvKpJSWKM", face_pull:"pB9qVPwWp1I", oh_ext:"NTk0Igxqcsk", pushdown:"1FjkhpZsaxc", chest_press:"4YpxZXFADmc",
- squat:"qTuoO_E81PQ", rdl:"g5u75sgpn04", leg_press:"EotSw18oR9w", seated_curl:"ty9IWTDi5vI", shoulder_press:"6v4nrRVySj0", shrug:"dwTcBceq-wI",
- split_squat:"-RffMuhmYc4", calf:"av6Wvemsv4w", crunch:"Zg7ZR9nLzjw", flutter:"rqyyVGT3vHI", rev_crunch:"htNbXv1b1Tk", wrist_curl:"VGkF2NTtao0",
- walk_tm:"9ccVxEvWtpA", incline_bench:"UogqSjfNQwE", db_bench:"5Y3VZsLb1Ys", pec_deck:"7UkHrCK5CDM", hammer:"M2u5Q2J6xDQ", straight_arm:"hAMcfubonDc", dip_machine:"Zg0tT27iYuY", rev_pushdown:"nFoOW6zy6Bw", leg_ext:"uM86QE59Tgc", calf_machine:"8CesNSEsRTI", rear_fly:"O2J8Qs7Wl3U", bw_squat:"n_xLyzPEX7A", sl_bridge:"n1IZ168x2Bw", hip_thrust:"W86oVlnLqY4", cable_crunch:"dkGwcfo9zto", db_row:"H8jf3DwlIlo", russian_twist:"l5O909XJryI", bike:"JjuH3j6ydsA", stairs:"01H1FkKiQMI", hip_flexor:"F55tzqJggAY", ham_stretch:"Il1L75v6gq0"
-};
-
-/* ---------- Sessions ---------- */
-const WARM="<strong>Warm-up, 10 min:</strong> 5 min easy bike, then ramp-up sets for exercise 01: 10 reps at ~40%, 5 reps at ~60%, 3 reps at ~80% of your first working set.";
-const fin=(ex,name,dose,detail,cue)=>({ex,name,sets:[dose],meta:detail,tag:"g",fin:true,cue});
-const DAYS=[
- {key:"mon",short:"Mon",day:"Monday",kind:"gym",label:"Gym",title:"Gym A",sub:"Chest · biceps · side delts",notes:[WARM],items:[
-  {ex:"bench",name:"Barbell bench press",sets:[6,8,10,12],rest:"2–3 min",tag:"y",cue:"Shoulder blades back and down, feet planted. Bar to mid-chest, press up and slightly back."},
-  {ex:"incline_bench",name:"Incline barbell press",sets:[6,8,10,12],rest:"2–3 min",tag:"y",cue:"Bench at 30°. Bar touches the upper chest, elbows about 45° from the body."},
-  {ex:"incline_db",name:"Incline dumbbell press",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Bench at 30°, controlled lowering, no clanking at the top."},
-  {ex:"pec_deck",name:"Pec deck",sets:[10,12,15],rest:"75 s",tag:"y",cue:"Fixed soft elbow, full stretch, squeeze 1 s with the handles together."},
-  {ex:"crossover",name:"Cable crossover",sets:[10,12,15],rest:"75 s",tag:"y",cue:"Step forward, slight lean, bring the handles together in front of the lower chest."},
-  {ex:"db_curl",name:"Dumbbell curl",sets:[8,10],rest:"60–90 s",tag:"y",cue:"Elbows pinned to your sides, no swinging, palms turn up as you curl."},
-  {ex:"hammer",name:"Hammer curl",sets:[10,12],rest:"60–90 s",tag:"y",cue:"Thumbs up, elbows still, curl to shoulder height, lower over 2 s."},
-  {ex:"lat_raise",name:"Lateral raise",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Light dumbbells, lead with the elbows up to shoulder height, 2 s down."},
-  fin("bike","Easy bike","5 min","Zone 2","Cool-down. Cycling interferes less with muscle growth than running.")
- ]},
- {key:"tue",short:"Tue",day:"Tuesday",kind:"rest",label:"Rest",title:"Rest",sub:"Dutch class",notes:["Rest from training. Reach 8,000–10,000 steps. Take creatine as usual."],items:[]},
- {key:"wed",short:"Wed",day:"Wednesday",kind:"home",label:"Home",title:"Home A",sub:"Legs · calves · abs",notes:["Bodyweight session. Use a controlled 2–3 s lowering phase and a challenging variation; stop with 1–3 good reps in reserve. If sets become easy at the top of the rep range, progress the variation or add a backpack load if safe."],items:[
-  {ex:"split_squat",name:"Bulgarian split squat",sets:[12,15,15],rest:"60 s",unit:"/ leg",tag:"g",cue:"Rear foot on a chair or sofa. Drop the back knee straight down. Slow 3 s lowering makes bodyweight hard enough."},
-  {ex:"bw_squat",name:"Bodyweight squat",sets:[20,20,25],rest:"60 s",tag:"g",cue:"3 s down, 1 s pause at the bottom, stand up fast."},
-  {ex:"sl_bridge",name:"Single-leg glute bridge",sets:[12,15,15],rest:"45 s",unit:"/ leg",tag:"g",cue:"One foot planted, other leg straight. Hips rise level, 2 s squeeze at the top."},
-  {ex:"calf",name:"Single-leg calf raise on a step",sets:[12,15,15,15],rest:"45 s",unit:"/ leg",tag:"g",cue:"2 s pause with the heel low in the stretch, then rise as high as possible."},
-  {ex:"crunch",name:"Crunch",sets:[15,15,20],rest:"45 s",tag:"g",cue:"Hands across the chest, curl ribs toward hips, exhale at the top."}
- ]},
- {key:"thu",short:"Thu",day:"Thursday",kind:"gym",label:"Gym",title:"Gym B",sub:"Back · triceps · rear delts · abs",notes:[WARM],items:[
-  {ex:"pullup",name:"Pull-up (assisted if needed)",sets:[6,8,10],rest:"2–3 min",tag:"y",cue:"Pull the chest toward the bar, elbows down and back. Use the assisted machine to hit the reps."},
-  {ex:"pulldown",name:"Lat pulldown, neutral grip",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Slight lean back, pull to the upper chest, and stay within a comfortable range."},
-  {ex:"cable_row",name:"Seated cable row",sets:[8,10,12],rest:"90 s",tag:"y",cue:"Chest tall, pull to the navel, pause 1 s with shoulder blades squeezed."},
-  {ex:"db_row",name:"Single-arm dumbbell row",sets:[10,12,12],rest:"75 s",unit:"/ arm",tag:"y",why:"One arm at a time: longer stretch and fixes left–right differences.",cue:"Knee and hand on a bench, flat back, pull the dumbbell to the hip, full stretch at the bottom."},
-  {ex:"straight_arm",name:"Straight-arm cable pulldown",sets:[10,12,15],rest:"60 s",tag:"y",cue:"Arms almost straight, sweep the bar from eye level to the thighs using the lats."},
-  {ex:"face_pull",name:"Face pull",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Rope at face height, pull toward the forehead, elbows high."},
-  {ex:"pushdown",name:"Cable triceps pushdown",sets:[8,10,12],rest:"75–90 s",tag:"y",cue:"Elbows pinned at your sides, push down, squeeze 1 s."},
-  {ex:"oh_ext",name:"Overhead cable triceps extension",sets:[8,10,12],rest:"75 s",tag:"y",why:"Overhead work grew ~40% more triceps than arms-down in a 12-week study.",cue:"Face away from the cable, elbows by your ears, lower behind the head, extend."},
-  {ex:"cable_crunch",name:"Kneeling cable crunch",sets:[12,15,15],rest:"60 s",tag:"g",why:"Weighted ab work: home abs are bodyweight only.",cue:"Rope beside your head, hips still, curl the ribs down toward the hips, exhale hard."},
-  fin("bike","Easy bike","5 min","Zone 2","Cool-down.")
- ]},
- {key:"fri",short:"Fri",day:"Friday",kind:"home",label:"Home",title:"Home B",sub:"Abs · calves · grip · cardio",notes:["Easy session: Saturday is leg day. Keep core work controlled, grip work optional, and cardio conversational so it does not impair Saturday performance."],items:[
-  {ex:"rev_crunch",name:"Reverse crunch",sets:[12,15,15],rest:"45 s",tag:"g",cue:"Curl the hips toward the chest, lower over 3 seconds."},
-  {ex:"calf",name:"Calf raise on a step (both legs)",sets:[20,20,25],rest:"45 s",tag:"g",cue:"Full stretch, full rise, 1 s pause at the top."},
-  {ex:null,name:"Towel wring and grip squeeze",sets:[15,15,15],rest:"30 s",tag:"y",cue:"Forearm work without weights: wring a rolled towel both directions, then squeeze a soft ball."},
-  fin("walk_tm","Steady cardio: brisk walk or bike","20 min","Zone 2 · talk pace","Easy enough to hold a conversation.")
- ]},
- {key:"sat",short:"Sat",day:"Saturday",kind:"gym",label:"Gym",title:"Gym C",sub:"Legs · glutes · shoulders · traps",notes:[WARM.replace("5 min easy bike","5 min easy bike, leg swings")],items:[
-  {ex:"squat",name:"Barbell squat",sets:[6,8,10,10],rest:"2–3 min",tag:"y",cue:"Brace, sit down between the heels to at least parallel, drive up."},
-  {ex:"leg_press",name:"Leg press",sets:[8,10,12,15],rest:"2 min",tag:"g",cue:"Lower until knees reach about 90° without the lower back lifting."},
-  {ex:"rdl",name:"Romanian deadlift",sets:[8,10,12],rest:"2 min",tag:"y",cue:"Soft knees, hips back, bar close to the legs, lower until a strong hamstring stretch."},
-  {ex:"hip_thrust",name:"Barbell hip thrust",sets:[8,10,10],rest:"2 min",tag:"g",why:"Heavy direct glute work, the one big gap in the gym days.",cue:"Upper back on the bench edge, bar pad on the hips. Drive up until thighs are flat, 2 s squeeze, chin tucked."},
-  {ex:"seated_curl",name:"Seated leg curl",sets:[6,8,10,12],rest:"90 s",tag:"g",why:"Seated curls grew more hamstring than lying curls (about 14% vs 9%).",cue:"Knee lined up with the pivot, curl fully, lower over 3 seconds."},
-  {ex:"leg_ext",name:"Leg extension",sets:[10,12,15],rest:"75 s",tag:"g",cue:"Squeeze 1 s at full extension, lower over 3 s."},
-  {ex:"calf_machine",name:"Standing calf raise machine",sets:[8,10,12],rest:"60–90 s",tag:"g",why:"Heavy calf work here, since home calves are bodyweight only.",cue:"2 s pause in the stretch, full rise on the toes."},
-  {ex:"shoulder_press",name:"Machine shoulder press",sets:[6,8,10],rest:"2 min",tag:"y",cue:"Handles at shoulder height, press up without arching your back."},
-  {ex:"lat_raise",name:"Lateral raise",sets:[8,10,12],rest:"60 s",tag:"y",cue:"Lead with the elbows, 2 s down."},
-  {ex:"rear_fly",name:"Reverse pec deck (rear delts)",sets:[12,15,15],rest:"60 s",tag:"y",cue:"Chest on the pad, sweep the arms back to the shoulder line, soft elbows."},
-  {ex:"shrug",name:"Dumbbell shrug",sets:[10,12,12],rest:"60 s",tag:"y",cue:"Shoulders straight up, 1 s squeeze, no rolling."},
- ]},
- {key:"sun",short:"Sun",day:"Sunday",kind:"home",label:"Home",title:"Home C",sub:"Long walk · abs and obliques · mobility",notes:["<strong>Weekly check-in:</strong> average morning weight, waist at the navel, key lifts, sleep/recovery. Compare trends over 2–3 weeks rather than reacting to one weigh-in."],items:[
-  fin(null,"Long walk or bike ride","30–35 min","Easy, outdoors","Conversational pace."),
-  {ex:"russian_twist",name:"Russian twist",sets:[15,20,20],rest:"45 s",unit:"/ side",tag:"g",why:"Obliques: the one ab area the plan didn't train.",cue:"Lean back slightly, feet on the floor, rotate the ribs side to side under control; hold a plate when it gets easy."},
-  {ex:"hip_flexor",name:"Hip flexor stretch",sets:["2 × 30 s"],meta:"each side",tag:"g",cue:"Half-kneeling, tuck the pelvis, shift forward gently."},
-  {ex:"ham_stretch",name:"Hamstring stretch",sets:["2 × 30 s"],meta:"each side",tag:"g",cue:"Lying down, towel around the foot so the arms stay relaxed."}
- ]},
- {sep:true},
- {key:"program",short:"Plan",day:"The program",kind:"info",label:"Why",title:"",sub:"Structure · volume · progression",time:"",notes:[],items:[]},
- {key:"food",short:"Food",day:"Nutrition",kind:"info",label:"Diet",title:"",sub:"Calories · protein · sample day",time:"",notes:[],items:[]},
- {key:"supps",short:"Supps",day:"Supplements",kind:"info",label:"Daily",title:"",sub:"What to take and when",time:"",notes:[],items:[]},
- {key:"sources",short:"Refs",day:"Sources",kind:"info",label:"Science",title:"",sub:"Research behind the plan",time:"",notes:[],items:[]}
-];
-
-/* ---------- Info pages ---------- */
-const VOL=[
- ["Chest","Mon 17",17,"10–20"],["Back (lats, mid-back)","Thu 15 (+ face pulls)",15,"10–20"],["Quads","Sat 11 · Wed 6",17,"10–16"],
- ["Hamstrings","Sat 7 (+ bridges)",8,"8–12"],["Glutes","Sat 10 · Wed 9 (+ indirect)",19,"10–20"],["Side delts","Mon 3 · Sat 3 (+ presses)",8,"6–12"],
- ["Rear delts","Thu 3 · Sat 3 (+ rows)",10,"6–12"],["Biceps","Mon 4 (+ pulls)",13,"8–16"],["Triceps","Thu 6 (+ presses)",14,"8–16"],
- ["Calves","Sat 3 · Wed 4 · Fri 3",10,"6–12"],["Abs (incl. obliques)","Thu 3 · Sun 3 · Wed 3 · Fri 3",12,"8–16"]
-];
-const volRows=VOL.map(([m,where,n,rng])=>{const [lo,hi]=rng.split("–").map(Number);return `<tr><td><b>${m}</b><div class="bar" aria-hidden="true"><span class="zone" style="left:${lo/24*100}%;right:${100-hi/24*100}%"></span><i style="width:${Math.min(n,24)/24*100}%"></i></div></td><td>${where}</td><td class="n">${n}</td><td class="n">${rng}</td></tr>`}).join("");
-const blockRows=BLOCK.map((b,i)=>`<li class="${PH&&phaseOf(WEEK)===i?"cur":""}"><div class="wk">Week ${b.w}</div><div><b>${b.name}</b> <span class="pill lo">RIR ${b.rir}</span><p>${b.text}</p></div></li>`).join("");
-const PAGES={
-program:`
-<div class="panel">
-  <h3>How the week is built</h3>
-  <p>This is a three-day gym split plus three complementary home/activity days. Chest and back days use five exercises for the main muscle (about 75 minutes); leg day stays the longest. Direct arm work stays modest because pressing and pulling already train the arms. The goal is productive, recoverable work—not maximizing the number of exercises. Treat weekly-set totals as estimates: indirect work and exercise effort vary by person.</p>
-  <p>The rep ladders are a way to organize working sets, not a requirement to increase weight every set. Keep technique consistent and rest long enough to perform well. If a ladder makes load or effort inconsistent, use a stable load across sets within the prescribed rep range.</p>
 </div>
-<div class="panel">
-  <h3>12-week block</h3>
-  <ol class="block">${blockRows}</ol>
-</div>
-<div class="panel">
-  <h3>Weekly hard sets per muscle</h3>
-  <p>Approximate weekly set estimates. Direct sets are easier to count than indirect work, so use these as planning guides rather than precise biological totals. Begin near the lower-to-middle part of the target range and add sets only when performance, recovery, and muscle-specific progress justify it.</p>
-  <div class="tbl"><table><thead><tr><th>Muscle</th><th>Where</th><th>Sets</th><th>Target</th></tr></thead><tbody>${volRows}</tbody></table></div>
-  <p class="cite" style="margin-top:10px">Direct arm sets are deliberately few because presses and pulls also train the arms. If a muscle is not progressing after several weeks despite good effort, technique, nutrition, and recovery, add 1–2 weekly sets for that muscle and reassess. If performance declines or joint symptoms rise, remove accessory work first.</p>
-</div>
-<div class="grid2">
-  <div class="panel"><h3>Progression rules</h3><ol class="plain">
-    <li>Use the RIR of the current week (shown at the top of the page).</li>
-    <li>When every set hits its target reps at that RIR for <strong>two sessions in a row</strong>, add weight: +2.5 kg on barbell and leg lifts, the next dumbbell or pin on the rest. Until then, add a rep where you can.</li>
-    <li>If reps drop two sessions in a row, keep the weight, check sleep and food, and take the deload early if needed.</li>
-    <li>Log your heaviest set in the kg box on each card.</li></ol></div>
-  <div class="panel"><h3>Rest and effort</h3><ul class="plain">
-    <li>Compound lifts: 2–3 minutes. Isolation: 60–90 seconds. Longer rests on big lifts support more growth.</li>
-    <li>Most compound sets: finish with 1–3 good reps in reserve (RIR). Isolation sets usually finish with 1–2 RIR; failure is optional, not mandatory.</li>
-    <li>Do not grind reps or force end-range positions.</li></ul></div>
-</div>
-<div class="grid2">
-  <div class="panel"><h3>Cardio and steps</h3><ul class="plain">
-    <li>Aim for 8,000–10,000 steps a day if practical; keep activity sustainable.</li>
-    <li>Keep cardio conversational on home days (brisk walk or easy bike). Skip hard intervals on leg days so they do not affect recovery.</li>
-    <li>Do cardio after lifting or on home days, not before lifting.</li></ul></div>
-  <div class="panel"><h3>Desk days</h3><ul class="plain">
-    <li>Long hours sitting: every hour, stand up for about a minute and stretch the chest (hands behind you, open the shoulders) and the lower back.</li>
-    <li>A short walk at lunch adds 2,000–3,000 steps toward your daily target.</li></ul></div>
-  <div class="panel"><h3>Sleep</h3><p>7–9 hours. In a diet study, people sleeping 5.5 h instead of 8.5 h lost more muscle and less fat on the same calories.</p></div>
-</div>`,
-food:`
-<div class="panel">
-  <h3>Daily targets</h3>
-  <p>A small calorie deficit with high protein lets you lose fat while still building muscle. For recomposition, begin with a modest deficit. A useful initial pace is roughly 0.25–0.5% of body weight per week, but use the slower end if strength, recovery, or muscle gain are priorities. The calorie numbers below are starting estimates, not measured maintenance needs.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Target</th><th>Gym day</th><th>Home or rest day</th></tr></thead>
-    <tbody>
-      <tr><td>Calories</td><td class="n">~2,300 kcal</td><td class="n">~2,100 kcal</td></tr>
-      <tr><td>Protein</td><td class="n">140–160 g</td><td class="n">140–160 g</td></tr>
-      <tr><td>Fat</td><td class="n">55–70 g</td><td class="n">55–70 g</td></tr>
-      <tr><td>Carbohydrates</td><td class="n">~260 g</td><td class="n">~210 g</td></tr>
-      <tr><td>Water</td><td class="n">2.5–3 L</td><td class="n">2.5–3 L</td></tr>
-    </tbody>
-  </table></div>
-  <p class="cite" style="margin-top:10px">Keep protein consistent at 140–160 g/day if that suits your current body weight and dietary needs. Adjust calories based on 2–3 weeks of average body weight, waist, performance and adherence; body weight alone cannot tell the whole recomposition story.</p>
-</div>
-<div class="panel">
-  <h3>Sample day · ~2,150 kcal · ~155 g protein</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Meal</th><th>Food</th><th>Protein</th></tr></thead>
-    <tbody>
-      <tr><td>Breakfast</td><td>250 g skyr or Greek yogurt, 50 g oats, 100 g berries, 15 g nuts</td><td class="n">~34 g</td></tr>
-      <tr><td>Lunch</td><td>150 g chicken breast, 80 g rice (dry), 200 g vegetables, 1 tbsp olive oil</td><td class="n">~44 g</td></tr>
-      <tr><td>After gym / snack</td><td>Whey shake (30 g) + banana</td><td class="n">~25 g</td></tr>
-      <tr><td>Dinner</td><td>150 g salmon or lean beef, or 250 g cooked lentils; 250 g potatoes; 200 g vegetables</td><td class="n">~38 g</td></tr>
-      <tr><td>Evening</td><td>200 g lean plattekaas (quark) + a piece of fruit</td><td class="n">~16 g</td></tr>
-    </tbody>
-  </table></div>
-  <p style="margin-top:10px">Gym days: add about 50 g rice (dry) or a slice of whole-grain bread, and one more piece of fruit.</p>
-</div>
-<div class="grid2">
-  <div class="panel"><h3>Rules</h3><ul class="plain">
-    <li>4 meals, 30–40 g protein each, every 3–4 hours.</li>
-    <li>Half the plate vegetables at lunch and dinner.</li>
-    <li>Limit alcohol, sugary drinks and fried snacks.</li>
-    <li>Log food in an app for the first 2 weeks to learn portions.</li>
-    <li>Training after work: a light snack 45–60 min before (banana and yogurt, or bread with cheese).</li></ul></div>
-  <div class="panel"><h3>When to adjust</h3><ul class="plain">
-    <li>Weigh 3–4 mornings a week; use the weekly average.</li>
-    <li>No change in average weight or waist for 2–3 weeks → first check tracking consistency; if consistent, reduce by about 100–150 kcal/day or add a little activity.</li>
-    <li>Weight falling faster than about 0.5–0.75%/week, or performance/recovery declining → consider adding 100–200 kcal/day.</li></ul></div>
-</div>`,
-supps:`
-<div class="grid2" style="margin-top:0">
-${[
- ["Creatine monohydrate","Essential","hi","3–5 g a day","Every day, any time. Gym days: in your post-workout shake.","The most effective supplement for training: more reps per set and more lean mass. Optional faster start: 20 g a day (4 × 5 g) for 5–7 days."],
- ["Whey protein","Essential","hi","1 scoop, 25–30 g","After training, or when food falls short of your protein target.","Convenient protein, not magic. Only needed when meals don't reach 140–160 g."],
- ["Vitamin D3","Recommended","md","1,000–2,000 IU","With breakfast, October to March.","Little sun in Belgium in winter. Supports bone health, relevant after your fracture. Ask your doctor to check your level."],
- ["Omega-3 fish oil","Optional","md","1–2 g EPA+DHA","With a meal.","Only if you eat oily fish less than twice a week."],
- ["Caffeine (coffee)","Optional","lo","1–2 cups","30–60 min before the gym, not after 14:00.","Better focus and performance. Late caffeine costs sleep, which costs muscle."]
-].map(([n,p,pc,dose,when,why])=>`<div class="panel supp"><div class="supp-head"><h3>${n}</h3><span class="pill ${pc}">${p}</span></div><dl class="kv"><div><dt>Dose</dt><dd>${dose}</dd></div><div><dt>When</dt><dd>${when}</dd></div></dl><p>${why}</p></div>`).join("")}
-</div>
-<div class="panel">
-  <h3>Daily timing</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Time</th><th>Gym day</th><th>Home or rest day</th></tr></thead>
-    <tbody>
-      <tr><td class="n">Breakfast</td><td>Vitamin D3 · omega-3</td><td>Vitamin D3 · omega-3</td></tr>
-      <tr><td class="n">Before training</td><td>Coffee, 30–60 min before</td><td>—</td></tr>
-      <tr><td class="n">After training</td><td>Whey + 5 g creatine</td><td>—</td></tr>
-      <tr><td class="n">Any time</td><td>—</td><td>5 g creatine · whey only if protein is short</td></tr>
-    </tbody>
-  </table></div>
-</div>
-<div class="grid2">
-  <div class="panel"><h3>Creatine notes</h3><ul class="plain">
-    <li>Plain creatine monohydrate is the best-studied form; skip expensive versions.</li>
-    <li>Expect 1–2 kg on the scale in the first weeks: water in the muscle, not fat.</li>
-    <li>Long-term studies in healthy adults show no harm at normal doses.</li></ul></div>
-  <div class="panel"><h3>Not worth buying</h3><ul class="plain">
-    <li>BCAAs (pointless with enough protein)</li><li>Fat burners</li><li>Testosterone boosters</li><li>Mass gainers</li></ul></div>
-</div>
-<div class="panel"><p>Recovering from a fracture: tell your doctor which supplements you take. Ask before adding calcium tablets; dairy in your diet usually covers it.</p></div>`,
-sources:`
-<div class="panel">
-  <h3>Research behind the plan</h3>
-  <ol class="src">
-    <li>Pelland et al. (2026), <i>Sports Medicine</i>: more weekly sets build more muscle with diminishing returns; frequency matters little once volume is equal. <a href="https://train.fitness/personal-trainer-blogs/not-all-sets-are-created-equal" target="_blank" rel="noopener">Summary</a> · <a href="https://biolayne.com/reps/issue-31/the-king-of-volume-metas/" target="_blank" rel="noopener">Review</a></li>
-    <li>Remmert et al. (2025, preprint): growth from extra sets in one session levels off around 11 sets per muscle. <a href="https://sportrxiv.org/index.php/server/preprint/view/537" target="_blank" rel="noopener">SportRxiv</a></li>
-    <li>Schoenfeld et al. (2017) and later analyses: 10+ weekly sets per muscle outperform fewer; 10–20 is the practical range. <a href="https://builtwithscience.com/fitness-tips/how-many-sets-per-muscle-group-per-week/" target="_blank" rel="noopener">Overview</a></li>
-    <li>Robinson et al. (2024), <i>Sports Medicine</i>: training closer to failure increases muscle growth; strength is less affected. <a href="https://www.fau.edu/newsdesk/articles/muscle-growth-strength-study" target="_blank" rel="noopener">FAU</a></li>
-    <li>Singer et al. (2024): rest periods over 60 seconds favour hypertrophy. <a href="https://biolayne.com/reps/issue-28/which-between-set-rest-interval-is-best-for-muscle-growth/" target="_blank" rel="noopener">Review</a></li>
-    <li>Low- vs high-load meta-analysis: similar growth across rep ranges when sets are hard; heavier loads build more strength. <a href="https://cka.ca/en/kas-current-issues/strength-and-hypertrophy-adaptations-between-low--vs-high-load-resistance-training" target="_blank" rel="noopener">CKA</a></li>
-    <li>Cardozo et al. (2023): pyramid sets are not better or worse than traditional sets. <a href="https://biolayne.com/reps/issue-22/climbing-the-pyramid-of-gains-pyramidal-training/" target="_blank" rel="noopener">Review</a></li>
-    <li>Bartolomei et al. (2021), <i>J Strength Cond Res</i>: split and full-body routines gave similar results in trained men. <a href="https://cris.unibo.it/bitstream/11585/906365/3/total%20split%20PDF.pdf" target="_blank" rel="noopener">PDF</a></li>
-    <li>Maeo et al. (2021), <i>Med Sci Sports Exerc</i>: seated leg curls grew the hamstrings more than lying curls. <a href="https://sci-sport.com/en/hypertrophy-and-hamstring-protection-seated-prone-leg-curl/" target="_blank" rel="noopener">Summary</a></li>
-    <li>Maeo et al. (2022), <i>Eur J Sport Sci</i>: overhead triceps extensions grew more triceps than arms-down extensions. <a href="https://sci-sport.com/en/triceps-hypertrophy-impact-of-arm-position/" target="_blank" rel="noopener">Summary</a></li>
-    <li>Bell et al. (2023), <i>Sports Medicine – Open</i>: deload consensus, typically about a week every 4–8 weeks. <a href="https://shura.shu.ac.uk/32417/1/s40798-023-00633-0.pdf" target="_blank" rel="noopener">PDF</a></li>
-    <li>Lundberg et al. (2022): concurrent cardio barely affects whole-muscle growth; running interfered more than cycling. <a href="https://biolayne.com/reps/issue-8/concurrent-training-cardio-will-probably-not-kill-your-gains/" target="_blank" rel="noopener">Review</a></li>
-    <li>Jäger et al. (2017), ISSN position stand on protein: 1.4–2.0 g/kg, 20–40 g per meal every 3–4 h; more in a deficit. <a href="https://exerciseandsportnutritionlab.com/issn-updated-protein-exercise-position-stand-published/" target="_blank" rel="noopener">Summary</a></li>
-    <li>Helms et al. (2014), <i>JISSN</i>: lose 0.5–1% of body weight per week; high protein during a deficit. <a href="https://jissn.biomedcentral.com/track/pdf/10.1186/1550-2783-11-20" target="_blank" rel="noopener">PDF</a></li>
-    <li>Barakat et al. (2020), <i>Strength Cond J</i>: trained people can build muscle and lose fat at the same time. <a href="https://lida.sport-iat.de/ta/Record/4066252?lng=en" target="_blank" rel="noopener">Record</a></li>
-    <li>Kreider et al. (2017), ISSN position stand on creatine: 3–5 g/day, optional loading, safe in healthy adults. <a href="https://exerciseandsportnutritionlab.com/new-issn-position-stand-on-creatine-supplementation/" target="_blank" rel="noopener">Summary</a></li>
-    <li>Paluch et al. (2022), <i>Lancet Public Health</i>: mortality benefit levels off at 8,000–10,000 steps under age 60. <a href="https://hospitalhealthcare.com/specialisms/cardiovascular/mortality-benefit-from-higher-daily-steps-plateaus/" target="_blank" rel="noopener">Summary</a></li>
-    <li>Nedeltcheva et al. (2010), <i>Ann Intern Med</i>: short sleep during a diet cut fat loss and increased muscle loss. <a href="https://admin.globalfamilydoctor.com/Resources/A-Ztopiclisting/JournalWatch/Insufficientsleepunderminesweightlossefforts.aspx" target="_blank" rel="noopener">Summary</a></li>
-    <li>Radial head fracture rehab protocol: timeline for range of motion and progressive resistance. <a href="https://www.drgarrettkerns.com/pdfs/office-forms/physical-therapy-protocols/elbow/radial-head-orif-protocol.pdf" target="_blank" rel="noopener">PDF</a></li>
-  </ol>
-</div>`
-};
-
-/* ---------- Rendering ---------- */
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const daysEl=document.getElementById("days"), main=document.getElementById("main");
-const todayKey=["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()];
-DAYS.forEach(d=>{
-  if(d.sep){const s=document.createElement("span");s.className="sep";s.setAttribute("aria-hidden","true");daysEl.appendChild(s);return}
-  const b=document.createElement("button");b.type="button";b.className="day "+d.kind+(d.key===todayKey?" is-today":"");b.id="tab-"+d.key;
-  b.setAttribute("role","tab");b.setAttribute("aria-controls","main");
-  b.innerHTML=`<b>${d.short}</b><span>${d.label}</span><i aria-hidden="true"></i>`;
-  b.addEventListener("click",()=>show(d.key,true));daysEl.appendChild(b);
-});
-const TAG={g:"Green",y:"Yellow",r:"Red"};
-function setsBlock(it,gym){
-  const cells=it.sets.map((r,i)=>typeof r==="number"?`<div class="set"><small>Set ${i+1}</small><b>${r}</b></div>`:`<div class="set"><small>Dose</small><b>${r}</b></div>`).join("");
-  const extra=[];
-  if(it.unit) extra.push(`<div class="set meta"><small>Reps</small><b>${it.unit}</b></div>`);
-  if(it.rest) extra.push(`<div class="set meta"><small>Rest</small><b>${it.rest}</b></div>`);
-  if(gym&&!it.fin&&PH) extra.push(`<div class="set meta"><small>RIR</small><b>${PH.rir}</b></div>`);
-  if(it.meta) extra.push(`<div class="set meta"><small>Detail</small><b>${it.meta}</b></div>`);
-  return `<div class="sets">${cells}${extra.join("")}</div>`;
-}
-function videoBlock(it){
-  const id=it.ex&&YT[it.ex]; if(!id) return "";
-  return `<div class="video" data-id="${id}"><button type="button" aria-label="Play demo video: ${it.name}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><span class="play" aria-hidden="true"></span><span class="lbl">Demo</span></button></div>`;
-}
-function restMin(r){if(!r)return 1;const m=r.match(/([\d.]+)(?:–([\d.]+))?\s*(min|s)/);if(!m)return 1;const v=m[2]?(+m[1]+ +m[2])/2:+m[1];return m[3]==="s"?v/60:v}
-function estimate(d){let t=d.kind==="gym"?10:3;for(const it of d.items){if(it.fin){const m=String(it.sets[0]).match(/(\d+)(?:–(\d+))?\s*min/);if(m)t+=m[2]?(+m[1]+ +m[2])/2:+m[1];else{const k=String(it.sets[0]).match(/(\d+)\s*×\s*(\d+)\s*s/);t+=k?(+k[1]*(+k[2]+60))/60:10}continue}const per=(it.unit?1.5:0.75)+restMin(it.rest);t+=it.sets.length*(typeof it.sets[0]==="number"?per:1);}return Math.round(t/5)*5}
-function show(key,user){
-  const d=DAYS.find(x=>x.key===key)||DAYS[0];
-  document.querySelectorAll(".day").forEach(b=>b.setAttribute("aria-selected",String(b.id==="tab-"+d.key)));
-  let notes=[...d.notes];
-  if(d.kind==="gym"&&PH) notes.unshift(`<strong>Week ${WEEK} · ${PH.name}:</strong> ${PH.text}`);
-  let h=`<div class="session-head"><h2>${d.day}${d.title?`<em> · ${d.title}</em>`:""}</h2><div class="session-meta">${[d.sub,d.items.length?`~${estimate(d)} min · ${d.items.filter(i=>!i.fin).reduce((n,i)=>n+(typeof i.sets[0]==="number"?i.sets.length:0),0)} sets`:""].filter(Boolean).join(" · ")}</div></div>`;
-  if(notes.length) h+=`<ul class="notes">${notes.map(n=>`<li class="${n.startsWith("<strong>Week")?"phase":n.startsWith("<strong>Elbow")?"warn":""}">${n}</li>`).join("")}</ul>`;
-  if(PAGES[d.key]) h+=PAGES[d.key];
-  if(d.items.length){
-    const gym=d.kind==="gym";
-    h+=`<ol class="list">`+d.items.map((it,i)=>{
-      const lk=`gym3.load.${d.key}.${i}`;
-      const lastLog=JSON.parse(store.get(lk+".last")||"null");
-      const logged=(gym&&!it.fin)?`<label class="log">Top set kg <input id="${lk}" inputmode="decimal" value="${(store.get(lk)||"").replace(/"/g,"")}"></label><span class="hint">${lastLog&&lastLog.v?`Last logged: ${lastLog.v} kg · ${lastLog.d}`:"No weight logged yet"}</span>`:"";
-      const why=it.why?`<p class="why">${it.why}</p>`:"";
-      return `<li class="ex${it.fin?" fin":""}">${videoBlock(it)}<div class="body"><div class="ex-title"><h3>${it.name}</h3></div>${why}${setsBlock(it,gym)}<p class="cue">${it.cue}</p><div class="foot">${logged}</div></div></li>`;
-    }).join("")+`</ol>`;
-  }
-  main.innerHTML=h;
-  main.querySelectorAll(".video[data-id] button").forEach(btn=>btn.addEventListener("click",()=>{
-    const box=btn.parentElement,id=box.dataset.id;
-    box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Demo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  }));
-  main.querySelectorAll(".log input").forEach(inp=>{
-    const hint=inp.closest(".foot").querySelector(".hint");
-    inp.addEventListener("input",()=>store.set(inp.id,inp.value.trim()));
-    inp.addEventListener("change",()=>{const v=inp.value.trim();store.set(inp.id,v);if(v){const d=new Date().toISOString().slice(0,10);store.set(inp.id+".last",JSON.stringify({v,d}));hint.textContent=`Last logged: ${v} kg · ${d}`}});
-  });
-  if(user){try{history.replaceState(null,"","#"+d.key)}catch(e){} const nav=document.querySelector("nav.week"); if(window.scrollY>nav.offsetTop) window.scrollTo({top:nav.offsetTop-2})}
-}
-const fromHash=(location.hash||"").slice(1);
-show(DAYS.some(d=>d.key===fromHash)?fromHash:todayKey,false);
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-const db = getDatabase(initializeApp({
-  apiKey: "AIzaSyD0KUoKdrTJybZ1_ETkpDV_QfP9si4PF2c",
-  authDomain: "mygymplan-d65b3.firebaseapp.com",
-  databaseURL: "https://mygymplan-d65b3-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "mygymplan-d65b3",
-  storageBucket: "mygymplan-d65b3.firebasestorage.app",
-  messagingSenderId: "30343130724",
-  appId: "1:30343130724:web:69d3aa60c1d6cfad0f3971"
-}));
-const today = () => new Date().toISOString().slice(0, 10);
-const safe = id => id.replace(/[.#$\[\]\/]/g, "_");
-const setLocal = (lk, v, d) => {
-  try { localStorage.setItem(lk, v); localStorage.setItem(lk + ".last", JSON.stringify({ v, d })); } catch (e) {}
-};
-// Every device receives every change and updates its own fields and hints.
-onValue(ref(db, "gym"), snap => {
-  const all = snap.val() || {};
-  Object.values(all).forEach(({ lk, v, d }) => {
-    if (!lk || !v) return;
-    setLocal(lk, v, d);
-    const inp = document.getElementById(lk);
-    if (!inp) return;
-    if (document.activeElement !== inp) inp.value = v;
-    const hint = inp.closest(".foot") && inp.closest(".foot").querySelector(".hint");
-    if (hint) hint.textContent = `Last logged: ${v} kg · ${d}`;
-  });
-});
-// Every committed entry is also appended to a history log for statistics.
-const logRef = ref(db, "log");
-document.addEventListener("change", e => {
-  const inp = e.target;
-  if (!inp.matches || !inp.matches(".log input")) return;
-  const raw = inp.value.trim();
-  const kg = parseFloat(raw.replace(",", "."));
-  if (!raw || isNaN(kg)) return;
-  const parts = inp.id.split(".");
-  const name = (inp.closest("li.ex") && inp.closest("li.ex").querySelector("h3").textContent) || "";
-  push(logRef, { lk: inp.id, day: parts[2], idx: Number(parts[3]), name, kg, d: today(), t: Date.now() }).catch(() => {});
-});
-// Writes are debounced so typing does not send a request per keystroke.
-let timer;
-document.addEventListener("input", e => {
-  const inp = e.target;
-  if (!inp.matches || !inp.matches(".log input")) return;
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    const v = inp.value.trim();
-    if (!v) return;
-    set(ref(db, "gym/" + safe(inp.id)), { lk: inp.id, v, d: today() }).catch(() => {});
-  }, 600);
-});
-</script>
 </body>
 </html>
