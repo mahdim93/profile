@@ -3,92 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Maryam Najafi's 4-week training plan: Monday, Wednesday and Saturday, with demo videos, descriptions and progress tracking.">
+<meta name="description" content="Maryam Najafi's 4-week muscle-building plan: Monday, Wednesday and Saturday sessions with demo videos, set logging, progress charts, nutrition and supplement guidance.">
 <title>Maryam's Gym Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Vazirmatn:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Vazirmatn:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#ECEFF1;--surface:#FFFFFF;--ink:#14181C;--muted:#56616B;--line:#D3D9DE;--accent:#2347D6;--accent-soft:#E3E9FF;--warn:#8A5A00;--warn-soft:#FFF4D6;--body:"Barlow",system-ui,sans-serif;--display:"Barlow Condensed",system-ui,sans-serif;--fa:"Vazirmatn",Tahoma,sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1114;--surface:#171B20;--ink:#E8ECF0;--muted:#9BA6B1;--line:#2A3138;--accent:#7D9BFF;--accent-soft:#1E2747;--warn:#F2C56B;--warn-soft:#2B2414}}
-:root[data-theme="dark"]{--bg:#0E1114;--surface:#171B20;--ink:#E8ECF0;--muted:#9BA6B1;--line:#2A3138;--accent:#7D9BFF;--accent-soft:#1E2747;--warn:#F2C56B;--warn-soft:#2B2414}
+:root{--bg:#F1EEF2;--surface:#FFFFFF;--ink:#1A1520;--muted:#635A6B;--line:#DCD5E0;--accent:#8A2E6F;--accent-soft:#F6E4F0;--ok:#1F7A4D;--warn:#8A5A00;--warn-soft:#FFF4D6;--body:"Barlow",system-ui,sans-serif;--display:"Barlow Condensed",system-ui,sans-serif;--fa:"Vazirmatn",Tahoma,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121014;--surface:#1B181F;--ink:#ECE7F0;--muted:#A89FB1;--line:#2E2934;--accent:#E58CC9;--accent-soft:#33202E;--ok:#6FD3A0;--warn:#F2C56B;--warn-soft:#2B2414}}
+:root[data-theme="dark"]{--bg:#121014;--surface:#1B181F;--ink:#ECE7F0;--muted:#A89FB1;--line:#2E2934;--accent:#E58CC9;--accent-soft:#33202E;--ok:#6FD3A0;--warn:#F2C56B;--warn-soft:#2B2414}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body)}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+html[lang="fa"] body{font-family:var(--fa)}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
-h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:.02em;line-height:1.15}
+html[lang="fa"] h2,html[lang="fa"] h3{font-family:var(--fa);letter-spacing:0}
 h1{font-size:30px}
 .fa{font-family:var(--fa);direction:rtl;unicode-bidi:isolate}
-.head{display:grid;gap:8px;margin-bottom:14px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.en{direction:ltr;unicode-bidi:isolate}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{all:unset;cursor:pointer;padding:7px 12px;font:600 13px/1 var(--body)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
 .fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.fact b{display:block;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fact b{display:block;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+html[lang="fa"] .fact b{font-family:var(--fa);letter-spacing:0}
 .fact input{width:100%;font:inherit;background:transparent;color:var(--ink);border:0;padding:0}
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -2px;border-bottom:1px solid var(--line)}
-.tab{all:unset;cursor:pointer;flex:0 0 auto;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:600 13px/1 var(--body);letter-spacing:.04em;white-space:nowrap}
+.week{font-weight:600;color:var(--accent)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 2px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{all:unset;cursor:pointer;flex:0 0 auto;display:grid;justify-items:center;gap:3px;min-width:46px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:700 13px/1 var(--body)}
+.tab span{font:600 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tab.train{border-color:var(--accent)}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"] span{color:#fff}
+.sep{flex:0 0 1px;background:var(--line);margin:4px 2px}
 .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.note{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.status{font-size:13px;color:var(--muted);margin:6px 0}
 .sess-head{margin:16px 0 8px}
-.sess-head small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font:600 12px/1.2 var(--body)}
-.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
-.video{position:relative;aspect-ratio:16/9;background:#000}
+.sess-head .meta{color:var(--muted);font:600 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+html[lang="fa"] .sess-head .meta{font-family:var(--fa);letter-spacing:0;text-transform:none}
+.notes{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.notes li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:14px}
+html[dir="rtl"] .notes li{border-left:1px solid var(--line);border-right:3px solid var(--accent)}
+.notes li.q{border-left-color:var(--warn);background:var(--warn-soft)}
+html[dir="rtl"] .notes li.q{border-right-color:var(--warn)}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0;counter-increment:ex}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vids::-webkit-scrollbar{display:none}
+.vids.multi{grid-auto-columns:86%}
+.video{position:relative;aspect-ratio:16/9;background:#000;scroll-snap-align:start}
 .video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
-.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
-.video .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center}
+.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.video .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center}
 .video .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.video .lbl{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--body);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.7);padding:5px 7px;border-radius:4px;max-width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vhint{font-size:12px;color:var(--muted);padding:6px 14px 0}
 .body{padding:12px 14px 14px}
 .exname{display:grid;gap:2px}
-.exname .en{font:700 20px/1.2 var(--display);letter-spacing:.02em}
-.exname .fa{font-size:16px;color:var(--muted)}
-.scheme{margin:8px 0;font:600 13px/1.2 var(--body);color:var(--accent);letter-spacing:.04em}
-.desc{margin:8px 0;color:var(--ink)}
-.desc .fa{display:block;margin-top:6px;color:var(--muted);font-size:14px}
-.sets{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
-.sets th{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 4px}
-.sets td{padding:6px 4px;border-top:1px solid var(--line)}
-.sets input{width:100%;max-width:90px;font:600 15px/1 var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.exname .t{font:700 20px/1.2 var(--display);letter-spacing:.02em;direction:ltr;text-align:start}
+.exname .t::before{content:counter(ex,decimal-leading-zero) "  ";color:var(--muted)}
+.exname .fa{font-size:16px;font-weight:600;color:var(--muted)}
+.qm{color:var(--warn);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+html[lang="fa"] .tag{font-family:var(--fa);letter-spacing:0}
+.desc{margin:8px 0}
+.cue{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.sets{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.sets th{font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:start;padding:6px 4px}
+html[lang="fa"] .sets th{font-family:var(--fa);letter-spacing:0}
+.sets td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.sets td.part{font-size:12px;color:var(--muted)}
+.sets tr.newset td{border-top:2px solid var(--line)}
+.sets input,.calc input,.calc select,.onerm input,.body-in input{width:100%;max-width:84px;font:600 15px/1 var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.sets input.saved{border-color:var(--ok)}
 .onerm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
-.onerm input{width:90px;font:600 15px/1 var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.q{color:var(--warn);font-weight:600}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-.panel h3{font-size:20px;margin-bottom:6px}
-.panel ul{margin:6px 0 0;padding-left:18px}
-.panel li{margin:4px 0}
-.prog select{font:600 15px/1 var(--body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:420px}
-.chart{width:100%;height:auto;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.panel h3{font-size:21px;margin-bottom:8px}
+.panel p{margin:6px 0}
+.panel ul,.panel ol{margin:6px 0 0;padding-inline-start:20px}
+.panel li{margin:5px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid2 .panel{margin:0}
 .tbl{overflow-x:auto}
-.tbl table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-.tbl th,.tbl td{padding:7px 6px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}
-.tbl th{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.status{font-size:13px;color:var(--muted);margin:8px 0}
-@media (max-width:420px){h1{font-size:26px}}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:7px 6px;border-top:1px solid var(--line);text-align:start;white-space:nowrap}
+.tbl th{font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html[lang="fa"] .tbl th{font-family:var(--fa);letter-spacing:0}
+.tbl td.n,.tbl th.n{text-align:end;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:6px;background:var(--line);border-radius:3px;margin-top:5px;min-width:90px}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent);border-radius:3px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.calc input,.calc select{max-width:none}
+.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.result div{background:var(--accent-soft);border-radius:10px;padding:10px}
+.result b{display:block;font:700 22px/1.1 var(--display);color:var(--accent)}
+.result span{font-size:12px;color:var(--muted)}
+.prog select{font:600 15px/1 var(--body);padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:440px}
+.chart{width:100%;height:auto;margin-top:10px;background:var(--bg);border-radius:10px}
+.body-in{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.body-in label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.btn{all:unset;cursor:pointer;padding:9px 14px;border-radius:8px;background:var(--accent);color:#fff;font:600 14px/1 var(--body)}
+.refs li{font-size:14px}
+.refs a{color:var(--accent)}
+footer{margin:22px 0 8px;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+@media (max-width:420px){h1{font-size:26px}.wrap{padding:14px 16px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="head">
-    <div class="eyebrow" style="font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Parsroyal · Pars Pro</div>
-    <h1>Maryam Najafi · <span class="fa">مریم نجفی</span></h1>
-    <div class="facts">
-      <div class="fact"><b>Goal · هدف</b>Muscle building · عضله‌سازی</div>
-      <div class="fact"><b>Duration · مدت</b>4 weeks · ۴ هفته</div>
-      <div class="fact"><b>Sessions · جلسات</b>Mon · Wed · Sat</div>
-      <div class="fact"><b>Injury · مصدومیت</b>Mild, area <span class="q">?</span> · خفیف</div>
-      <div class="fact"><b>Start date · تاریخ شروع</b><input id="start" type="date" value="2026-04-07"></div>
+  <header>
+    <div class="topbar">
+      <div class="eyebrow" id="eyebrow">Parsroyal · Pars Pro</div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fa" aria-pressed="false">فا</button>
+      </div>
     </div>
-    <div class="status" id="status">Connecting…</div>
+    <h1 style="margin-top:10px"><span class="en">Maryam Najafi</span> · <span class="fa">مریم نجفی</span></h1>
+    <div class="facts" id="facts"></div>
+    <div class="status" id="status">…</div>
   </header>
-
-  <nav class="tabs" role="tablist" aria-label="Sessions">
-    <button class="tab" role="tab" id="tab-mon" data-key="mon" aria-selected="true">Mon · دوشنبه</button>
-    <button class="tab" role="tab" id="tab-wed" data-key="wed" aria-selected="false">Wed · چهارشنبه</button>
-    <button class="tab" role="tab" id="tab-sat" data-key="sat" aria-selected="false">Sat · شنبه</button>
-    <button class="tab" role="tab" id="tab-prog" data-key="prog" aria-selected="false">Progress · پیشرفت</button>
-    <button class="tab" role="tab" id="tab-notes" data-key="notes" aria-selected="false">Rules · قوانین</button>
-  </nav>
-
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Days and sections"></nav>
   <main id="main"></main>
+  <footer id="footer"></footer>
 </div>
 
 <script type="module">
@@ -105,290 +149,582 @@ const db = getDatabase(initializeApp({
   appId: "1:780125238271:web:df081b8dc9b9f1d350edca"
 }));
 
-/* ---------- Plan data (from the training sheet; "?" = to confirm with Maryam) ---------- */
-// sets: one target per set row. "+" = superset pair, "each" = per side/arm.
+/* ---------- Language ---------- */
+let LANG = "en";
+try { LANG = localStorage.getItem("maryam.lang") || "en"; } catch (e) {}
+const L = (en, fa) => LANG === "fa" ? fa : en;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const faDigits = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const num = s => LANG === "fa" ? faDigits(s) : String(s);
+
+/* ---------- The plan (from the coach's sheet, corrected with Maryam) ----------
+   parts: each exercise inside a superset or circuit, with its own video.
+   sets: one target per set; " + " separates the parts of a superset.
+   q: the item is still to be confirmed (shown with "?"). */
+const V = (yt, en, fa) => ({ yt, en, fa });
 const EX = [
-  {id:"m1",day:"mon",fa:"هک اسکات",en:"Hack squat",sets:["12","12","12"],yt:"g9i05umL5vc",
-   dEn:"Stand on the platform, feet shoulder-width apart, back against the pad. Lower with control until your thighs are close to parallel, then push through the whole foot.",
-   dFa:"روی سکو بایستید، پاها به اندازه عرض شانه، پشت به پد. با کنترل پایین بروید تا ران تقریبا موازی زمین شود، سپس با تمام کف پا بالا بیایید."},
-  {id:"m2",day:"mon",fa:"اسکات پاباز سیم‌کش تخت",en:"Cable squat (flat)",q:"fa",sets:["15","12","10","8"],yt:"bkYqIaAsceA",
-   dEn:"Face the cable, hold the rope at chest height, sit down between your heels and stand tall again. Keep the chest up and the knees in line with the toes.",
-   dFa:"رو به کابل بایستید، طناب را در ارتفاع سینه نگه دارید، بین پاشنه‌ها پایین بروید و دوباره کاملا بایستید. سینه بالا و زانو در امتداد انگشتان پا."},
-  {id:"m3",day:"mon",fa:"پرس پا تک‌پا کنترلی",en:"Single-leg leg press (controlled)",sets:["12 each leg","12 each leg","12 each leg"],yt:"PmSYsI-Jdjk",
-   dEn:"Use one leg at a time. Lower slowly until the knee is near 90°, keep the lower back on the pad, then press back up without locking the knee.",
-   dFa:"هر پا را جداگانه تمرین کنید. آرام پایین بروید تا زانو نزدیک ۹۰ درجه شود، کمر را روی پد نگه دارید و بدون قفل کردن زانو بالا بیایید."},
-  {id:"m4",day:"mon",fa:"جلو پا دمبل + جلو پا دستگاه (سوپرست)",en:"Leg extension: dumbbell + machine (superset)",sets:["12 + 12","12 + 12","12 + 12"],yt:"uM86QE59Tgc",
-   dEn:"Do the dumbbell leg extension, then move straight to the machine without rest. Pause for a second at the top of each rep.",
-   dFa:"ابتدا جلو پا با دمبل، سپس بدون استراحت جلو پا دستگاه. در بالای هر تکرار یک ثانیه مکث کنید."},
-  {id:"m5",day:"mon",fa:"هیپ بیرون سیم‌کش + هیپ پشت سیم‌کش (سوپرست)",en:"Cable hip abduction + kickback (superset)",q:"name",sets:["12 + 12","12 + 12","12 + 12"],yt:"n-cgsNePyFo",
-   dEn:"Attach the ankle strap. Move the leg out to the side, then back behind you, keeping the hips square and the trunk still.",
-   dFa:"بند مچ پا را ببندید. پا را به بیرون و سپس به عقب ببرید، لگن صاف و تنه ثابت."},
-  {id:"m6",day:"mon",fa:"ددلیفت سیم‌کش",en:"Cable deadlift",sets:["15","12","10"],yt:"uAxZDYLjLGI",
-   dEn:"Face away from the cable with the rope between your legs. Hinge at the hips with a flat back, then stand up by squeezing the glutes.",
-   dFa:"پشت به کابل بایستید و طناب بین پاها. از لگن خم شوید با کمر صاف، سپس با فشردن سرینی‌ها بایستید."},
-  {id:"m7",day:"mon",fa:"ساق ایستاده",en:"Standing calf raise",sets:["15–20","15–20","15–20"],yt:"8CesNSEsRTI",
-   dEn:"Rise onto the toes as high as you can, pause for a moment, then lower slowly into a full stretch.",
-   dFa:"روی نوک پا تا جای ممکن بالا بروید، لحظه‌ای مکث کنید و آرام پایین بیایید تا کشش کامل."},
-  {id:"m8",day:"mon",fa:"? شکم خلبانی + زیرشکم کراس + ? گهواره",en:"? Pilot crunch + lower-ab cross + ? rocking",q:"name",sets:["M + 15","M + 15","M + 15"],yt:"dkGwcfo9zto",
-   dEn:"Curl the ribs toward the hips and keep the lower back controlled. Do the rocking part slowly, without swinging.",
-   dFa:"دنده‌ها را به سمت لگن جمع کنید و کمر کنترل‌شده بماند. بخش گهواره را آرام و بدون تاب انجام دهید."},
+  {id:"m1",day:"mon",fa:"هک اسکات",en:"Hack squat",mus:["quads","glutes"],sets:["12","12","12"],
+   parts:[V("g9i05umL5vc","Hack squat","هک اسکات")],
+   dEn:"Back flat against the pad, feet shoulder-width on the platform. Lower with control until the thighs are about parallel, then drive up through the whole foot without locking the knees.",
+   dFa:"پشت کاملا روی پد، پاها به اندازه عرض شانه روی سکو. با کنترل پایین بروید تا ران تقریبا موازی شود، سپس با تمام کف پا بالا بیایید و زانو را قفل نکنید."},
+  {id:"m2",day:"mon",fa:"اسکات گابلت سیم‌کش تخت",en:"Cable goblet squat (flat)",mus:["quads","glutes"],sets:["15","12","10","8"],pyr:true,
+   parts:[V("BhT7owSj-pY","Cable goblet squat","اسکات گابلت سیم‌کش")],
+   dEn:"Hold the rope or handle at your chest, facing the low pulley. Sit down between your heels with the chest tall, knees tracking over the toes, then stand all the way up.",
+   dFa:"طناب یا دسته را جلوی سینه نگه دارید، رو به قرقره پایین. با سینه صاف بین پاشنه‌ها بنشینید، زانوها در امتداد انگشتان پا، سپس کامل بایستید."},
+  {id:"m3",day:"mon",fa:"پرس پا تک‌پا کنترلی",en:"Single-leg leg press (controlled)",mus:["quads","glutes"],sets:["12 each","12 each","12 each"],side:true,
+   parts:[V("PmSYsI-Jdjk","Single-leg leg press","پرس پا تک‌پا")],
+   dEn:"One foot in the middle of the platform. Lower slowly until the knee is near 90° while the lower back stays on the pad, then press up. Finish all reps on one leg, then switch.",
+   dFa:"یک پا وسط صفحه. آرام پایین بیایید تا زانو نزدیک ۹۰ درجه شود و کمر روی پد بماند، سپس فشار دهید. همه تکرارهای یک پا را تمام کنید، بعد پای دیگر."},
+  {id:"m4",day:"mon",fa:"جلو پا دمبل + جلو پا دستگاه",en:"Leg extension: dumbbell + machine",mus:["quads"],ss:true,sets:["12 + 12","12 + 12","12 + 12"],
+   parts:[V("AtOd-52yYkc","Dumbbell leg extension","جلو پا دمبل"),V("uM86QE59Tgc","Machine leg extension","جلو پا دستگاه")],
+   dEn:"Superset: do the seated dumbbell leg extension, then go straight to the machine with no rest. Squeeze the thighs for a second at the top of every rep.",
+   dFa:"سوپرست: ابتدا جلو پا با دمبل در حالت نشسته، سپس بدون استراحت جلو پا دستگاه. در بالای هر تکرار یک ثانیه ران را منقبض نگه دارید."},
+  {id:"m5",day:"mon",fa:"هیپ بیرون سیم‌کش + هیپ پشت سیم‌کش",en:"Cable hip abduction + cable kickback",mus:["glutes"],ss:true,sets:["12 + 12","12 + 12","12 + 12"],
+   parts:[V("6zsv-9cia8I","Cable hip abduction","هیپ بیرون سیم‌کش"),V("n-cgsNePyFo","Cable kickback","هیپ پشت سیم‌کش")],
+   dEn:"Ankle strap on. First move the leg out to the side, then back behind you. Keep the hips square and the trunk still; the movement comes from the hip, not the lower back.",
+   dFa:"بند مچ پا را ببندید. ابتدا پا را به بیرون و سپس به عقب ببرید. لگن صاف و تنه ثابت بماند؛ حرکت از مفصل ران است نه از کمر."},
+  {id:"m6",day:"mon",fa:"ددلیفت سیم‌کش",en:"Cable deadlift",mus:["hams","glutes"],sets:["15","12","10"],pyr:true,
+   parts:[V("uAxZDYLjLGI","Cable deadlift","ددلیفت سیم‌کش")],
+   dEn:"Stand facing the low pulley holding the rope between your legs. Push the hips back with a flat back until you feel the hamstrings stretch, then stand up by squeezing the glutes.",
+   dFa:"رو به قرقره پایین بایستید و طناب را بین پاها بگیرید. با کمر صاف باسن را به عقب ببرید تا پشت ران کشیده شود، سپس با انقباض سرینی بایستید."},
+  {id:"m7",day:"mon",fa:"ساق ایستاده",en:"Standing calf raise",mus:["calves"],sets:["15–20","15–20","15–20"],
+   parts:[V("8CesNSEsRTI","Standing calf raise","ساق ایستاده")],
+   dEn:"Rise as high as you can onto the balls of the feet, pause one second, then lower slowly into a full stretch. No bouncing.",
+   dFa:"تا جای ممکن روی پنجه پا بالا بروید، یک ثانیه مکث کنید و آرام تا کشش کامل پایین بیایید. بدون فنر زدن."},
+  {id:"m8",day:"mon",fa:"شکم خلبانی + کریس کراس + گهواره",en:"Pilot crunch + criss-cross + rocking",qEn:true,mus:["abs"],circ:true,sets:["Max + 15","Max + 15","Max + 15"],
+   parts:[V("","Pilot crunch","شکم خلبانی"),V("H8FU8iDGYc4","Criss-cross crunch","کریس کراس"),V("amKyt8ChO-U","Rocking (hollow rock)","گهواره")],
+   dEn:"Ab circuit, done back to back. Go to the maximum reps you can do with good form on the first movement, then 15 reps on the others. Keep the lower back controlled and move slowly, without swinging.",
+   dFa:"مدار شکم، پشت سر هم. حرکت اول تا حداکثر تکرار با فرم درست، سپس ۱۵ تکرار از بقیه. کمر کنترل‌شده و حرکت آرام، بدون تاب."},
 
-  {id:"w1",day:"wed",fa:"بالاسینه کراس ایستاده",en:"Standing upper-chest cable crossover",sets:["15","15","15"],yt:"Pj_A2iy171k",
-   dEn:"Stand between the high pulleys. Bring the handles down and together in front of the lower chest, with a slight bend in the elbows.",
-   dFa:"بین قرقره‌های بالا بایستید. دسته‌ها را پایین بیاورید و جلوی پایین سینه به هم برسانید، آرنج کمی خم."},
-  {id:"w2",day:"wed",fa:"? بالاسینه دمبل چرخشی + موازی (سوپرست)",en:"? Dumbbell rotation press + parallel press (superset)",q:"name",sets:["12 + 12","12 + 12","12 + 12"],yt:"I_UxfdsCWOs",
-   dEn:"Start with palms facing you and rotate them outward as you press up. Then do the parallel press without rest.",
-   dFa:"کف دست‌ها رو به خودتان شروع کنید و هنگام فشار به بالا، آن‌ها را به بیرون بچرخانید. سپس بدون استراحت پرس موازی."},
-  {id:"w3",day:"wed",fa:"? نشر جانب دمبل نشسته + ? تک‌دمبل (سوپرست)",en:"? Seated lateral raise + ? single-dumbbell raise (superset)",q:"name",sets:["10 + 10","10 + 10","10 + 10","10 + 10"],yt:"mRfJZsn5DYY",
-   dEn:"Sit with the dumbbells at your sides. Raise them out to shoulder height with a slight bend in the elbows, then do the single-dumbbell raise.",
-   dFa:"نشسته، دمبل‌ها کنار بدن. تا ارتفاع شانه به بیرون بالا بیاورید، آرنج کمی خم، سپس نشر با یک دمبل."},
-  {id:"w4",day:"wed",fa:"پرس دمبل نشسته تک و جفت",en:"Seated dumbbell press, single and double",sets:["12 each arm","12 each arm","12 each arm"],yt:"6v4nrRVySj0",
-   dEn:"Sit upright with your back supported. Press the dumbbells up above the shoulders, then lower with control.",
-   dFa:"نشسته با پشت تکیه‌گاه. دمبل‌ها را بالای شانه بفشارید، سپس با کنترل پایین بیاورید."},
-  {id:"w5",day:"wed",fa:"فلای بک سیم‌کش + فلای دستگاه (سوپرست)",en:"Cable rear fly + machine rear fly (superset)",sets:["12 + 12","12 + 12","12 + 12"],yt:"O2J8Qs7Wl3U",
-   dEn:"Lead with the elbows and open the arms wide to the sides, squeezing the shoulder blades. Then go straight to the machine rear fly.",
-   dFa:"با آرنج‌ها حرکت را شروع کنید و بازوها را به دو طرف باز کنید، تیغه‌های شانه را جمع کنید. سپس بلافاصله فلای دستگاه."},
-  {id:"w6",day:"wed",fa:"نشر خم دمبل نیمکت شیب‌دار",en:"Incline-bench bent-over lateral raise",sets:["12","12","12","12"],yt:"UK9_B5CDE58",
-   dEn:"Lie chest-down on the incline bench. Raise the dumbbells out to the sides with the elbows slightly bent.",
-   dFa:"روی نیمکت شیب‌دار و به صورت دمر دراز بکشید. دمبل‌ها را به دو طرف بالا بیاورید، آرنج کمی خم."},
-  {id:"w7",day:"wed",fa:"? جلو بازو سیم‌کش ۲۱ (سیستم ۲۱)",en:"? 21s cable biceps curl",q:"name",sets:["M + M + M","M + M + M","M + M + M"],yt:"Rng2HfhPr08",
-   dEn:"Do 7 reps in the bottom half of the movement, 7 in the top half, then 7 full reps, without rest.",
-   dFa:"۷ تکرار نیمه پایین حرکت، ۷ تکرار نیمه بالا، سپس ۷ تکرار کامل، بدون استراحت."},
-  {id:"w8",day:"wed",fa:"? شکم کتابی + جک + گهواره",en:"? Book crunch + jackknife + rocking",q:"name",sets:["M + 15","M + 15","M + 15"],yt:"5K5vWqVX1xQ",
-   dEn:"Lift the legs and torso together for the jackknife, control the crunch, then rock back without swinging.",
-   dFa:"پاها و تنه را با هم بالا ببرید (جک‌نایف)، کرانچ را کنترل کنید، سپس بدون تاب به عقب برگردید."},
+  {id:"w1",day:"wed",fa:"بالاسینه کراس ایستاده",en:"Standing upper-chest cable crossover",mus:["chest"],sets:["15","15","15"],
+   parts:[V("Pj_A2iy171k","Cable crossover (upper, mid, lower)","کراس اور سیم‌کش")],
+   dEn:"Set the pulleys low and sweep the handles up and together in front of the upper chest, with a soft bend in the elbows. Lower slowly until you feel a stretch across the chest.",
+   dFa:"قرقره‌ها را پایین تنظیم کنید و دسته‌ها را به سمت بالا و جلوی بالای سینه به هم برسانید، آرنج کمی خم. آرام برگردید تا کشش سینه را حس کنید."},
+  {id:"w2",day:"wed",fa:"بالاسینه دمبل چرخشی + موازی",en:"Incline dumbbell rotating press + parallel press",mus:["chest","shoulders"],ss:true,sets:["12 + 12","12 + 12","12 + 12"],
+   parts:[V("I_UxfdsCWOs","Rotating dumbbell press","پرس دمبل چرخشی"),V("0xGFuxZmBKw","Incline parallel (neutral-grip) press","پرس موازی شیب‌دار")],
+   dEn:"Superset on an incline bench. First press while rotating the palms from facing you to facing forward; then, with no rest, press with palms facing each other. Lower each rep over 3 seconds.",
+   dFa:"سوپرست روی نیمکت شیب‌دار. ابتدا پرس با چرخاندن کف دست از روبه‌خود به روبه‌جلو؛ سپس بدون استراحت پرس با کف دست‌های روبه‌روی هم. هر تکرار را در ۳ ثانیه پایین بیاورید."},
+  {id:"w3",day:"wed",fa:"نشر جانب دمبل نشسته + شراگ دمبل",en:"Seated dumbbell lateral raise + dumbbell shrug",mus:["shoulders","traps"],ss:true,sets:["10 + 10","10 + 10","10 + 10","10 + 10"],
+   parts:[V("mRfJZsn5DYY","Lateral raise","نشر جانب"),V("dwTcBceq-wI","Dumbbell shrug","شراگ دمبل")],
+   dEn:"Superset. Seated, raise the dumbbells out to shoulder height leading with the elbows; then stand and shrug the shoulders straight up, hold one second, and lower without rolling.",
+   dFa:"سوپرست. نشسته دمبل‌ها را تا ارتفاع شانه به طرفین بالا بیاورید، آرنج جلوتر از مچ؛ سپس بایستید و شانه‌ها را مستقیم بالا بکشید، یک ثانیه نگه دارید و بدون چرخاندن پایین بیاورید."},
+  {id:"w4",day:"wed",fa:"پرس دمبل نشسته تک دست",en:"Seated single-arm dumbbell press",mus:["shoulders","triceps"],sets:["12 each","12 each","12 each"],side:true,
+   parts:[V("E9ShwbwZ1zw","Seated dumbbell shoulder press","پرس سرشانه دمبل نشسته")],
+   dEn:"Back supported, press one dumbbell from shoulder height to overhead while the other arm rests. Keep the ribs down and the core tight so you don't lean. Finish one arm, then switch.",
+   dFa:"با پشت تکیه‌داده، یک دمبل را از کنار شانه تا بالای سر فشار دهید. دنده‌ها پایین و شکم سفت تا بدن کج نشود. یک دست را تمام کنید، بعد دست دیگر."},
+  {id:"w5",day:"wed",fa:"فلای بک سیم‌کش + فلای دستگاه",en:"Cable rear-delt fly + machine rear-delt fly",mus:["reardelts"],ss:true,sets:["12 + 12","12 + 12","12 + 12"],
+   parts:[V("FeERX9UwspY","Cable rear-delt fly","فلای بک سیم‌کش"),V("O2J8Qs7Wl3U","Machine reverse fly","فلای دستگاه")],
+   dEn:"Superset. Pull the cables apart and back at shoulder height with soft elbows; then go straight to the machine reverse fly, chest on the pad. Think of reaching wide, not squeezing the shoulder blades hard.",
+   dFa:"سوپرست. سیم‌ها را در ارتفاع شانه به طرفین و عقب باز کنید، آرنج کمی خم؛ سپس بلافاصله فلای معکوس دستگاه، سینه روی پد. دست‌ها را پهن باز کنید."},
+  {id:"w6",day:"wed",fa:"نشر خم دمبل نیمکت شیب‌دار",en:"Chest-supported bent-over lateral raise (incline bench)",mus:["reardelts"],sets:["12","12","12","12"],
+   parts:[V("UK9_B5CDE58","Chest-supported bent-over lateral raise","نشر خم روی نیمکت")],
+   dEn:"Lie face-down on an incline bench. Raise the dumbbells out to the sides until the arms are level with the body, elbows slightly bent, then lower slowly.",
+   dFa:"روی نیمکت شیب‌دار به صورت دمر بخوابید. دمبل‌ها را به طرفین بالا بیاورید تا هم‌سطح بدن شوند، آرنج کمی خم، سپس آرام پایین بیاورید."},
+  {id:"w7",day:"wed",fa:"جلو بازو سیم‌کش ۲۱",en:"21s cable biceps curl",q:true,mus:["biceps"],sets:["Max + Max + Max","Max + Max + Max","Max + Max + Max"],
+   parts:[V("Rng2HfhPr08","Cable curl 21s","جلو بازو ۲۱")],
+   dEn:"Three phases without rest: bottom half of the curl, then top half, then full reps. Elbows stay pinned at your sides.",
+   dFa:"سه مرحله بدون استراحت: نیمه پایین حرکت، سپس نیمه بالا، سپس تکرار کامل. آرنج‌ها کنار بدن ثابت بمانند."},
+  {id:"w8",day:"wed",fa:"شکم کتابی ۳ جهت + گهواره",en:"3-direction V-up (book crunch) + rocking",mus:["abs"],circ:true,sets:["Max + 15","Max + 15","Max + 15"],
+   parts:[V("QkGiYM1gYKg","V-up (centre)","کتابی وسط"),V("UWMKv2IJVgE","Oblique V-up (sides)","کتابی جانبی"),V("amKyt8ChO-U","Rocking (hollow rock)","گهواره")],
+   dEn:"Book crunch in three directions: to the centre, then to the left and right sides. Go to the maximum reps with good form, then 15 reps of rocking. Move slowly and keep the lower back controlled.",
+   dFa:"شکم کتابی در سه جهت: وسط، سپس سمت چپ و راست. تا حداکثر تکرار با فرم درست، سپس ۱۵ تکرار گهواره. آرام و با کمر کنترل‌شده."},
 
-  {id:"s1",day:"sat",fa:"? اسکات پاباز سیم‌کش",en:"? Cable squat",q:"name",sets:["15","12","10","8"],yt:"bkYqIaAsceA",
-   dEn:"Same movement as Monday's cable squat: rope at chest height, sit between the heels, stand tall.",
-   dFa:"همان حرکت اسکات کابل دوشنبه: طناب در ارتفاع سینه، بین پاشنه‌ها پایین، کاملا بایستید."},
-  {id:"s2",day:"sat",fa:"? هیپ بیرون و پشت سیم‌کش",en:"? Cable hip abduction and kickback",q:"name",sets:["12 + 12","12 + 12","12 + 12"],yt:"n-cgsNePyFo",
-   dEn:"Attach the ankle strap. Move the leg out to the side, then back behind you, keeping the hips square.",
-   dFa:"بند مچ پا را ببندید. پا را به بیرون و سپس به عقب ببرید، لگن صاف."},
-  {id:"s3",day:"sat",fa:"ددلیفت سیم‌کش + ساق",en:"Cable deadlift + calf raise",sets:["12 + 10","12 + 10","12 + 10"],yt:"uAxZDYLjLGI",
-   dEn:"Do the cable deadlift, then move straight to the calf raise without rest.",
-   dFa:"ددلیفت سیم‌کش، سپس بدون استراحت ساق."},
-  {id:"s4",day:"sat",fa:"لت عمود دست باز",en:"Wide-grip lat pulldown",sets:["15","15","15","15"],yt:"Fa5wcr8ITMs",
-   dEn:"Hold the bar wider than shoulder width. Pull it down to the upper chest, keeping the chest up and the elbows moving down and back.",
-   dFa:"میله را پهن‌تر از عرض شانه بگیرید. تا بالای سینه پایین بکشید، سینه بالا و آرنج‌ها به سمت پایین و عقب."},
-  {id:"s5",day:"sat",fa:"? دستگاه H نشسته تک و جفت",en:"? Seated H-machine row, single and double",q:"name",sets:["10 + 12","10 + 12","10 + 12"],yt:"aJTa3x2WF24",
-   dEn:"Sit tall with the chest against the pad. Pull the handles back, squeezing the shoulder blades, then return with control.",
-   dFa:"نشسته، سینه به پد. دسته‌ها را به عقب بکشید و تیغه‌ها را جمع کنید، سپس با کنترل برگردید."},
-  {id:"s6",day:"sat",fa:"? قایقی طناب کشش زیر سینه",en:"? Rope row, pulling below the chest",q:"name",sets:["15","15","15"],yt:"5pU1esktM6I",
-   dEn:"Pull the rope toward the lower chest, keeping the chest up and the elbows close to the body.",
-   dFa:"طناب را به سمت پایین سینه بکشید، سینه بالا و آرنج نزدیک بدن."},
-  {id:"s7",day:"sat",fa:"پشت بازو هالتر خم خوابیده",en:"Lying barbell triceps extension (skull crusher)",sets:["15","15","15"],yt:"XxQV95wmU3E",
-   dEn:"Lie on a bench holding the bar above the forehead. Bend only at the elbows to lower it toward the forehead, then extend back up.",
-   dFa:"روی نیمکت دراز بکشید و هالتر را بالای پیشانی نگه دارید. فقط از آرنج خم کنید تا به سمت پیشانی برود، سپس صاف کنید."},
-  {id:"s8",day:"sat",fa:"پشت بازو سیم‌کش تک‌نیزه",en:"Single-arm overhead cable triceps extension",sets:["15 each arm","15 each arm","15 each arm"],yt:"38Y4E-ugId8",
-   dEn:"Face away from the cable with one hand overhead. Extend the arm up, keeping the upper arm still, then lower slowly.",
-   dFa:"پشت به کابل با یک دست بالای سر. بازو را صاف کنید، بازوی بالایی ثابت، سپس آرام برگردید."}
+  {id:"s1",day:"sat",fa:"اسکات گابلت سیم‌کش",en:"Cable goblet squat",mus:["quads","glutes"],sets:["15","12","10","8"],pyr:true,
+   parts:[V("BhT7owSj-pY","Cable goblet squat","اسکات گابلت سیم‌کش")],
+   dEn:"Same as Monday: rope at the chest, sit between the heels with the chest tall, then stand all the way up. Add weight each set.",
+   dFa:"مثل دوشنبه: طناب جلوی سینه، با سینه صاف بین پاشنه‌ها بنشینید و کامل بایستید. هر ست وزنه را بیشتر کنید."},
+  {id:"s2",day:"sat",fa:"هیپ بیرون و پشت سیم‌کش",en:"Cable hip abduction and kickback",mus:["glutes"],ss:true,sets:["12 + 12","12 + 12","12 + 12"],
+   parts:[V("6zsv-9cia8I","Cable hip abduction","هیپ بیرون سیم‌کش"),V("n-cgsNePyFo","Cable kickback","هیپ پشت سیم‌کش")],
+   dEn:"Same pairing as Monday: leg out to the side, then back. Hips square, trunk still.",
+   dFa:"مثل دوشنبه: پا به بیرون، سپس به عقب. لگن صاف، تنه ثابت."},
+  {id:"s3",day:"sat",fa:"ددلیفت سیم‌کش + ساق",en:"Cable deadlift + calf raise",mus:["hams","glutes","calves"],ss:true,sets:["12 + 10","12 + 10","12 + 10"],
+   parts:[V("uAxZDYLjLGI","Cable deadlift","ددلیفت سیم‌کش"),V("8CesNSEsRTI","Standing calf raise","ساق ایستاده")],
+   dEn:"Superset: 12 cable deadlifts with a flat back, then straight into 10 slow calf raises with a pause at the top.",
+   dFa:"سوپرست: ۱۲ ددلیفت سیم‌کش با کمر صاف، سپس بلافاصله ۱۰ ساق آرام با مکث در بالا."},
+  {id:"s4",day:"sat",fa:"لت عمود دست باز",en:"Wide-grip lat pulldown",mus:["back","biceps"],sets:["15","15","15","15"],
+   parts:[V("Fa5wcr8ITMs","Wide-grip lat pulldown","لت دست باز")],
+   dEn:"Grip wider than the shoulders. Lean back slightly and pull the bar to the upper chest, driving the elbows down and back. Let the arms straighten fully at the top.",
+   dFa:"دست‌ها پهن‌تر از شانه. کمی به عقب متمایل شوید و میله را تا بالای سینه بکشید، آرنج‌ها به پایین و عقب. در بالا دست‌ها کامل باز شوند."},
+  {id:"s5",day:"sat",fa:"دستگاه H نشسته تک و جفت",en:"Seated H-machine row, single then both arms",q:true,mus:["back","reardelts"],sets:["10 + 12","10 + 12","10 + 12"],ss:true,
+   parts:[V("aJTa3x2WF24","Seated row machine (single arm)","تک دست"),V("aJTa3x2WF24","Seated row machine (both arms)","جفت دست")],
+   dEn:"Chest against the pad. Row with one arm at a time for 10, then both arms together for 12. Pull the elbows back past the body and pause briefly.",
+   dFa:"سینه روی پد. ابتدا ۱۰ تکرار تک‌دست، سپس ۱۲ تکرار با دو دست. آرنج‌ها را از بدن عقب‌تر ببرید و کمی مکث کنید."},
+  {id:"s6",day:"sat",fa:"قایقی طناب کشش زیر سینه",en:"Seated rope row to the lower chest",mus:["back"],sets:["15","15","15"],
+   parts:[V("5pU1esktM6I","Low cable row","قایقی")],
+   dEn:"Sit tall with the rope at the low pulley. Pull it to just below the chest with the elbows close to the body, squeeze, then let the arms extend fully without rounding the back.",
+   dFa:"صاف بنشینید، طناب روی قرقره پایین. آن را تا زیر سینه بکشید، آرنج نزدیک بدن، منقبض کنید و بدون گرد کردن کمر دست‌ها را کامل باز کنید."},
+  {id:"s7",day:"sat",fa:"پشت بازو هالتر خم خوابیده",en:"Lying EZ-bar triceps extension (skull crusher)",mus:["triceps"],sets:["15","15","15"],
+   parts:[V("XxQV95wmU3E","Lying barbell triceps extension","پشت بازو هالتر خوابیده")],
+   dEn:"Lie on a flat bench holding the bar over the chest. Bend only at the elbows to lower it toward the forehead, then straighten the arms. Upper arms stay still.",
+   dFa:"روی نیمکت صاف بخوابید و هالتر را بالای سینه نگه دارید. فقط از آرنج خم کنید تا به سمت پیشانی بیاید، سپس صاف کنید. بازوها ثابت بمانند."},
+  {id:"s8",day:"sat",fa:"پشت بازو سیم‌کش تک‌نیزه",en:"Single-arm overhead cable triceps extension",mus:["triceps"],sets:["15 each","15 each","15 each"],side:true,
+   parts:[V("38Y4E-ugId8","Single-arm overhead extension","پشت بازو تک‌دست بالای سر")],
+   dEn:"Face away from the cable, elbow by the ear. Extend the arm fully overhead, then let the hand come down behind the head for a deep stretch. Finish one arm, then switch.",
+   dFa:"پشت به سیم‌کش، آرنج کنار گوش. دست را کامل بالای سر صاف کنید، سپس اجازه دهید دست پشت سر پایین بیاید تا کشش کامل شود. یک دست را تمام کنید، بعد دست دیگر."}
 ];
 
-const DAYS = {mon:{fa:"دوشنبه",en:"Monday"},wed:{fa:"چهارشنبه",en:"Wednesday"},sat:{fa:"شنبه",en:"Saturday"}};
-const SESSION_SUB = {mon:"Session 1 · Legs, calves and abs",wed:"Session 2 · Chest, shoulders and arms",sat:"Session 3 · Legs, back and triceps"};
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const today = () => new Date().toISOString().slice(0,10);
-const todayTs = () => Date.now();
+/* ---------- Days ---------- */
+const DAYS = [
+  {key:"mon",en:"Mon",fa:"دوشنبه",kind:"train",titleEn:"Session 1 · Legs, glutes and abs",titleFa:"جلسه اول · پا، سرینی و شکم"},
+  {key:"tue",en:"Tue",fa:"سه‌شنبه",kind:"rest"},
+  {key:"wed",en:"Wed",fa:"چهارشنبه",kind:"train",titleEn:"Session 2 · Chest, shoulders, biceps and abs",titleFa:"جلسه دوم · سینه، سرشانه، جلو بازو و شکم"},
+  {key:"thu",en:"Thu",fa:"پنجشنبه",kind:"rest"},
+  {key:"fri",en:"Fri",fa:"جمعه",kind:"rest"},
+  {key:"sat",en:"Sat",fa:"شنبه",kind:"train",titleEn:"Session 3 · Legs, back and triceps",titleFa:"جلسه سوم · پا، پشت و پشت بازو"},
+  {key:"sun",en:"Sun",fa:"یکشنبه",kind:"rest",checkin:true}
+];
+const INFO = [
+  {key:"plan",en:"Plan",fa:"برنامه",subEn:"How",subFa:"روش"},
+  {key:"food",en:"Food",fa:"تغذیه",subEn:"Diet",subFa:"رژیم"},
+  {key:"supps",en:"Supps",fa:"مکمل",subEn:"Daily",subFa:"روزانه"},
+  {key:"prog",en:"Progress",fa:"پیشرفت",subEn:"Stats",subFa:"آمار"},
+  {key:"refs",en:"Refs",fa:"منابع",subEn:"Science",subFa:"علمی"}
+];
+const MUSCLE = {quads:["Quads","جلو ران"],glutes:["Glutes","سرینی"],hams:["Hamstrings","پشت ران"],calves:["Calves","ساق"],chest:["Chest","سینه"],shoulders:["Shoulders","سرشانه"],reardelts:["Rear delts","سرشانه عقب"],traps:["Traps","کول"],back:["Back","پشت"],biceps:["Biceps","جلو بازو"],triceps:["Triceps","پشت بازو"],abs:["Abs","شکم"]};
+
+/* ---------- Session time estimate ----------
+   Tempo 2-1-3-1 = 7 s per rep; Max counted as 15 reps; "each" doubles the work;
+   R1 = 30 s between sets, R2 = 45 s between exercises, plus a 10-min warm-up. */
+const repsOf = t => { const m = String(t).match(/\d+/g); if (/Max/.test(t) && !m) return 15; if (!m) return 15; return m.length > 1 && /–/.test(t) ? (Number(m[0]) + Number(m[1])) / 2 : Number(m[0]); };
+function minutes(dayKey){
+  let s = 600;
+  EX.filter(e => e.day === dayKey).forEach((e, i, arr) => {
+    e.sets.forEach((t, k) => {
+      const pieces = String(t).split(" + ");
+      const work = pieces.reduce((a, p) => a + repsOf(p) * 7, 0) + (pieces.length < e.parts.length ? (e.parts.length - pieces.length) * 15 * 7 : 0);
+      s += work * (e.side ? 2 : 1) + (e.side ? 20 : 0);
+      if (k < e.sets.length - 1) s += 30;
+    });
+    if (i < arr.length - 1) s += 45 + 30;   // R2 + time to set up the next station
+  });
+  return Math.round(s / 60 / 5) * 5;
+}
+const setCount = d => EX.filter(e => e.day === d).reduce((a, e) => a + e.sets.length, 0);
 
 /* ---------- Live data ---------- */
-let LOG = [];           // all logged sets
-let ONERM = {};         // exercise id -> 1RM kg
-let current = "mon";
-const status = document.getElementById("status");
+let LOG = [], BODY = [], ONERM = {}, CALC = {}, START = "2026-04-07";
+let current = (location.hash || "").slice(1) || "mon";
+const statusEl = document.getElementById("status");
+let connected = false;
+const setStatus = () => statusEl.textContent = connected
+  ? L(`Synced · ${LOG.length} sets logged`, `همگام · ${num(LOG.length)} ست ثبت شده`)
+  : L("Connecting…", "در حال اتصال…");
 
 onValue(ref(db, "maryam/log"), snap => {
-  const v = snap.val() || {};
-  LOG = Object.values(v).sort((a,b)=>a.t-b.t);
-  status.textContent = "Connected · " + LOG.length + " sets logged";
-  if (current === "prog") render();
-  else refreshRows();
-}, err => { status.textContent = "Not connected: " + err.message; });
+  LOG = Object.values(snap.val() || {}).map(r => ({ part: 0, ...r })).sort((a, b) => a.t - b.t);
+  connected = true; setStatus();
+  if (current === "prog") drawProgress(); else refreshInputs();
+}, err => statusEl.textContent = L("Not connected: ", "اتصال برقرار نشد: ") + err.message);
+onValue(ref(db, "maryam/body"), snap => { BODY = Object.values(snap.val() || {}).sort((a, b) => a.t - b.t); if (current === "prog") drawBody(); });
+onValue(ref(db, "maryam/onerm"), snap => { ONERM = snap.val() || {}; refreshInputs(); });
+onValue(ref(db, "maryam/meta/start"), snap => { if (snap.val()) { START = snap.val(); renderFacts(); } });
+onValue(ref(db, "maryam/meta/calc"), snap => { CALC = snap.val() || {}; if (current === "food") fillCalc(); });
 
-onValue(ref(db, "maryam/onerm"), snap => {
-  ONERM = snap.val() || {};
-  refreshRows();
-});
+const today = () => new Date().toISOString().slice(0, 10);
+const lastFor = (ex, part, setNo) => { for (let i = LOG.length - 1; i >= 0; i--) { const r = LOG[i]; if (r.ex === ex && (r.part || 0) === part && r.set === setNo) return r; } return null; };
 
-/* Last logged value for a set row (latest entry for that exercise and set number). */
-const lastFor = (exId, setNo) => {
-  for (let i = LOG.length - 1; i >= 0; i--) if (LOG[i].ex === exId && LOG[i].set === setNo) return LOG[i];
-  return null;
-};
-
-/* ---------- Rendering ---------- */
-function videoBlock(e){
-  return `<div class="video" data-id="${e.yt}"><button type="button" aria-label="Play demo video: ${esc(e.en)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg"><span class="play" aria-hidden="true"></span></button></div>`;
+/* ---------- Header ---------- */
+function weekInfo(){
+  const s = new Date(START + "T00:00:00"), n = new Date();
+  const w = Math.floor((n - s) / (7 * 864e5)) + 1;
+  if (isNaN(w)) return "";
+  if (w < 1) return L(`Starts ${START}`, `شروع ${faDigits(START)}`);
+  if (w > 4) return L("Completed · set a new start date", "تمام شد · تاریخ شروع جدید بزنید");
+  return L(`Week ${w} of 4`, `هفته ${num(w)} از ۴`);
 }
-function nameHtml(e){
-  const qEn = e.q ? `<span class="q">?</span> ` : "";
-  return `<div class="exname"><div class="en">${qEn}${esc(e.en.replace(/^\? /,""))}${e.q==="name"?` <span class="q" title="Name to confirm">(?)</span>`:""}</div><div class="fa">${esc(e.fa)}</div></div>`;
+function renderFacts(){
+  document.getElementById("facts").innerHTML = `
+    <div class="fact"><b>${L("Goal","هدف")}</b>${L("Muscle building","عضله‌سازی")}</div>
+    <div class="fact"><b>${L("Sessions","جلسات")}</b>${L("Mon · Wed · Sat","دوشنبه · چهارشنبه · شنبه")}</div>
+    <div class="fact"><b>${L("Block","دوره")}</b><span class="week">${weekInfo()}</span></div>
+    <div class="fact"><b>${L("Start date","تاریخ شروع")}</b><input id="start" type="date" value="${START}" aria-label="${L("Start date","تاریخ شروع")}"></div>`;
+  document.getElementById("start").addEventListener("change", e => { START = e.target.value; set(ref(db, "maryam/meta/start"), START); renderFacts(); });
 }
-function setRows(e){
-  const rows = e.sets.map((target, i) => {
-    const n = i + 1;
-    const last = lastFor(e.id, n);
-    const kg = last ? last.kg : "";
-    const reps = last ? last.reps : "";
-    return `<tr>
-      <td>${n}</td>
-      <td>${esc(target)}</td>
-      <td><input inputmode="decimal" aria-label="${esc(e.en)} set ${n} weight (kg)" data-ex="${e.id}" data-set="${n}" data-kind="kg" value="${kg}" placeholder="kg"></td>
-      <td><input inputmode="numeric" aria-label="${esc(e.en)} set ${n} reps" data-ex="${e.id}" data-set="${n}" data-kind="reps" value="${reps}" placeholder="reps"></td>
-    </tr>`;
+
+/* ---------- Tabs ---------- */
+function renderTabs(){
+  const dayTabs = DAYS.map(d => `<button class="tab ${d.kind === "train" ? "train" : ""}" role="tab" id="tab-${d.key}" data-key="${d.key}" aria-selected="${current === d.key}">${L(d.en, d.fa)}<span>${d.kind === "train" ? L("Gym","باشگاه") : L("Rest","استراحت")}</span></button>`).join("");
+  const infoTabs = INFO.map(i => `<button class="tab" role="tab" id="tab-${i.key}" data-key="${i.key}" aria-selected="${current === i.key}">${L(i.en, i.fa)}<span>${L(i.subEn, i.subFa)}</span></button>`).join("");
+  const nav = document.getElementById("tabs");
+  nav.innerHTML = dayTabs + `<span class="sep" aria-hidden="true"></span>` + infoTabs;
+  nav.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { current = t.dataset.key; history.replaceState(null, "", "#" + current); renderTabs(); render(); window.scrollTo({ top: 0 }); }));
+  const sel = nav.querySelector('[aria-selected="true"]'); if (sel) sel.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+/* ---------- Training day ---------- */
+const WARM_EN = "<b>Warm-up, 10 min:</b> 5 min easy bike or treadmill, then 2 light sets of the first exercise (12 reps, then 8 reps) before the working sets.";
+const WARM_FA = "<b>گرم کردن، ۱۰ دقیقه:</b> ۵ دقیقه دوچرخه یا تردمیل سبک، سپس ۲ ست سبک از حرکت اول (۱۲ تکرار و ۸ تکرار) قبل از ست‌های اصلی.";
+const RULE_EN = "<b>Rules:</b> about 70% of 1RM · tempo 2-1-3-1 · rest 30 s between sets and 45 s between exercises.";
+const RULE_FA = "<b>قوانین:</b> حدود ۷۰٪ یک تکرار بیشینه · تمپو ۲-۱-۳-۱ · استراحت ۳۰ ثانیه بین ست‌ها و ۴۵ ثانیه بین حرکات.";
+
+function videoBox(p, multi){
+  if (!p.yt) return `<div class="video" style="display:grid;place-items:center;color:#fff;font-size:13px;padding:12px;text-align:center">${esc(L(p.en, p.fa))}<br>${L("No demo video yet","هنوز ویدیویی اضافه نشده")}</div>`;
+  return `<div class="video" data-id="${p.yt}"><button type="button" aria-label="${L("Play demo","پخش ویدیو")}: ${esc(p.en)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg"><span class="play" aria-hidden="true"></span>${multi ? `<span class="lbl">${esc(L(p.en, p.fa))}</span>` : ""}</button></div>`;
+}
+function tagsFor(e){
+  const t = [];
+  if (e.ss) t.push(L("Superset","سوپرست"));
+  if (e.circ) t.push(L("Ab circuit","مدار شکم"));
+  if (e.pyr) t.push(L("Pyramid: add weight each set","هرمی: هر ست وزنه بیشتر"));
+  if (e.side) t.push(L("Each side","هر طرف جداگانه"));
+  e.mus.forEach(m => t.push(L(MUSCLE[m][0], MUSCLE[m][1])));
+  return `<div class="tags">${t.map(x => `<span class="tag">${x}</span>`).join("")}</div>`;
+}
+const pretty = t => LANG === "fa" ? faDigits(String(t).replace(/Max/g, "حداکثر").replace(/each/g, "هر طرف")) : String(t).replace(/each/, "each side");
+function setTable(e){
+  const multiPart = e.parts.length > 1;
+  const rows = e.sets.map((t, i) => {
+    const pieces = String(t).split(" + ");
+    return e.parts.map((p, k) => {
+      const target = pieces[k] !== undefined ? pieces[k] : (pieces.length < e.parts.length ? "15" : t);
+      const last = lastFor(e.id, k, i + 1);
+      return `<tr class="${k === 0 ? "newset" : ""}">
+        <td>${k === 0 ? num(i + 1) : ""}</td>
+        ${multiPart ? `<td class="part">${esc(L(p.en, p.fa))}</td>` : ""}
+        <td>${esc(pretty(target))}</td>
+        <td><input inputmode="decimal" data-ex="${e.id}" data-part="${k}" data-set="${i + 1}" data-kind="kg" value="${last ? last.kg : ""}" placeholder="kg" aria-label="${esc(p.en)} · ${L("set","ست")} ${i + 1} · kg"></td>
+        <td><input inputmode="numeric" data-ex="${e.id}" data-part="${k}" data-set="${i + 1}" data-kind="reps" value="${last ? last.reps : ""}" placeholder="${L("reps","تکرار")}" aria-label="${esc(p.en)} · ${L("set","ست")} ${i + 1} · ${L("reps","تکرار")}"></td>
+      </tr>`;
+    }).join("");
   }).join("");
-  return `<table class="sets"><thead><tr><th>Set</th><th>Target</th><th>Weight kg</th><th>Reps</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<table class="sets"><thead><tr><th>${L("Set","ست")}</th>${multiPart ? `<th>${L("Exercise","حرکت")}</th>` : ""}<th>${L("Target","هدف")}</th><th>${L("Weight","وزنه")}</th><th>${L("Reps","تکرار")}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
-function oneRmBlock(e){
-  const v = ONERM[e.id];
-  const work = v ? Math.round(v * 0.7 * 10) / 10 : null;
-  return `<div class="onerm"><label>1RM kg <input inputmode="decimal" data-onerm="${e.id}" value="${v||""}" placeholder="kg"></label>
-    <span>${work ? `Working weight ≈ <b>${work} kg</b> (70% of 1RM)` : "Enter a 1RM to see the 70% working weight"}</span></div>`;
+function oneRm(e){
+  const k = e.id + "_0", v = ONERM[k], w = v ? Math.round(v * 0.7 * 2) / 2 : null;
+  return `<div class="onerm" data-onerm-box="${k}"><label>${L("1RM kg","۱RM کیلو")} <input inputmode="decimal" data-onerm="${k}" value="${v || ""}" placeholder="kg"></label>
+    <span>${w ? L(`Working weight ≈ <b>${w} kg</b> (70%)`, `وزنه کاری ≈ <b>${num(w)} کیلو</b> (۷۰٪)`) : L("Add a 1RM to see the 70% working weight.","یک تکرار بیشینه را وارد کنید تا وزنه ۷۰٪ نمایش داده شود.")}</span></div>`;
 }
 function card(e){
-  return `<article class="ex" data-ex="${e.id}">${videoBlock(e)}
+  const multi = e.parts.length > 1;
+  const q = e.q ? ` <span class="qm" title="${L("To confirm","نیاز به تایید")}">?</span>` : "";
+  const qEn = e.qEn ? ` <span class="qm" title="${L("English translation to confirm","ترجمه انگلیسی نیاز به تایید")}">(?)</span>` : "";
+  return `<article class="ex">
+    <div class="vids ${multi ? "multi" : ""}">${e.parts.map(p => videoBox(p, multi)).join("")}</div>
+    ${multi ? `<div class="vhint">${L(`Swipe for ${e.parts.length} demo videos →`, `برای ${num(e.parts.length)} ویدیو بکشید ←`)}</div>` : ""}
     <div class="body">
-      ${nameHtml(e)}
-      <div class="scheme">${esc(e.sets.join(" · "))}</div>
-      <p class="desc">${esc(e.dEn)}<span class="fa">${esc(e.dFa)}</span></p>
-      ${setRows(e)}
-      ${oneRmBlock(e)}
+      <div class="exname"><div class="t">${esc(e.en)}${qEn}${q}</div><div class="fa">${esc(e.fa)}${q}</div></div>
+      ${tagsFor(e)}
+      <p class="desc">${esc(L(e.dEn, e.dFa))}</p>
+      ${setTable(e)}
+      ${oneRm(e)}
     </div></article>`;
 }
-
-function renderSession(key){
-  const d = DAYS[key];
-  const items = EX.filter(e => e.day === key);
-  return `<div class="sess-head"><h2>${d.en} · <span class="fa">${d.fa}</span></h2><small>${SESSION_SUB[key]}</small></div>
-    <div class="note">Items with <span class="q">?</span> are still to be confirmed with Maryam. Names and notes may change.</div>
+function renderTrain(d){
+  const items = EX.filter(e => e.day === d.key);
+  const qs = items.filter(e => e.q || e.qEn).length;
+  return `<div class="sess-head"><h2>${L(d.titleEn, d.titleFa)}</h2>
+      <div class="meta">${L(`~${minutes(d.key)} min · ${setCount(d.key)} sets · ${items.length} exercises`, `حدود ${num(minutes(d.key))} دقیقه · ${num(setCount(d.key))} ست · ${num(items.length)} حرکت`)}</div></div>
+    <ul class="notes"><li>${L(WARM_EN, WARM_FA)}</li><li>${L(RULE_EN, RULE_FA)}</li>
+    ${qs ? `<li class="q">${L(`Items marked <span class="qm">?</span> are still being confirmed with the coach.`, `موارد با علامت <span class="qm">?</span> هنوز با مربی تایید نشده‌اند.`)}</li>` : ""}</ul>
     ${items.map(card).join("")}`;
 }
 
-function renderNotes(){
-  return `<div class="panel"><h3>Training rules · قوانین تمرین</h3><ul>
-    <li><b>Intensity:</b> about 70% of 1RM · شدت تمرین: حدود ۷۰٪ یک تکرار بیشینه</li>
-    <li><b>Rest between sets (R1):</b> 30 seconds · استراحت بین ست‌ها: ۳۰ ثانیه</li>
-    <li><b>Rest between exercises (R2):</b> 45 seconds · استراحت بین حرکات: ۴۵ ثانیه</li>
-    <li><b>Tempo:</b> 2-1-3-1 (2 s lift, 1 s pause, 3 s lower, 1 s pause) · تمپو: ۲-۱-۳-۱</li>
-    <li><b>M:</b> max reps, sets taken to failure · M: حداکثر تکرار تا ناتوانی</li>
-    <li><b>Superset:</b> two exercises back to back, then rest · سوپرست: دو حرکت پشت سر هم، سپس استراحت</li>
-    <li><b>"each":</b> per leg or per arm · هر پا یا هر دست</li>
-  </ul></div>
-  <div class="panel"><h3>Open questions · سوالات باز</h3><ul>
-    <li>? Injury area · ناحیه آسیب</li>
-    <li>? Exercise names marked with ? · نام حرکات با علامت ؟</li>
-    <li>? Notation of "(12 + 12)" and "12/12" · معنی (۱۲+۱۲) و ۱۲/۱۲</li>
-  </ul></div>`;
+/* ---------- Rest days ---------- */
+function renderRest(d){
+  const checkin = d.checkin ? `<div class="panel"><h3>${L("Weekly check-in","بررسی هفتگی")}</h3>
+    <p>${L("Once a week, in the morning before eating: body weight, waist at the navel and hips at the widest point. Record them in <b>Progress</b>. Look at the trend over 2–3 weeks, not single days.","هفته‌ای یک بار، صبح قبل از غذا: وزن، دور کمر در سطح ناف و دور باسن در پهن‌ترین نقطه. آن‌ها را در بخش <b>پیشرفت</b> ثبت کنید. روند ۲ تا ۳ هفته را ببینید، نه یک روز را.")}</p></div>` : "";
+  return `<div class="sess-head"><h2>${L("Rest and recovery","استراحت و ریکاوری")}</h2><div class="meta">${L("No gym today","امروز باشگاه نیست")}</div></div>
+  <div class="grid2">
+    <div class="panel"><h3>${L("Move","تحرک")}</h3><ul>
+      <li>${L("Aim for 7,000–10,000 steps. A 30–40 min brisk walk covers most of it.","هدف ۷ تا ۱۰ هزار قدم. یک پیاده‌روی تند ۳۰ تا ۴۰ دقیقه‌ای بیشتر آن را پوشش می‌دهد.")}</li>
+      <li>${L("Keep it easy: you should be able to talk while walking.","سبک باشد: در حین راه رفتن بتوانید صحبت کنید.")}</li></ul></div>
+    <div class="panel"><h3>${L("Mobility, 10 min (optional)","تحرک‌پذیری، ۱۰ دقیقه (اختیاری)")}</h3><ul>
+      <li>${L("Hip flexor stretch, 2 × 30 s each side","کشش جلوی لگن، ۲ × ۳۰ ثانیه هر طرف")}</li>
+      <li>${L("Figure-4 glute stretch, 2 × 30 s each side","کشش سرینی (حالت ۴)، ۲ × ۳۰ ثانیه هر طرف")}</li>
+      <li>${L("Cat–cow, 10 slow reps","حرکت گربه و گاو، ۱۰ تکرار آرام")}</li>
+      <li>${L("Open-book thoracic rotation, 8 each side","چرخش ستون فقرات (کتاب باز)، ۸ تکرار هر طرف")}</li></ul></div>
+  </div>
+  <div class="panel"><h3>${L("Recovery basics","اصول ریکاوری")}</h3><ul>
+    <li>${L("Sleep 7–9 hours. Muscle is built while recovering, not during the workout.","۷ تا ۹ ساعت خواب. عضله در زمان ریکاوری ساخته می‌شود، نه در حین تمرین.")}</li>
+    <li>${L("Hit the daily protein target on rest days too (see <b>Food</b>).","در روزهای استراحت هم به هدف پروتئین روزانه برسید (بخش <b>تغذیه</b>).")}</li>
+    <li>${L("Drink 2–3 litres of water a day, more on hot or training days.","روزانه ۲ تا ۳ لیتر آب، در روزهای گرم یا تمرین بیشتر.")}</li></ul></div>
+  ${checkin}`;
 }
 
-/* Progress: estimated 1RM (Epley) per day for each exercise, plus volume. */
+/* ---------- Plan tab ---------- */
+function volume(){
+  const v = {};
+  EX.forEach(e => e.mus.forEach(m => { v[m] = (v[m] || 0) + e.sets.length * (e.mus[0] === m ? (e.ss ? e.parts.length : 1) : (e.ss ? 1 : 0.5)); }));
+  return Object.entries(v).sort((a, b) => b[1] - a[1]);
+}
+function renderPlan(){
+  const vol = volume(), max = Math.max(...vol.map(x => x[1]));
+  const volRows = vol.map(([m, n]) => `<tr><td>${L(MUSCLE[m][0], MUSCLE[m][1])}<div class="bar"><i style="width:${n / max * 100}%"></i></div></td><td class="n">${num(Math.round(n))}</td></tr>`).join("");
+  return `<div class="panel"><h3>${L("How the week works","ساختار هفته")}</h3>
+    <p>${L("Three gym sessions a week, each training a different area, with a rest or walking day between them. The block lasts 4 weeks; after that, the coach reviews the results and writes the next block.","سه جلسه باشگاه در هفته، هر جلسه یک بخش متفاوت، با یک روز استراحت یا پیاده‌روی بین آن‌ها. این دوره ۴ هفته است؛ پس از آن مربی نتایج را بررسی و دوره بعد را می‌نویسد.")}</p>
+    <ul><li>${L("<b>Monday:</b> legs, glutes and abs","<b>دوشنبه:</b> پا، سرینی و شکم")}</li>
+    <li>${L("<b>Wednesday:</b> chest, shoulders, biceps and abs","<b>چهارشنبه:</b> سینه، سرشانه، جلو بازو و شکم")}</li>
+    <li>${L("<b>Saturday:</b> legs, back and triceps","<b>شنبه:</b> پا، پشت و پشت بازو")}</li></ul></div>
+  <div class="panel"><h3>${L("How to read the sets","نحوه خواندن ست‌ها")}</h3><div class="tbl"><table><tbody>
+    <tr><td><b>3 × 12</b></td><td style="white-space:normal">${L("3 sets of 12 reps.","۳ ست، هر ست ۱۲ تکرار.")}</td></tr>
+    <tr><td><b>15 · 12 · 10 · 8</b></td><td style="white-space:normal">${L("Pyramid. First set light for 15 reps, then add weight each set: 12, then 10, then 8.","هرمی. ست اول با وزنه سبک ۱۵ تکرار، سپس هر ست وزنه بیشتر: ۱۲، بعد ۱۰، بعد ۸.")}</td></tr>
+    <tr><td><b>12 + 12</b></td><td style="white-space:normal">${L("Superset. Two exercises back to back with no rest, then rest 30 s.","سوپرست. دو حرکت پشت سر هم بدون استراحت، سپس ۳۰ ثانیه استراحت.")}</td></tr>
+    <tr><td><b>12 each</b></td><td style="white-space:normal">${L("12 reps on each leg or arm.","۱۲ تکرار برای هر پا یا هر دست.")}</td></tr>
+    <tr><td><b>Max + 15</b></td><td style="white-space:normal">${L("Maximum reps you can do with good form, then 15 reps of the next movement.","حداکثر تکرار ممکن با فرم درست، سپس ۱۵ تکرار از حرکت بعدی.")}</td></tr>
+    <tr><td><b>Max + Max + Max</b></td><td style="white-space:normal">${L("Three parts, each to the maximum reps (used for the 21s curl).","سه بخش، هر کدام تا حداکثر تکرار (برای جلو بازو ۲۱).")}</td></tr>
+  </tbody></table></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>${L("Intensity and tempo","شدت و تمپو")}</h3><ul>
+      <li>${L("<b>Load:</b> about 70% of your 1RM. If you don't know your 1RM, pick a weight where the last 2 reps are hard but clean.","<b>وزنه:</b> حدود ۷۰٪ یک تکرار بیشینه. اگر آن را نمی‌دانید، وزنه‌ای انتخاب کنید که ۲ تکرار آخر سخت ولی تمیز باشد.")}</li>
+      <li>${L("<b>Tempo 2-1-3-1:</b> 2 s lifting, 1 s pause, 3 s lowering, 1 s pause.","<b>تمپو ۲-۱-۳-۱:</b> ۲ ثانیه بالا، ۱ ثانیه مکث، ۳ ثانیه پایین، ۱ ثانیه مکث.")}</li>
+      <li>${L("<b>Rest:</b> 30 s between sets (R1), 45 s between exercises (R2).","<b>استراحت:</b> ۳۰ ثانیه بین ست‌ها (R1)، ۴۵ ثانیه بین حرکات (R2).")}</li></ul></div>
+    <div class="panel"><h3>${L("Progression over 4 weeks","پیشرفت در ۴ هفته")}</h3><ol>
+      <li>${L("Log every set: weight and reps.","هر ست را ثبت کنید: وزنه و تکرار.")}</li>
+      <li>${L("When you hit all target reps with good form in two sessions in a row, add the smallest weight step (1–2.5 kg) next time.","وقتی دو جلسه پشت سر هم همه تکرارها را با فرم درست زدید، دفعه بعد کمترین افزایش وزنه (۱ تا ۲٫۵ کیلو) را بزنید.")}</li>
+      <li>${L("Until then, try to add one rep somewhere.","تا آن زمان، سعی کنید یک تکرار اضافه کنید.")}</li>
+      <li>${L("Form first: never trade technique for more weight.","اول فرم: هرگز تکنیک را فدای وزنه بیشتر نکنید.")}</li></ol></div>
+  </div>
+  <div class="panel"><h3>${L("Weekly sets per muscle","ست‌های هفتگی هر عضله")}</h3>
+    <p class="status">${L("Direct working sets (supersets count each exercise). 10–20 hard sets a week per muscle is a common range for growth.","ست‌های اصلی مستقیم (در سوپرست هر حرکت جدا شمرده شده). ۱۰ تا ۲۰ ست سخت در هفته برای هر عضله بازه رایج رشد است.")}</p>
+    <div class="tbl"><table><thead><tr><th>${L("Muscle","عضله")}</th><th class="n">${L("Sets / week","ست در هفته")}</th></tr></thead><tbody>${volRows}</tbody></table></div></div>`;
+}
+
+/* ---------- Food tab ---------- */
+function renderFood(){
+  return `<div class="panel"><h3>${L("Your daily targets","اهداف روزانه شما")}</h3>
+    <p class="status">${L("Enter your details once; they are saved and used for the numbers below.","مشخصات را یک بار وارد کنید؛ ذخیره می‌شود و برای اعداد زیر استفاده می‌شود.")}</p>
+    <div class="calc">
+      <label>${L("Weight (kg)","وزن (کیلو)")}<input id="c-w" inputmode="decimal"></label>
+      <label>${L("Height (cm)","قد (سانتی‌متر)")}<input id="c-h" inputmode="decimal"></label>
+      <label>${L("Age","سن")}<input id="c-a" inputmode="numeric"></label>
+      <label>${L("Daily activity","فعالیت روزانه")}<select id="c-act">
+        <option value="1.375">${L("Desk job + 3 workouts","کار پشت میز + ۳ تمرین")}</option>
+        <option value="1.55">${L("On your feet + 3 workouts","کار ایستاده + ۳ تمرین")}</option>
+        <option value="1.725">${L("Very active","بسیار فعال")}</option></select></label>
+      <label>${L("Goal","هدف")}<select id="c-goal">
+        <option value="200">${L("Build muscle (small surplus)","عضله‌سازی (مازاد کم)")}</option>
+        <option value="0">${L("Recomposition (maintenance)","ریکامپ (حفظ وزن)")}</option>
+        <option value="-300">${L("Lose fat, keep muscle","کاهش چربی، حفظ عضله")}</option></select></label>
+    </div>
+    <div class="result" id="c-out"></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>${L("Why protein","چرا پروتئین")}</h3>
+      <p>${L("Training creates the signal for muscle growth; protein supplies the building blocks. Around 1.6 g per kg of body weight a day gets most of the benefit, and up to 2.2 g/kg is safe and useful for some people.","تمرین سیگنال رشد عضله را می‌دهد و پروتئین مصالح ساخت آن را فراهم می‌کند. حدود ۱٫۶ گرم به ازای هر کیلو وزن در روز بیشترین فایده را می‌دهد و تا ۲٫۲ گرم برای برخی افراد مفید و بی‌خطر است.")}</p>
+      <ul><li>${L("Spread it over 3–4 meals of 25–40 g.","آن را در ۳ تا ۴ وعده ۲۵ تا ۴۰ گرمی پخش کنید.")}</li>
+      <li>${L("Have a protein meal within a few hours after training.","در چند ساعت پس از تمرین یک وعده پروتئینی بخورید.")}</li></ul></div>
+    <div class="panel"><h3>${L("Good protein sources","منابع خوب پروتئین")}</h3><ul>
+      <li>${L("Chicken or turkey, 100 g ≈ 25–30 g","مرغ یا بوقلمون، ۱۰۰ گرم ≈ ۲۵ تا ۳۰ گرم")}</li>
+      <li>${L("Fish or tuna, 100 g ≈ 22–25 g","ماهی یا تن ماهی، ۱۰۰ گرم ≈ ۲۲ تا ۲۵ گرم")}</li>
+      <li>${L("Eggs, 2 ≈ 12 g","تخم‌مرغ، ۲ عدد ≈ ۱۲ گرم")}</li>
+      <li>${L("Greek yoghurt or skyr, 200 g ≈ 18–20 g","ماست یونانی یا اسکایر، ۲۰۰ گرم ≈ ۱۸ تا ۲۰ گرم")}</li>
+      <li>${L("Cottage cheese, 200 g ≈ 22 g","پنیر کاتیج، ۲۰۰ گرم ≈ ۲۲ گرم")}</li>
+      <li>${L("Lentils or beans, 1 cooked cup ≈ 15–18 g","عدس یا لوبیا، ۱ پیمانه پخته ≈ ۱۵ تا ۱۸ گرم")}</li>
+      <li>${L("Whey shake, 1 scoop ≈ 20–25 g","پودر پروتئین وی، ۱ اسکوپ ≈ ۲۰ تا ۲۵ گرم")}</li></ul></div>
+  </div>
+  <div class="panel"><h3>${L("Sample day (about 1,900 kcal, 120 g protein)","نمونه یک روز (حدود ۱۹۰۰ کالری، ۱۲۰ گرم پروتئین)")}</h3><div class="tbl"><table>
+    <thead><tr><th>${L("Meal","وعده")}</th><th>${L("Food","غذا")}</th><th class="n">${L("Protein","پروتئین")}</th></tr></thead><tbody>
+    <tr><td>${L("Breakfast","صبحانه")}</td><td style="white-space:normal">${L("2 eggs + 2 egg whites, wholegrain bread, tomato and cucumber","۲ تخم‌مرغ + ۲ سفیده، نان سبوس‌دار، گوجه و خیار")}</td><td class="n">${num(25)} g</td></tr>
+    <tr><td>${L("Snack","میان‌وعده")}</td><td style="white-space:normal">${L("Greek yoghurt with fruit and a few nuts","ماست یونانی با میوه و کمی مغز")}</td><td class="n">${num(20)} g</td></tr>
+    <tr><td>${L("Lunch","ناهار")}</td><td style="white-space:normal">${L("Chicken breast 130 g, rice, salad with olive oil","سینه مرغ ۱۳۰ گرم، برنج، سالاد با روغن زیتون")}</td><td class="n">${num(38)} g</td></tr>
+    <tr><td>${L("Before training","قبل از تمرین")}</td><td style="white-space:normal">${L("Banana + a glass of milk","موز + یک لیوان شیر")}</td><td class="n">${num(9)} g</td></tr>
+    <tr><td>${L("Dinner","شام")}</td><td style="white-space:normal">${L("Fish or lentil stew, vegetables, potatoes","ماهی یا خورش عدس، سبزیجات، سیب‌زمینی")}</td><td class="n">${num(30)} g</td></tr>
+    </tbody></table></div>
+    <p class="status">${L("Adjust portions to the calorie target above. Change the plan if weight trends the wrong way for 2–3 weeks.","مقدار وعده‌ها را با هدف کالری بالا تنظیم کنید. اگر روند وزن ۲ تا ۳ هفته در جهت اشتباه بود، برنامه را تغییر دهید.")}</p></div>
+  <div class="panel"><h3>${L("Simple rules","قوانین ساده")}</h3><ul>
+    <li>${L("A protein source, vegetables and a carbohydrate at every main meal.","در هر وعده اصلی: یک منبع پروتئین، سبزی و یک منبع کربوهیدرات.")}</li>
+    <li>${L("Carbohydrates around training (before and after) help performance and recovery.","کربوهیدرات قبل و بعد از تمرین به عملکرد و ریکاوری کمک می‌کند.")}</li>
+    <li>${L("Weigh yourself 3–4 mornings a week and compare weekly averages.","هفته‌ای ۳ تا ۴ صبح وزن کنید و میانگین هفته‌ها را مقایسه کنید.")}</li>
+    <li>${L("Building muscle: aim to gain about 0.25–0.5 kg a month. Faster than that is mostly fat.","عضله‌سازی: هدف افزایش حدود ۰٫۲۵ تا ۰٫۵ کیلو در ماه. سریع‌تر از این بیشتر چربی است.")}</li></ul></div>`;
+}
+function fillCalc(){
+  const ids = { w: "c-w", h: "c-h", a: "c-a", act: "c-act", goal: "c-goal" };
+  Object.entries(ids).forEach(([k, id]) => { const el = document.getElementById(id); if (el && CALC[k] !== undefined && document.activeElement !== el) el.value = CALC[k]; });
+  calcOut();
+}
+function calcOut(){
+  const g = id => parseFloat(String(document.getElementById(id)?.value || "").replace(",", "."));
+  const w = g("c-w"), h = g("c-h"), a = g("c-a"), act = g("c-act") || 1.375, goal = g("c-goal") || 0;
+  const out = document.getElementById("c-out"); if (!out) return;
+  if (!w) { out.innerHTML = `<div><span>${L("Enter your weight to see your targets.","برای دیدن اهداف، وزن خود را وارد کنید.")}</span></div>`; return; }
+  const pLo = Math.round(w * 1.6), pHi = Math.round(w * 2.0);
+  let kcal = "";
+  if (h && a) { const bmr = 10 * w + 6.25 * h - 5 * a - 161; kcal = Math.round((bmr * act + goal) / 50) * 50; }
+  out.innerHTML = `<div><b>${num(pLo)}–${num(pHi)} g</b><span>${L("Protein per day (1.6–2.0 g/kg)","پروتئین روزانه (۱٫۶ تا ۲ گرم/کیلو)")}</span></div>
+    <div><b>${kcal ? num(kcal) : "—"}</b><span>${kcal ? L("Calories per day (estimate)","کالری روزانه (تخمینی)") : L("Add height and age for calories","برای کالری قد و سن را وارد کنید")}</span></div>
+    <div><b>${num(Math.round(w * 35 / 100) / 10)} L</b><span>${L("Water per day (about 35 ml/kg)","آب روزانه (حدود ۳۵ میلی‌لیتر/کیلو)")}</span></div>`;
+}
+
+/* ---------- Supplements tab ---------- */
+function renderSupps(){
+  const rows = [
+    [L("Creatine monohydrate","کراتین مونوهیدرات"), L("3–5 g every day, any time, with water or food. No loading needed.","روزانه ۳ تا ۵ گرم، هر زمان، با آب یا غذا. نیازی به دوز بارگیری نیست."), L("The most researched supplement for strength and muscle; works in women as well as men. May add 0.5–1 kg of water to muscles in the first weeks.","پرتحقیق‌ترین مکمل برای قدرت و عضله؛ در زنان هم مثل مردان مؤثر است. ممکن است در هفته‌های اول ۰٫۵ تا ۱ کیلو آب به عضله اضافه کند.")],
+    [L("Whey or plant protein","پروتئین وی یا گیاهی"), L("1 scoop (20–25 g) when food alone doesn't reach the target.","۱ اسکوپ (۲۰ تا ۲۵ گرم) وقتی غذا به تنهایی به هدف نمی‌رسد."), L("Food first; a shake is simply convenient protein.","اول غذا؛ پودر فقط منبع راحت پروتئین است.")],
+    [L("Vitamin D3","ویتامین D3"), L("1,000–2,000 IU a day in autumn and winter, with a meal.","روزانه ۱۰۰۰ تا ۲۰۰۰ واحد در پاییز و زمستان، همراه غذا."), L("Low sunlight in Belgium for half the year; a blood test can confirm need.","نور خورشید در بلژیک نیمی از سال کم است؛ آزمایش خون نیاز را مشخص می‌کند.")],
+    [L("Caffeine (optional)","کافئین (اختیاری)"), L("A coffee 30–60 min before training.","یک فنجان قهوه ۳۰ تا ۶۰ دقیقه قبل از تمرین."), L("Helps performance. Avoid after mid-afternoon so it doesn't affect sleep.","به عملکرد کمک می‌کند. بعد از اواسط بعدازظهر نخورید تا خواب مختل نشود.")]
+  ];
+  return `<div class="panel"><h3>${L("Worth taking","ارزش مصرف دارند")}</h3><div class="tbl"><table>
+    <thead><tr><th>${L("Supplement","مکمل")}</th><th>${L("How","نحوه مصرف")}</th><th>${L("Why","چرا")}</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td style="white-space:normal">${r[1]}</td><td style="white-space:normal">${r[2]}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>${L("Ask a doctor about","با پزشک مشورت کنید")}</h3><ul>
+      <li>${L("Iron: if you often feel tired or have heavy periods, ask for a ferritin test before taking iron.","آهن: اگر اغلب خسته هستید یا قاعدگی سنگین دارید، قبل از مصرف آهن آزمایش فریتین بدهید.")}</li>
+      <li>${L("Any supplement if pregnant, breastfeeding or on medication.","هر مکملی در دوران بارداری، شیردهی یا هنگام مصرف دارو.")}</li></ul></div>
+    <div class="panel"><h3>${L("Not worth buying","ارزش خرید ندارند")}</h3><ul>
+      <li>${L("BCAAs (not needed with enough protein)","BCAA (با پروتئین کافی لازم نیست)")}</li>
+      <li>${L("Fat burners","چربی‌سوزها")}</li>
+      <li>${L("Collagen for muscle growth","کلاژن برای رشد عضله")}</li></ul></div>
+  </div>`;
+}
+
+/* ---------- Progress tab ---------- */
 function renderProgress(){
-  const opts = EX.map(e => `<option value="${e.id}">${esc(e.en.replace(/^\? /,""))}</option>`).join("");
-  return `<div class="panel prog"><h3>Progress · پیشرفت</h3>
-    <p class="status">Estimated 1RM = weight × (1 + reps ÷ 30), best set per day. Based on ${LOG.length} logged sets.</p>
-    <select id="pick" aria-label="Exercise">${opts}</select>
-    <div id="pbody"></div></div>`;
+  const opts = EX.map(e => e.parts.map((p, k) => `<option value="${e.id}|${k}">${esc(L(DAYS.find(d => d.key === e.day).en, DAYS.find(d => d.key === e.day).fa))} · ${esc(L(e.parts.length > 1 ? p.en : e.en, e.parts.length > 1 ? p.fa : e.fa))}</option>`).join("")).join("");
+  return `<div class="panel prog"><h3>${L("Strength by exercise","قدرت در هر حرکت")}</h3>
+    <p class="status">${L("Estimated 1RM = weight × (1 + reps ÷ 30), best set of each day. For bodyweight moves the chart shows best reps.","یک تکرار بیشینه تخمینی = وزنه × (۱ + تکرار ÷ ۳۰)، بهترین ست هر روز. برای حرکات بدون وزنه، نمودار بیشترین تکرار را نشان می‌دهد.")}</p>
+    <select id="pick" aria-label="${L("Exercise","حرکت")}">${opts}</select><div id="pbody"></div></div>
+  <div class="panel"><h3>${L("Training consistency","استمرار تمرین")}</h3><div id="weeks"></div></div>
+  <div class="panel"><h3>${L("Body check-in","اندازه‌های بدن")}</h3>
+    <div class="body-in">
+      <label>${L("Weight kg","وزن کیلو")}<input id="b-w" inputmode="decimal"></label>
+      <label>${L("Waist cm","کمر سانتی‌متر")}<input id="b-waist" inputmode="decimal"></label>
+      <label>${L("Hips cm","باسن سانتی‌متر")}<input id="b-hip" inputmode="decimal"></label>
+      <button class="btn" id="b-save" type="button">${L("Save","ذخیره")}</button></div>
+    <div id="bbody"></div></div>`;
 }
-function progressBody(id){
-  const rows = LOG.filter(r => r.ex === id && Number(r.kg) > 0 && Number(r.reps) > 0);
-  if (!rows.length) return `<p class="status">No sets logged for this exercise yet.</p>`;
-  const byDay = {};
-  rows.forEach(r => {
-    const e1 = Number(r.kg) * (1 + Number(r.reps) / 30);
-    const vol = Number(r.kg) * Number(r.reps);
-    const day = byDay[r.d] || (byDay[r.d] = {e1:0, vol:0, best:""});
-    if (e1 > day.e1) { day.e1 = e1; day.best = `${r.kg} kg × ${r.reps}`; }
-    day.vol += vol;
-  });
-  const days = Object.keys(byDay).sort();
-  const vals = days.map(d => byDay[d].e1);
+function chart(points, unit){
+  if (!points.length) return "";
+  const W = 640, H = 200, P = 30, vals = points.map(p => p[1]);
   const max = Math.max(...vals), min = Math.min(...vals);
-  const W = 640, H = 220, P = 32;
-  const xs = days.map((_,i) => days.length === 1 ? W/2 : P + i * (W - 2*P) / (days.length - 1));
-  const ys = vals.map(v => max === min ? H/2 : H - P - (v - min) / (max - min) * (H - 2*P));
-  const pts = xs.map((x,i) => `${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
-  const dots = xs.map((x,i) => `<circle cx="${x.toFixed(1)}" cy="${ys[i].toFixed(1)}" r="4" fill="var(--accent)"><title>${days[i]}: ${vals[i].toFixed(1)} kg est. 1RM</title></circle>`).join("");
-  const chart = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated 1RM over time"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>${dots}<text x="${P}" y="18" fill="var(--muted)" font-size="12">${max.toFixed(1)} kg</text><text x="${P}" y="${H-6}" fill="var(--muted)" font-size="12">${min.toFixed(1)} kg</text></svg>`;
-  const table = `<div class="tbl"><table><thead><tr><th>Date</th><th>Best set</th><th>Est. 1RM</th><th>Volume kg</th></tr></thead><tbody>${days.map(d=>`<tr><td>${d}</td><td>${byDay[d].best}</td><td>${byDay[d].e1.toFixed(1)}</td><td>${Math.round(byDay[d].vol)}</td></tr>`).join("")}</tbody></table></div>`;
-  return chart + table;
+  const x = i => points.length === 1 ? W / 2 : P + i * (W - 2 * P) / (points.length - 1);
+  const y = v => max === min ? H / 2 : H - P - (v - min) / (max - min) * (H - 2 * P);
+  const line = points.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Trend chart","نمودار روند")}">
+    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${points.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="4" fill="var(--accent)"><title>${p[0]}: ${p[1]} ${unit}</title></circle>`).join("")}
+    <text x="${P}" y="16" fill="var(--muted)" font-size="12">${max} ${unit}</text>
+    <text x="${P}" y="${H - 6}" fill="var(--muted)" font-size="12">${min} ${unit}</text></svg>`;
 }
-
-function render(){
-  const main = document.getElementById("main");
-  if (current === "prog"){
-    main.innerHTML = renderProgress();
-    const pick = document.getElementById("pick");
-    const draw = () => document.getElementById("pbody").innerHTML = progressBody(pick.value);
-    pick.addEventListener("change", draw); draw();
-  } else if (current === "notes"){
-    main.innerHTML = renderNotes();
-  } else {
-    main.innerHTML = renderSession(current);
-  }
-  bind();
-}
-
-/* Keep open inputs in sync with cloud data without wiping what is being typed. */
-function refreshRows(){
-  if (!["mon","wed","sat"].includes(current)) return;
-  EX.filter(e => e.day === current).forEach(e => {
-    e.sets.forEach((_, i) => {
-      const n = i + 1, last = lastFor(e.id, n);
-      if (!last) return;
-      ["kg","reps"].forEach(k => {
-        const inp = document.querySelector(`input[data-ex="${e.id}"][data-set="${n}"][data-kind="${k}"]`);
-        if (inp && document.activeElement !== inp) inp.value = last[k];
-      });
+function drawProgress(){
+  const pick = document.getElementById("pick"); if (!pick) return;
+  const [id, part] = pick.value.split("|"); const k = Number(part);
+  const rows = LOG.filter(r => r.ex === id && (r.part || 0) === k && Number(r.reps) > 0);
+  const box = document.getElementById("pbody");
+  if (!rows.length) box.innerHTML = `<p class="status">${L("No sets logged for this exercise yet.","هنوز ستی برای این حرکت ثبت نشده.")}</p>`;
+  else {
+    const byDay = {};
+    rows.forEach(r => {
+      const kg = Number(r.kg) || 0, reps = Number(r.reps);
+      const score = kg > 0 ? kg * (1 + reps / 30) : reps;
+      const d = byDay[r.d] || (byDay[r.d] = { score: 0, best: "", vol: 0, sets: 0 });
+      if (score > d.score) { d.score = score; d.best = kg > 0 ? `${kg} kg × ${reps}` : `${reps} ${L("reps","تکرار")}`; }
+      d.vol += kg * reps; d.sets++;
     });
-    const o = document.querySelector(`input[data-onerm="${e.id}"]`);
-    if (o && document.activeElement !== o) o.parentElement.parentElement.outerHTML = oneRmBlock(e);
+    const days = Object.keys(byDay).sort();
+    const bw = rows.every(r => !(Number(r.kg) > 0));
+    const pts = days.map(d => [d, Math.round(byDay[d].score * 10) / 10]);
+    const first = pts[0][1], lastV = pts[pts.length - 1][1], ch = first ? Math.round((lastV - first) / first * 100) : 0;
+    box.innerHTML = `<div class="result"><div><b>${num(lastV)}${bw ? "" : " kg"}</b><span>${bw ? L("Best reps, latest session","بیشترین تکرار، آخرین جلسه") : L("Est. 1RM, latest session","تخمین ۱RM، آخرین جلسه")}</span></div>
+      <div><b>${ch >= 0 ? "+" : ""}${num(ch)}%</b><span>${L("Since the first session","از اولین جلسه")}</span></div>
+      <div><b>${num(days.length)}</b><span>${L("Sessions logged","جلسات ثبت‌شده")}</span></div></div>
+      ${chart(pts, bw ? L("reps","تکرار") : "kg")}
+      <div class="tbl"><table><thead><tr><th>${L("Date","تاریخ")}</th><th>${L("Best set","بهترین ست")}</th><th class="n">${bw ? L("Reps","تکرار") : L("Est. 1RM","۱RM تخمینی")}</th><th class="n">${L("Volume kg","حجم کیلو")}</th></tr></thead>
+      <tbody>${days.slice().reverse().map(d => `<tr><td>${d}</td><td>${byDay[d].best}</td><td class="n">${byDay[d].score.toFixed(1)}</td><td class="n">${Math.round(byDay[d].vol)}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  // Consistency: sessions (distinct training dates) per week
+  const dates = [...new Set(LOG.map(r => r.d))].sort();
+  const wk = {};
+  dates.forEach(d => { const dt = new Date(d + "T00:00:00"); const mon = new Date(dt); mon.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); const key = mon.toISOString().slice(0, 10); wk[key] = (wk[key] || 0) + 1; });
+  const wkeys = Object.keys(wk).sort().slice(-8);
+  document.getElementById("weeks").innerHTML = wkeys.length
+    ? `<div class="tbl"><table><thead><tr><th>${L("Week of","هفته")}</th><th class="n">${L("Sessions","جلسات")}</th></tr></thead><tbody>${wkeys.reverse().map(k => `<tr><td>${k}<div class="bar"><i style="width:${Math.min(wk[k], 3) / 3 * 100}%"></i></div></td><td class="n">${num(wk[k])} / ${num(3)}</td></tr>`).join("")}</tbody></table></div>`
+    : `<p class="status">${L("Sessions appear here once sets are logged.","با ثبت ست‌ها، جلسات اینجا نمایش داده می‌شوند.")}</p>`;
+}
+function drawBody(){
+  const box = document.getElementById("bbody"); if (!box) return;
+  if (!BODY.length) { box.innerHTML = `<p class="status">${L("No measurements yet. Add one on Sunday mornings.","هنوز اندازه‌ای ثبت نشده. یکشنبه‌ها صبح ثبت کنید.")}</p>`; return; }
+  const pts = BODY.filter(b => b.w).map(b => [b.d, Number(b.w)]);
+  box.innerHTML = chart(pts, "kg") + `<div class="tbl"><table><thead><tr><th>${L("Date","تاریخ")}</th><th class="n">${L("Weight","وزن")}</th><th class="n">${L("Waist","کمر")}</th><th class="n">${L("Hips","باسن")}</th></tr></thead>
+    <tbody>${BODY.slice().reverse().map(b => `<tr><td>${b.d}</td><td class="n">${b.w ?? "—"}</td><td class="n">${b.waist ?? "—"}</td><td class="n">${b.hip ?? "—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ---------- References ---------- */
+function renderRefs(){
+  const R = [
+    ["Schoenfeld, Ogborn & Krieger (2017): weekly sets and muscle growth — more weekly sets give more growth, about 10+ per muscle.","https://pubmed.ncbi.nlm.nih.gov/27433992/"],
+    ["Morton et al. (2018), British Journal of Sports Medicine: protein benefits for muscle level off around 1.6 g/kg/day.","https://pubmed.ncbi.nlm.nih.gov/28698222/"],
+    ["Jäger et al. (2017), ISSN position stand: protein 1.4–2.0 g/kg/day, 20–40 g per meal.","https://exerciseandsportnutritionlab.com/issn-updated-protein-exercise-position-stand-published/"],
+    ["Kreider et al. (2017), ISSN position stand: creatine 3–5 g/day is effective and safe in healthy adults.","https://exerciseandsportnutritionlab.com/new-issn-position-stand-on-creatine-supplementation/"],
+    ["Smith-Ryan et al. (2021), Nutrients: creatine supplementation in women across the lifespan.","https://www.mdpi.com/2072-6643/13/3/877"],
+    ["Mifflin et al. (1990): the resting-energy equation used in the calorie calculator.","https://pubmed.ncbi.nlm.nih.gov/2305711/"],
+    ["Paluch et al. (2022), Lancet Public Health: more daily steps linked to lower mortality, levelling off around 6,000–10,000 for adults.","https://pubmed.ncbi.nlm.nih.gov/35247352/"]
+  ];
+  return `<div class="panel"><h3>${L("Research behind the guidance","پژوهش‌های پشتوانه")}</h3>
+    <p class="status">${L("The training program itself is the coach's. These sources support the nutrition, supplement and progression guidance.","برنامه تمرینی از مربی است. این منابع پشتوانه راهنمای تغذیه، مکمل و پیشرفت هستند.")}</p>
+    <ol class="refs">${R.map(r => `<li>${r[0]} <a href="${r[1]}" target="_blank" rel="noopener">${L("Link","لینک")}</a></li>`).join("")}</ol></div>`;
+}
+
+/* ---------- Render + events ---------- */
+function render(){
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === "fa" ? "rtl" : "ltr";
+  const main = document.getElementById("main");
+  const day = DAYS.find(d => d.key === current);
+  if (day) main.innerHTML = day.kind === "train" ? renderTrain(day) : renderRest(day);
+  else if (current === "plan") main.innerHTML = renderPlan();
+  else if (current === "food") { main.innerHTML = renderFood(); fillCalc(); }
+  else if (current === "supps") main.innerHTML = renderSupps();
+  else if (current === "prog") { main.innerHTML = renderProgress(); document.getElementById("pick").addEventListener("change", drawProgress); drawProgress(); drawBody(); }
+  else if (current === "refs") main.innerHTML = renderRefs();
+  else { current = "mon"; return render(); }
+  document.getElementById("footer").innerHTML = `<p>${L("Program by the coach at Parsroyal / Pars Pro. Demo videos are YouTube Shorts and belong to their creators. Logged sets sync across your devices.","برنامه از مربی باشگاه پارس رویال / پارس پرو. ویدیوها از یوتیوب و متعلق به سازندگان آن‌ها هستند. ست‌های ثبت‌شده بین دستگاه‌ها همگام می‌شوند.")}</p>`;
+  setStatus();
+}
+function refreshInputs(){
+  document.querySelectorAll("input[data-ex]").forEach(inp => {
+    if (document.activeElement === inp) return;
+    const r = lastFor(inp.dataset.ex, Number(inp.dataset.part), Number(inp.dataset.set));
+    if (r) inp.value = r[inp.dataset.kind] ?? "";
+  });
+  document.querySelectorAll("[data-onerm-box]").forEach(box => {
+    const inp = box.querySelector("input"); if (document.activeElement === inp) return;
+    const e = EX.find(x => x.id + "_0" === box.dataset.onermBox); if (e) box.outerHTML = oneRm(e);
   });
 }
 
-/* ---------- Saving ---------- */
-function rowOf(el){ return el.closest("tr"); }
-document.addEventListener("change", e => {
-  const inp = e.target;
-  if (inp.dataset && inp.dataset.ex && inp.dataset.set){
-    const exId = inp.dataset.ex, n = Number(inp.dataset.set);
-    const ex = EX.find(x => x.id === exId);
-    const tr = rowOf(inp);
-    const kgEl = tr.querySelector('[data-kind="kg"]'), repsEl = tr.querySelector('[data-kind="reps"]');
-    const kg = parseFloat(String(kgEl.value).replace(",", "."));
-    const reps = parseInt(repsEl.value, 10);
-    if (isNaN(kg) || isNaN(reps)) return;   // wait until both are entered
-    push(ref(db, "maryam/log"), { ex: exId, name: ex.en.replace(/^\? /,""), day: ex.day, set: n, target: ex.sets[n-1], kg, reps, d: today(), t: todayTs() })
-      .then(() => status.textContent = "Saved · " + new Date().toLocaleTimeString())
-      .catch(err => status.textContent = "Not saved: " + err.message);
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".video[data-id] button");
+  if (btn) { const box = btn.parentElement; box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0&playsinline=1" title="Demo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
+  if (e.target.id === "b-save") {
+    const g = id => { const v = parseFloat(String(document.getElementById(id).value).replace(",", ".")); return isNaN(v) ? null : v; };
+    const rec = { d: today(), t: Date.now() }; const w = g("b-w"), wa = g("b-waist"), hp = g("b-hip");
+    if (w !== null) rec.w = w; if (wa !== null) rec.waist = wa; if (hp !== null) rec.hip = hp;
+    if (rec.w === undefined && rec.waist === undefined && rec.hip === undefined) return;
+    push(ref(db, "maryam/body"), rec).then(() => { ["b-w","b-waist","b-hip"].forEach(id => document.getElementById(id).value = ""); statusEl.textContent = L("Measurements saved","اندازه‌ها ذخیره شد"); });
   }
-  if (inp.dataset && inp.dataset.onerm){
-    const v = parseFloat(String(inp.value).replace(",", "."));
-    ONERM[inp.dataset.onerm] = isNaN(v) ? null : v;
-    refreshRows();
-    const p = set(ref(db, "maryam/onerm/" + inp.dataset.onerm), isNaN(v) ? null : v);
-    p.catch(err => status.textContent = "Not saved: " + err.message);
-  }
+  const lb = e.target.closest(".lang button");
+  if (lb) { LANG = lb.dataset.lang; try { localStorage.setItem("maryam.lang", LANG); } catch (err) {}
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b === lb)));
+    renderFacts(); renderTabs(); render(); }
 });
 
-/* ---------- Tabs and video ---------- */
-function bind(){
-  document.querySelectorAll(".video[data-id] button").forEach(btn => btn.addEventListener("click", () => {
-    const box = btn.parentElement, id = box.dataset.id;
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Demo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  }));
-}
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-  current = t.dataset.key;
-  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === t)));
-  render();
-  window.scrollTo({top:0});
-}));
+document.addEventListener("change", e => {
+  const inp = e.target;
+  if (inp.dataset && inp.dataset.ex) {
+    const ex = EX.find(x => x.id === inp.dataset.ex), part = Number(inp.dataset.part), n = Number(inp.dataset.set);
+    const tr = inp.closest("tr");
+    const kgEl = tr.querySelector('[data-kind="kg"]'), repsEl = tr.querySelector('[data-kind="reps"]');
+    const kgRaw = String(kgEl.value).trim(), kg = kgRaw === "" ? 0 : parseFloat(kgRaw.replace(",", "."));
+    const reps = parseInt(repsEl.value, 10);
+    if (isNaN(reps) || isNaN(kg)) return;            // reps are required; weight is optional (bodyweight)
+    const p = ex.parts[part] || ex.parts[0];
+    push(ref(db, "maryam/log"), { ex: ex.id, part, name: ex.parts.length > 1 ? p.en : ex.en, day: ex.day, set: n, target: ex.sets[n - 1], kg, reps, d: today(), t: Date.now() })
+      .then(() => { kgEl.classList.add("saved"); repsEl.classList.add("saved"); statusEl.textContent = L("Saved ", "ذخیره شد ") + new Date().toLocaleTimeString(); })
+      .catch(err => statusEl.textContent = L("Not saved: ", "ذخیره نشد: ") + err.message);
+  }
+  if (inp.dataset && inp.dataset.onerm) {
+    const v = parseFloat(String(inp.value).replace(",", "."));
+    ONERM[inp.dataset.onerm] = isNaN(v) ? null : v;
+    set(ref(db, "maryam/onerm/" + inp.dataset.onerm), isNaN(v) ? null : v).catch(err => statusEl.textContent = err.message);
+    refreshInputs();
+  }
+  if (["c-w","c-h","c-a","c-act","c-goal"].includes(inp.id)) {
+    const k = { "c-w": "w", "c-h": "h", "c-a": "a", "c-act": "act", "c-goal": "goal" }[inp.id];
+    CALC[k] = inp.value; set(ref(db, "maryam/meta/calc/" + k), inp.value); calcOut();
+  }
+});
+document.addEventListener("input", e => { if (["c-w","c-h","c-a"].includes(e.target.id)) calcOut(); });
 
-// Start date is shared across devices, same as the logs.
-const startEl = document.getElementById("start");
-startEl.addEventListener("change", () => set(ref(db, "maryam/meta/start"), startEl.value));
-onValue(ref(db, "maryam/meta/start"), snap => { if (snap.val()) startEl.value = snap.val(); });
-
-render();
+document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+renderFacts(); renderTabs(); render();
 </script>
 </body>
 </html>
