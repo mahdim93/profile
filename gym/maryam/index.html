@@ -62,6 +62,9 @@ html[dir="rtl"] .notes li.q{border-right-color:var(--warn)}
 .video .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center}
 .video .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
 .video .lbl{position:absolute;left:8px;bottom:8px;font:600 11px/1 var(--body);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.7);padding:5px 7px;border-radius:4px;max-width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video.local{aspect-ratio:4/5}
+.video.local video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.video.local .lbl{top:8px;bottom:auto;pointer-events:none}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vhint{font-size:12px;color:var(--muted);padding:6px 14px 0}
 .body{padding:12px 14px 14px}
@@ -399,9 +402,43 @@ const WARM_FA = "<b>گرم کردن، ۱۰ دقیقه:</b> ۵ دقیقه دوچ�
 const RULE_EN = "<b>Rules:</b> about 70% of 1RM · tempo 2-1-3-1 · rest 30 s between sets and 45 s between exercises.";
 const RULE_FA = "<b>قوانین:</b> حدود ۷۰٪ یک تکرار بیشینه · تمپو ۲-۱-۳-۱ · استراحت ۳۰ ثانیه بین ست‌ها و ۴۵ ثانیه بین حرکات.";
 
+/* Demo videos stored with the page (H.264, 540 px). YouTube is used only when no local file exists. */
+const LOCAL = {
+  "Hack squat": "videos/m01.mp4",
+  "Cable goblet squat": "videos/m02.mp4",
+  "Single-leg leg press": "videos/m03.mp4",
+  "Dumbbell leg extension": "videos/m04.mp4",
+  "Machine leg extension": "videos/m05.mp4",
+  "Cable hip abduction": "videos/m06.mp4",
+  "Cable kickback": "videos/m07.mp4",
+  "Cable deadlift": "videos/m08.mp4",
+  "Standing calf raise": "videos/m09.mp4",
+  "Criss-cross crunch": "videos/m10.mp4",
+  "Rocking (hollow rock)": "videos/m11.mp4",
+  "Cable crossover (upper, mid, lower)": "videos/m12.mp4",
+  "Rotating dumbbell press": "videos/m13.mp4",
+  "Incline parallel (neutral-grip) press": "videos/m14.mp4",
+  "Lateral raise": "videos/m15.mp4",
+  "Dumbbell shrug": "videos/m16.mp4",
+  "Seated dumbbell shoulder press": "videos/m17.mp4",
+  "Cable rear-delt fly": "videos/m18.mp4",
+  "Machine reverse fly": "videos/m19.mp4",
+  "Chest-supported bent-over lateral raise": "videos/m20.mp4",
+  "Cable curl 21s": "videos/m21.mp4",
+  "V-up (centre)": "videos/m22.mp4",
+  "Oblique V-up (sides)": "videos/m23.mp4",
+  "Wide-grip lat pulldown": "videos/m24.mp4",
+  "Seated row machine (single arm)": "videos/m25.mp4",
+  "Low cable row": "videos/m26.mp4",
+  "Lying barbell triceps extension": "videos/m27.mp4",
+  "Single-arm overhead extension": "videos/m28.mp4",
+  "Seated row machine (both arms)": "videos/m25.mp4"
+};
 function videoBox(p, multi){
+  const lbl = multi ? `<span class="lbl">${esc(L(p.en, p.fa))}</span>` : "";
+  if (LOCAL[p.en]) return `<div class="video local"><video controls playsinline preload="metadata" src="${LOCAL[p.en]}#t=0.1" aria-label="${L("Demo","ویدیو")}: ${esc(p.en)}"></video>${lbl}</div>`;
   if (!p.yt) return `<div class="video" style="display:grid;place-items:center;color:#fff;font-size:13px;padding:12px;text-align:center">${esc(L(p.en, p.fa))}<br>${L("No demo video yet","هنوز ویدیویی اضافه نشده")}</div>`;
-  return `<div class="video" data-id="${p.yt}"><button type="button" aria-label="${L("Play demo","پخش ویدیو")}: ${esc(p.en)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg"><span class="play" aria-hidden="true"></span>${multi ? `<span class="lbl">${esc(L(p.en, p.fa))}</span>` : ""}</button></div>`;
+  return `<div class="video" data-id="${p.yt}"><button type="button" aria-label="${L("Play demo","پخش ویدیو")}: ${esc(p.en)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg"><span class="play" aria-hidden="true"></span>${lbl}</button></div>`;
 }
 function tagsFor(e){
   const t = [];
@@ -711,7 +748,7 @@ function render(){
   else if (current === "prog") { main.innerHTML = renderProgress(); document.getElementById("pick").addEventListener("change", drawProgress); drawProgress(); drawBody(); }
   else if (current === "refs") main.innerHTML = renderRefs();
   else { current = "mon"; return render(); }
-  document.getElementById("footer").innerHTML = `<p>${L("Program by the coach at Parsroyal / Pars Pro. Demo videos are YouTube Shorts and belong to their creators. Logged sets sync across your devices.","برنامه از مربی باشگاه پارس رویال / پارس پرو. ویدیوها از یوتیوب و متعلق به سازندگان آن‌ها هستند. ست‌های ثبت‌شده بین دستگاه‌ها همگام می‌شوند.")}</p>`;
+  document.getElementById("footer").innerHTML = `<p>${L("Program by the coach at Parsroyal / Pars Pro. Demo videos belong to their original creators. Logged sets sync across your devices.","برنامه از مربی باشگاه پارس رویال / پارس پرو. ویدیوها متعلق به سازندگان اصلی آن‌ها هستند. ست‌های ثبت‌شده بین دستگاه‌ها همگام می‌شوند.")}</p>`;
   setStatus();
 }
 function refreshInputs(){
