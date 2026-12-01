@@ -2,8 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Maryam Najafi's 4-week muscle-building plan: Monday, Wednesday and Saturday sessions with demo videos, set logging, progress charts, nutrition and supplement guidance.">
+<meta name="description" content="Maryam's 4-week muscle-building plan: Saturday, Monday and Wednesday sessions with demo videos, set logging, progress charts, nutrition and supplement guidance.">
 <title>Maryam's Gym Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Vazirmatn:wght@400;600;700&display=swap">
@@ -81,6 +82,8 @@ html[lang="fa"] .sets th{font-family:var(--fa);letter-spacing:0}
 .sets tr.newset td{border-top:2px solid var(--line)}
 .sets input,.calc input,.calc select,.onerm input,.body-in input{width:100%;max-width:84px;font:600 15px/1 var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
 .sets input.saved{border-color:var(--ok)}
+.sets input::placeholder{color:var(--muted);opacity:.55;font-weight:500}
+.lastline{font-size:12px;color:var(--muted);margin-top:6px}
 .onerm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .panel h3{font-size:21px;margin-bottom:8px}
@@ -126,7 +129,7 @@ footer p{margin:6px 0}
         <button type="button" data-lang="fa" aria-pressed="false">فا</button>
       </div>
     </div>
-    <h1 style="margin-top:10px"><span class="en">Maryam Najafi</span> · <span class="fa">مریم نجفی</span></h1>
+    <h1 style="margin-top:10px"><span class="en">Maryam</span> · <span class="fa">مریم</span></h1>
     <div class="facts" id="facts"></div>
     <div class="status" id="status">…</div>
   </header>
@@ -265,13 +268,13 @@ const EX = [
 
 /* ---------- Days ---------- */
 const DAYS = [
+  {key:"sat",en:"Sat",fa:"شنبه",kind:"train",titleEn:"Session 3 · Legs, back and triceps",titleFa:"جلسه سوم · پا، پشت و پشت بازو"},
+  {key:"sun",en:"Sun",fa:"یکشنبه",kind:"rest"},
   {key:"mon",en:"Mon",fa:"دوشنبه",kind:"train",titleEn:"Session 1 · Legs, glutes and abs",titleFa:"جلسه اول · پا، سرینی و شکم"},
   {key:"tue",en:"Tue",fa:"سه‌شنبه",kind:"rest"},
   {key:"wed",en:"Wed",fa:"چهارشنبه",kind:"train",titleEn:"Session 2 · Chest, shoulders, biceps and abs",titleFa:"جلسه دوم · سینه، سرشانه، جلو بازو و شکم"},
   {key:"thu",en:"Thu",fa:"پنجشنبه",kind:"rest"},
-  {key:"fri",en:"Fri",fa:"جمعه",kind:"rest"},
-  {key:"sat",en:"Sat",fa:"شنبه",kind:"train",titleEn:"Session 3 · Legs, back and triceps",titleFa:"جلسه سوم · پا، پشت و پشت بازو"},
-  {key:"sun",en:"Sun",fa:"یکشنبه",kind:"rest",checkin:true}
+  {key:"fri",en:"Fri",fa:"جمعه",kind:"rest",checkin:true}
 ];
 const INFO = [
   {key:"plan",en:"Plan",fa:"برنامه",subEn:"How",subFa:"روش"},
@@ -302,8 +305,8 @@ function minutes(dayKey){
 const setCount = d => EX.filter(e => e.day === d).reduce((a, e) => a + e.sets.length, 0);
 
 /* ---------- Live data ---------- */
-let LOG = [], BODY = [], ONERM = {}, CALC = {}, START = "2026-04-07";
-let current = (location.hash || "").slice(1) || "mon";
+let LOG = [], BODY = [], ONERM = {}, CALC = {}, START = "2026-11-01";
+let current = (location.hash || "").slice(1) || ["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()];
 const statusEl = document.getElementById("status");
 let connected = false;
 const setStatus = () => statusEl.textContent = connected
@@ -323,19 +326,23 @@ onValue(ref(db, "maryam/meta/calc"), snap => { CALC = snap.val() || {}; if (curr
 const today = () => new Date().toISOString().slice(0, 10);
 const lastFor = (ex, part, setNo) => { for (let i = LOG.length - 1; i >= 0; i--) { const r = LOG[i]; if (r.ex === ex && (r.part || 0) === part && r.set === setNo) return r; } return null; };
 
+/* Saturday that starts the Iranian week containing date d (week = Saturday to Friday). */
+function satOf(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 1) % 7)); return x; }
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 /* ---------- Header ---------- */
 function weekInfo(){
-  const s = new Date(START + "T00:00:00"), n = new Date();
-  const w = Math.floor((n - s) / (7 * 864e5)) + 1;
+  const s = satOf(new Date(START + "T00:00:00")), n = satOf(new Date());
+  const w = Math.round((n - s) / (7 * 864e5)) + 1;
   if (isNaN(w)) return "";
   if (w < 1) return L(`Starts ${START}`, `شروع ${faDigits(START)}`);
-  if (w > 4) return L("Completed · set a new start date", "تمام شد · تاریخ شروع جدید بزنید");
+  if (w > 4) return L(`Week ${w} · 4-week block finished`, `هفته ${num(w)} · دوره ۴ هفته‌ای تمام شد`);
   return L(`Week ${w} of 4`, `هفته ${num(w)} از ۴`);
 }
 function renderFacts(){
   document.getElementById("facts").innerHTML = `
     <div class="fact"><b>${L("Goal","هدف")}</b>${L("Muscle building","عضله‌سازی")}</div>
-    <div class="fact"><b>${L("Sessions","جلسات")}</b>${L("Mon · Wed · Sat","دوشنبه · چهارشنبه · شنبه")}</div>
+    <div class="fact"><b>${L("Sessions","جلسات")}</b>${L("Sat · Mon · Wed","شنبه · دوشنبه · چهارشنبه")}</div>
     <div class="fact"><b>${L("Block","دوره")}</b><span class="week">${weekInfo()}</span></div>
     <div class="fact"><b>${L("Start date","تاریخ شروع")}</b><input id="start" type="date" value="${START}" aria-label="${L("Start date","تاریخ شروع")}"></div>`;
   document.getElementById("start").addEventListener("change", e => { START = e.target.value; set(ref(db, "maryam/meta/start"), START); renderFacts(); });
@@ -382,12 +389,16 @@ function setTable(e){
         <td>${k === 0 ? num(i + 1) : ""}</td>
         ${multiPart ? `<td class="part">${esc(L(p.en, p.fa))}</td>` : ""}
         <td>${esc(pretty(target))}</td>
-        <td><input inputmode="decimal" data-ex="${e.id}" data-part="${k}" data-set="${i + 1}" data-kind="kg" value="${last ? last.kg : ""}" placeholder="kg" aria-label="${esc(p.en)} · ${L("set","ست")} ${i + 1} · kg"></td>
-        <td><input inputmode="numeric" data-ex="${e.id}" data-part="${k}" data-set="${i + 1}" data-kind="reps" value="${last ? last.reps : ""}" placeholder="${L("reps","تکرار")}" aria-label="${esc(p.en)} · ${L("set","ست")} ${i + 1} · ${L("reps","تکرار")}"></td>
+        <td><input inputmode="decimal" data-ex="${e.id}" data-part="${k}" data-set="${i + 1}" data-kind="kg" value="" placeholder="${last ? last.kg : "kg"}" title="${last ? L("Last: ","آخرین: ") + last.kg + " kg × " + last.reps + " · " + last.d : ""}" aria-label="${esc(p.en)} · ${L("set","ست")} ${i + 1} · kg"></td>
+        <td><input inputmode="numeric" data-ex="${e.id}" data-part="${k}" data-set="${i + 1}" data-kind="reps" value="" placeholder="${last ? last.reps : L("reps","تکرار")}" aria-label="${esc(p.en)} · ${L("set","ست")} ${i + 1} · ${L("reps","تکرار")}"></td>
       </tr>`;
     }).join("");
   }).join("");
-  return `<table class="sets"><thead><tr><th>${L("Set","ست")}</th>${multiPart ? `<th>${L("Exercise","حرکت")}</th>` : ""}<th>${L("Target","هدف")}</th><th>${L("Weight","وزنه")}</th><th>${L("Reps","تکرار")}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<table class="sets"><thead><tr><th>${L("Set","ست")}</th>${multiPart ? `<th>${L("Exercise","حرکت")}</th>` : ""}<th>${L("Target","هدف")}</th><th>${L("Weight","وزنه")}</th><th>${L("Reps","تکرار")}</th></tr></thead><tbody>${rows}</tbody></table>${lastLine(e)}`;
+}
+function lastLine(e){
+  let r = null; for (let i = LOG.length - 1; i >= 0; i--) if (LOG[i].ex === e.id) { r = LOG[i]; break; }
+  return `<div class="lastline" data-last="${e.id}">${r ? L(`Grey numbers = last session (${r.d}). Type this session's numbers in each box.`, `اعداد خاکستری = جلسه قبل (${faDigits(r.d)}). اعداد این جلسه را در هر خانه وارد کنید.`) : L("Nothing logged yet for this exercise.","هنوز چیزی برای این حرکت ثبت نشده.")}</div>`;
 }
 function oneRm(e){
   const k = e.id + "_0", v = ONERM[k], w = v ? Math.round(v * 0.7 * 2) / 2 : null;
@@ -623,15 +634,15 @@ function drawProgress(){
   // Consistency: sessions (distinct training dates) per week
   const dates = [...new Set(LOG.map(r => r.d))].sort();
   const wk = {};
-  dates.forEach(d => { const dt = new Date(d + "T00:00:00"); const mon = new Date(dt); mon.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); const key = mon.toISOString().slice(0, 10); wk[key] = (wk[key] || 0) + 1; });
+  dates.forEach(d => { const dt = new Date(d + "T00:00:00"); const key = ymd(satOf(dt)); wk[key] = (wk[key] || 0) + 1; });
   const wkeys = Object.keys(wk).sort().slice(-8);
   document.getElementById("weeks").innerHTML = wkeys.length
-    ? `<div class="tbl"><table><thead><tr><th>${L("Week of","هفته")}</th><th class="n">${L("Sessions","جلسات")}</th></tr></thead><tbody>${wkeys.reverse().map(k => `<tr><td>${k}<div class="bar"><i style="width:${Math.min(wk[k], 3) / 3 * 100}%"></i></div></td><td class="n">${num(wk[k])} / ${num(3)}</td></tr>`).join("")}</tbody></table></div>`
+    ? `<div class="tbl"><table><thead><tr><th>${L("Week (Sat–Fri)","هفته (شنبه تا جمعه)")}</th><th class="n">${L("Sessions","جلسات")}</th></tr></thead><tbody>${wkeys.reverse().map(k => `<tr><td>${k}<div class="bar"><i style="width:${Math.min(wk[k], 3) / 3 * 100}%"></i></div></td><td class="n">${num(wk[k])} / ${num(3)}</td></tr>`).join("")}</tbody></table></div>`
     : `<p class="status">${L("Sessions appear here once sets are logged.","با ثبت ست‌ها، جلسات اینجا نمایش داده می‌شوند.")}</p>`;
 }
 function drawBody(){
   const box = document.getElementById("bbody"); if (!box) return;
-  if (!BODY.length) { box.innerHTML = `<p class="status">${L("No measurements yet. Add one on Sunday mornings.","هنوز اندازه‌ای ثبت نشده. یکشنبه‌ها صبح ثبت کنید.")}</p>`; return; }
+  if (!BODY.length) { box.innerHTML = `<p class="status">${L("No measurements yet. Add one on Friday mornings.","هنوز اندازه‌ای ثبت نشده. جمعه‌ها صبح ثبت کنید.")}</p>`; return; }
   const pts = BODY.filter(b => b.w).map(b => [b.d, Number(b.w)]);
   box.innerHTML = chart(pts, "kg") + `<div class="tbl"><table><thead><tr><th>${L("Date","تاریخ")}</th><th class="n">${L("Weight","وزن")}</th><th class="n">${L("Waist","کمر")}</th><th class="n">${L("Hips","باسن")}</th></tr></thead>
     <tbody>${BODY.slice().reverse().map(b => `<tr><td>${b.d}</td><td class="n">${b.w ?? "—"}</td><td class="n">${b.waist ?? "—"}</td><td class="n">${b.hip ?? "—"}</td></tr>`).join("")}</tbody></table></div>`;
@@ -672,8 +683,9 @@ function refreshInputs(){
   document.querySelectorAll("input[data-ex]").forEach(inp => {
     if (document.activeElement === inp) return;
     const r = lastFor(inp.dataset.ex, Number(inp.dataset.part), Number(inp.dataset.set));
-    if (r) inp.value = r[inp.dataset.kind] ?? "";
+    if (r) inp.placeholder = r[inp.dataset.kind] ?? "";   // last value shown greyed, never as a filled value
   });
+  document.querySelectorAll("[data-last]").forEach(el => { const e = EX.find(x => x.id === el.dataset.last); if (e) el.outerHTML = lastLine(e); });
   document.querySelectorAll("[data-onerm-box]").forEach(box => {
     const inp = box.querySelector("input"); if (document.activeElement === inp) return;
     const e = EX.find(x => x.id + "_0" === box.dataset.onermBox); if (e) box.outerHTML = oneRm(e);
@@ -706,7 +718,8 @@ document.addEventListener("change", e => {
     const reps = parseInt(repsEl.value, 10);
     if (isNaN(reps) || isNaN(kg)) return;            // reps are required; weight is optional (bodyweight)
     const p = ex.parts[part] || ex.parts[0];
-    push(ref(db, "maryam/log"), { ex: ex.id, part, name: ex.parts.length > 1 ? p.en : ex.en, day: ex.day, set: n, target: ex.sets[n - 1], kg, reps, d: today(), t: Date.now() })
+    // One record per day, exercise, part and set: a correction overwrites it instead of adding a duplicate.
+    set(ref(db, `maryam/log/${today()}_${ex.id}_${part}_${n}`), { ex: ex.id, part, name: ex.parts.length > 1 ? p.en : ex.en, day: ex.day, set: n, target: ex.sets[n - 1], kg, reps, d: today(), t: Date.now() })
       .then(() => { kgEl.classList.add("saved"); repsEl.classList.add("saved"); statusEl.textContent = L("Saved ", "ذخیره شد ") + new Date().toLocaleTimeString(); })
       .catch(err => statusEl.textContent = L("Not saved: ", "ذخیره نشد: ") + err.message);
   }
